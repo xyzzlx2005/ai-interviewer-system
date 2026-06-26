@@ -1,0 +1,3 @@
+# 提交前：先校验 Web 端 ESLint（零 error 才放行），再自动格式化暂存文件
+pnpm --filter web lint
+pnpm exec lint-staged

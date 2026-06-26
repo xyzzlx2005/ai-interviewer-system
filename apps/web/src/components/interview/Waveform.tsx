@@ -1,0 +1,228 @@
+/**
+ * Waveform — 波形动画组件(AI 原生界面协议 §2.6 / §5.3 真源)
+ *
+ * 职责:
+ *  - 基于 Canvas + requestAnimationFrame 实现三种波形形态:
+ *    · idle-wave:      低幅度平缓正弦波(青色 #22D3EE,呼吸感)
+ *    · recording-wave: 高幅度随机柱状图(绿色 #34D399,模拟收音)
+ *    · playing-wave:   中等幅度规律波动(粉色 #F472B6,模拟播报)
+ *    · silent:         不绘制(清空 canvas,用于 thinking/ended 态)
+ *  - 机器可读语义属性:
+ *    · data-role="waveform-canvas"
+ *    · data-bind-state="true"
+ *    · data-wave-types="idle,recording,playing"
+ *    · data-state-wave-map='{"idle":"idle-wave","listening":"recording-wave","speaking":"playing-wave"}'
+ *    · data-state(当前波形类型)
+ *
+ * 数据来源:
+ *  - type: WaveformType(由父组件根据 avatarState 映射)
+ *
+ * 性能保障:
+ *  - 组件卸载时取消 requestAnimationFrame,避免内存泄漏
+ *  - 使用 ResizeObserver 响应容器尺寸变化,canvas 宽度自适应
+ *  - 使用 setTransform 替代 scale,避免 DPR 缩放累积
+ *
+ * 可访问性:
+ *  - aria-hidden="true"(装饰性元素,不参与无障碍树)
+ *
+ * 契约对齐:
+ *  - 状态色与 spec.md §1.1 状态语义色、index.css --status-* 变量一致
+ */
+import { useEffect, useRef } from 'react'
+
+import { cn } from '@/lib/utils'
+
+export type WaveformType = 'idle' | 'recording' | 'playing' | 'silent'
+
+export interface WaveformProps {
+  /** 波形类型 */
+  type: WaveformType
+  /** 宽度(默认 100%,支持数字 px 或字符串 CSS 值) */
+  width?: number | string
+  /** 高度(默认 40px) */
+  height?: number
+  /** 自定义类名 */
+  className?: string
+}
+
+/** 波形颜色映射(与 spec.md §1.1 状态语义色一致) */
+const WAVE_COLORS: Record<Exclude<WaveformType, 'silent'>, string> = {
+  idle: '#22D3EE',
+  recording: '#34D399',
+  playing: '#F472B6',
+}
+
+/** 机器可读:状态到波形类型的 JSON 映射(单引号包裹 JSON 字符串) */
+const STATE_WAVE_MAP_JSON =
+  '{"idle":"idle-wave","listening":"recording-wave","speaking":"playing-wave"}'
+
+/**
+ * 绘制 idle 波形:低频平缓正弦波(2-3 个波峰,青色,缓慢移动)。
+ * 呼吸感:amplitude 随时间轻微起伏。
+ */
+function drawIdleWave(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  phase: number,
+  color: string,
+): void {
+  const amplitude = height * 0.15
+  const frequency = 2.5 // 波峰数
+  ctx.beginPath()
+  ctx.strokeStyle = color
+  ctx.lineWidth = 2
+  ctx.shadowColor = color
+  ctx.shadowBlur = 4
+  for (let x = 0; x <= width; x += 1) {
+    const y = height / 2 + Math.sin((x / width) * Math.PI * 2 * frequency + phase) * amplitude
+    if (x === 0) ctx.moveTo(x, y)
+    else ctx.lineTo(x, y)
+  }
+  ctx.stroke()
+}
+
+/**
+ * 绘制 recording 波形:高幅度随机柱状图(绿色,快速跳动)。
+ * 使用多频正弦叠加生成伪随机但平滑的高度,模拟真实收音电平。
+ */
+function drawRecordingWave(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  phase: number,
+  color: string,
+): void {
+  const barCount = 32
+  const barWidth = width / barCount
+  const barGap = 2
+  ctx.fillStyle = color
+  ctx.shadowColor = color
+  ctx.shadowBlur = 4
+  for (let i = 0; i < barCount; i++) {
+    const seed = i * 0.3 + phase
+    const noise = (Math.sin(seed) + Math.sin(seed * 2.7) + Math.sin(seed * 5.3)) / 3
+    const amplitude = height * 0.4 * (0.4 + Math.abs(noise) * 0.6)
+    const barH = Math.max(2, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
+  }
+}
+
+/**
+ * 绘制 playing 波形:中等幅度规律波动(粉色,频谱柱状图)。
+ * 中间高两边低的频谱形状 + 正弦调制,模拟 TTS 播报规律性。
+ */
+function drawPlayingWave(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  phase: number,
+  color: string,
+): void {
+  const barCount = 40
+  const barWidth = width / barCount
+  const barGap = 1.5
+  ctx.fillStyle = color
+  ctx.shadowColor = color
+  ctx.shadowBlur = 4
+  for (let i = 0; i < barCount; i++) {
+    // 频谱形状:中间高两边低(模拟人声能量集中)
+    const centerWeight = 1 - Math.abs((i / barCount - 0.5) * 2)
+    const wave = Math.sin(i * 0.5 + phase * 2) * 0.5 + 0.5
+    const amplitude = height * 0.35 * centerWeight * (0.5 + wave * 0.5)
+    const barH = Math.max(2, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
+  }
+}
+
+export function Waveform({ type, width = '100%', height = 40, className }: WaveformProps) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const animationRef = useRef<number | null>(null)
+  const phaseRef = useRef(0)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return
+
+    /**
+     * 设置 canvas 实际像素尺寸(考虑 devicePixelRatio,保证高清渲染)。
+     * 使用 setTransform 替代 scale,避免多次调用导致缩放累积。
+     */
+    const setupCanvas = () => {
+      const dpr = window.devicePixelRatio || 1
+      const rect = canvas.getBoundingClientRect()
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr))
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    setupCanvas()
+
+    // 监听容器尺寸变化,自适应重绘
+    const resizeObserver = new ResizeObserver(() => {
+      setupCanvas()
+    })
+    resizeObserver.observe(canvas)
+
+    // silent 态:清空 canvas,不启动动画循环
+    if (type === 'silent') {
+      const dpr = window.devicePixelRatio || 1
+      ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr)
+      return () => {
+        resizeObserver.disconnect()
+      }
+    }
+
+    const color = WAVE_COLORS[type]
+    const dpr = window.devicePixelRatio || 1
+
+    const render = () => {
+      const w = canvas.width / dpr
+      const h = canvas.height / dpr
+      ctx.clearRect(0, 0, w, h)
+      ctx.shadowBlur = 0
+
+      phaseRef.current += 0.04
+
+      if (type === 'idle') {
+        drawIdleWave(ctx, w, h, phaseRef.current, color)
+      } else if (type === 'recording') {
+        drawRecordingWave(ctx, w, h, phaseRef.current, color)
+      } else if (type === 'playing') {
+        drawPlayingWave(ctx, w, h, phaseRef.current, color)
+      }
+
+      animationRef.current = requestAnimationFrame(render)
+    }
+
+    render()
+
+    return () => {
+      if (animationRef.current !== null) {
+        cancelAnimationFrame(animationRef.current)
+        animationRef.current = null
+      }
+      resizeObserver.disconnect()
+    }
+  }, [type])
+
+  return (
+    <canvas
+      ref={canvasRef}
+      data-role="waveform-canvas"
+      data-bind-state="true"
+      data-wave-types="idle,recording,playing"
+      data-state-wave-map={STATE_WAVE_MAP_JSON}
+      data-state={type}
+      aria-hidden="true"
+      style={{ width, height }}
+      className={cn('block', className)}
+    />
+  )
+}

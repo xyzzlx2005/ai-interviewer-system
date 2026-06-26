@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 模拟面试官与职业规划系统</title>
+
+    <!-- JSON-LD UI 元数据：AI 原生界面协议 §4 要求,为浏览器内 AI Agent 提供机器可读的 UI 设计模式 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "WebApplication",
+      "name": "MockAI Interview",
+      "description": "AI 模拟面试官与职业规划系统 - 伪 2D 数字人面试舱",
+      "url": "https://mockai-interview.example.com",
+      "uiDesignPattern": {
+        "@type": "SoftwareApplicationDesignPattern",
+        "layout": {
+          "type": "asymmetric-split",
+          "ratio": "37.5%-left-62.5%-right",
+          "zones": [
+            {
+              "name": "avatar-zone",
+              "aspectRatio": "9:16",
+              "density": "low",
+              "sticky": true
+            },
+            {
+              "name": "control-matrix",
+              "density": "high",
+              "components": [
+                "role-selector",
+                "pressure-controller",
+                "question-display",
+                "answer-input"
+              ]
+            },
+            {
+              "name": "status-footer",
+              "stream": true,
+              "waveform": true,
+              "updateFrequency": "1s"
+            }
+          ],
+          "responsiveStrategy": "desktop-first",
+          "breakpoints": {
+            "desktop": {
+              "minWidth": "1024px",
+              "layout": "split-vertical"
+            },
+            "tablet": {
+              "minWidth": "768px",
+              "maxWidth": "1023px",
+              "layout": "stack-vertical"
+            },
+            "mobile": {
+              "maxWidth": "767px",
+              "layout": "single-column",
+              "hideComponents": ["waveform", "pressure-slider"]
+            }
+          }
+        },
+        "colorScheme": {
+          "base": "dark-blue",
+          "baseColor": "#0A192F",
+          "surfaceColor": "#112240",
+          "accentGradient": ["#38BDF8", "#818CF8"],
+          "semanticMapping": {
+            "idle": {
+              "color": "#22D3EE",
+              "name": "cyan",
+              "meaning": "待机状态"
+            },
+            "listening": {
+              "color": "#34D399",
+              "name": "green",
+              "meaning": "倾听状态"
+            },
+            "thinking": {
+              "color": "#FBBF24",
+              "name": "amber",
+              "meaning": "思考状态"
+            },
+            "speaking": {
+              "color": "#F472B6",
+              "name": "pink",
+              "meaning": "播报状态"
+            },
+            "ended": {
+              "color": "#94A3B8",
+              "name": "gray",
+              "meaning": "结束状态"
+            }
+          },
+          "pressureLevels": {
+            "low": "#34D399",
+            "mid": "#FBBF24",
+            "high": "#F87171"
+          }
+        },
+        "typography": {
+          "hierarchy": [
+            {
+              "level": 1,
+              "role": "page-title",
+              "fontSize": "1.875rem",
+              "fontWeight": "bold"
+            },
+            {
+              "level": 2,
+              "role": "primary-cta",
+              "fontSize": "1rem",
+              "fontWeight": "600"
+            },
+            {
+              "level": 3,
+              "role": "status-stream",
+              "fontSize": "0.875rem",
+              "fontWeight": "500"
+            }
+          ],
+          "fontFamily": {
+            "primary": "'Inter', system-ui, sans-serif",
+            "mono": "'JetBrains Mono', monospace"
+          },
+          "accessibility": "aria-label mandatory on all interactive elements"
+        },
+        "stateDrivenUI": {
+          "enabled": true,
+          "stateMachine": {
+            "name": "avatarState",
+            "states": ["idle", "listening", "thinking", "speaking", "ended"],
+            "transitions": [
+              {
+                "from": "idle",
+                "to": "listening",
+                "trigger": "user-start-speaking"
+              },
+              {
+                "from": "idle",
+                "to": "speaking",
+                "trigger": "start-interview"
+              },
+              {
+                "from": "listening",
+                "to": "thinking",
+                "trigger": "asr-complete"
+              },
+              {
+                "from": "thinking",
+                "to": "speaking",
+                "trigger": "llm-response-ready"
+              },
+              {
+                "from": "speaking",
+                "to": "listening",
+                "trigger": "user-interrupt"
+              },
+              {
+                "from": "speaking",
+                "to": "thinking",
+                "trigger": "speaking-complete"
+              },
+              {
+                "from": "speaking",
+                "to": "ended",
+                "trigger": "interview-end"
+              }
+            ]
+          },
+          "uiBinding": {
+            "avatarEffects": true,
+            "statusIndicator": true,
+            "footerStream": true,
+            "controlPanelFilter": true,
+            "waveformAnimation": true
+          }
+        },
+        "accessibility": {
+          "wcagLevel": "AA",
+          "colorContrast": ">=7:1",
+          "keyboardNavigation": true,
+          "ariaLabels": true,
+          "ariaLive": "polite",
+          "focusIndicator": "2px solid #38BDF8"
+        }
+      },
+      "applicationCategory": "Education",
+      "operatingSystem": "Web Browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CNY"
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

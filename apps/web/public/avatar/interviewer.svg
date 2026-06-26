@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  数字人面试官静态头像（伪 2D 方案占位素材）
+  规格：512x512，透明背景，扁平化风格，紫色职业装与 accent(#7c3aed) 协调。
+  动画策略：整体 scaleY 缩放（MVP），transform-origin: bottom 模拟说话点头。
+  替换说明：二期可替换为 interviewer.png + interviewer-mouth.png 双图层独立唇部动画。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AI 面试官头像">
+  <defs>
+    <!-- 紫色职业装渐变（与 accent #7c3aed 协调） -->
+    <linearGradient id="suitGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#5b21b6" stop-opacity="0.95"/>
+    </linearGradient>
+    <!-- 头部柔和阴影 -->
+    <radialGradient id="faceShade" cx="50%" cy="42%" r="58%">
+      <stop offset="70%" stop-color="#fde4cf" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#e9b48f" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 西装肩膀（底部，缩放锚点） -->
+  <path d="M96 512 C96 404 176 348 256 348 C336 348 416 404 416 512 Z" fill="url(#suitGradient)"/>
+  <!-- 衬衫领口 -->
+  <path d="M214 348 L256 412 L298 348 L298 512 L214 512 Z" fill="#f8fafc"/>
+  <!-- 领带（紫色，品牌一致） -->
+  <path d="M256 412 L242 432 L256 512 L270 432 Z" fill="#6d28d9"/>
+  <!-- 西装翻领 -->
+  <path d="M214 348 L256 412 L188 392 Z" fill="#5b21b6"/>
+  <path d="M298 348 L256 412 L324 392 Z" fill="#5b21b6"/>
+
+  <!-- 颈部 -->
+  <rect x="232" y="300" width="48" height="56" rx="14" fill="#f2c9a4"/>
+  <path d="M232 332 C244 344 268 344 280 332 L280 356 L232 356 Z" fill="#e9b48f" opacity="0.5"/>
+
+  <!-- 头部 -->
+  <ellipse cx="256" cy="208" rx="108" ry="120" fill="#fde4cf"/>
+  <ellipse cx="256" cy="208" rx="108" ry="120" fill="url(#faceShade)"/>
+
+  <!-- 头发（现代简洁） -->
+  <path d="M148 200 C148 128 200 88 256 88 C312 88 364 128 364 200 C364 176 340 148 300 144 C312 132 308 120 296 116 C286 124 272 128 256 128 C208 128 168 156 148 200 Z" fill="#2d2a3a"/>
+
+  <!-- 耳朵 -->
+  <ellipse cx="150" cy="214" rx="12" ry="20" fill="#f2c9a4"/>
+  <ellipse cx="362" cy="214" rx="12" ry="20" fill="#f2c9a4"/>
+
+  <!-- 眉毛（友好微抬） -->
+  <path d="M192 184 Q214 174 236 184" stroke="#2d2a3a" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M276 184 Q298 174 320 184" stroke="#2d2a3a" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+  <!-- 眼睛 -->
+  <ellipse cx="214" cy="206" rx="9" ry="11" fill="#2d2a3a"/>
+  <ellipse cx="298" cy="206" rx="9" ry="11" fill="#2d2a3a"/>
+  <!-- 眼神高光 -->
+  <circle cx="217" cy="202" r="3" fill="#ffffff"/>
+  <circle cx="301" cy="202" r="3" fill="#ffffff"/>
+
+  <!-- 鼻子 -->
+  <path d="M256 214 L248 252 Q256 258 264 252 Z" fill="#e9b48f" opacity="0.55"/>
+
+  <!-- 嘴巴（友好微笑，唇部缩放主要作用区域） -->
+  <path d="M224 278 Q256 300 288 278" stroke="#b4533a" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <path d="M230 280 Q256 294 282 280 Q256 286 230 280 Z" fill="#d97757" opacity="0.7"/>
+
+  <!-- 脸颊微红（友好感） -->
+  <ellipse cx="186" cy="248" rx="14" ry="9" fill="#f4a89a" opacity="0.45"/>
+  <ellipse cx="326" cy="248" rx="14" ry="9" fill="#f4a89a" opacity="0.45"/>
+</svg>

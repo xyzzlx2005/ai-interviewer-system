@@ -1,0 +1,29 @@
+import { Outlet } from 'react-router-dom'
+
+import { SiteFooter } from '@/layouts/SiteFooter'
+import { SiteHeader } from '@/layouts/SiteHeader'
+
+/**
+ * 全局布局：Header + Main（最大宽度 1280px 容器）+ Footer
+ *
+ * 仅用于受保护路由；公开页面（登录/注册）不使用此布局，以获得全屏表单体验。
+ *
+ * 视觉优化：添加品牌背景装饰层（渐变光晕 + 网格纹理），页面内容进入淡入动画。
+ */
+export function RootLayout() {
+  return (
+    <div className="flex min-h-screen flex-col">
+      {/* 品牌背景装饰层 */}
+      <div className="brand-bg" aria-hidden="true" />
+      <div className="brand-grid" aria-hidden="true" />
+
+      <SiteHeader />
+      <main className="flex-1 bg-background/50">
+        <div className="mx-auto w-full max-w-7xl px-4 py-6 animate-fade-in">
+          <Outlet />
+        </div>
+      </main>
+      <SiteFooter />
+    </div>
+  )
+}

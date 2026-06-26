@@ -1,0 +1,1088 @@
+openapi: 3.0.3
+info:
+  title: AI模拟面试官与职业规划系统 API
+  description: |
+    零预算学生实践项目 API 契约文档。
+    
+    **核心原则**：
+    - 契约优先：所有前后端交互必须遵循本文档定义
+    - 伪 2D 数字人：静态头像 + Edge TTS + 频谱动画，无视频流
+    - 零预算约束：不引入 Redis/Milvus/OSS 等外部中间件
+    - 降级策略：DeepSeek 超时 → 内存题库兜底；TTS 不可用 → 仅文本
+  version: 1.0.0
+  contact:
+    name: 架构师 Agent
+
+servers:
+  - url: http://localhost:8000
+    description: 本地开发环境
+  - url: https://ai-interview.onrender.com
+    description: Render 部署环境（示例）
+
+tags:
+  - name: auth
+    description: 用户认证（注册/登录/微信授权）
+  - name: resume
+    description: 简历管理（手动录入）
+  - name: content
+    description: 内容管理（岗位库/题库）
+  - name: interview
+    description: 模拟面试（会话/答题/评分）
+  - name: tts
+    description: TTS 语音合成
+
+paths:
+  # ========== Auth Router ==========
+  /api/auth/register:
+    post:
+      tags: [auth]
+      summary: Web 端用户名注册
+      description: 用户通过用户名和密码注册账号（零预算方案，无邮箱验证）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: 注册成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: 参数错误（用户名已存在/格式错误/密码过短）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/auth/login:
+    post:
+      tags: [auth]
+      summary: Web 端用户名密码登录
+      description: 用户通过用户名和密码登录
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '401':
+          description: 认证失败（用户名或密码错误）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/auth/wx-login:
+    post:
+      tags: [auth]
+      summary: 小程序微信授权登录
+      description: 小程序通过 wx.login() 获取 code，后端调用 code2session 换取 openid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WxLoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          description: 参数错误（code 无效/微信接口失败）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/auth/me:
+    get:
+      tags: [auth]
+      summary: 获取当前用户信息
+      description: 通过 JWT Token 获取当前登录用户的基本信息
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '401':
+          description: 未认证（Token 无效/过期）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Resume Router ==========
+  /api/resume:
+    get:
+      tags: [resume]
+      summary: 获取当前用户简历
+      description: 获取当前登录用户的简历信息
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeResponse'
+        '404':
+          description: 简历不存在（用户未填写）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [resume]
+      summary: 更新简历（手动录入）
+      description: 用户手动录入教育背景、项目经历、技能等纯文本信息
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResumeUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResumeResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Content Router ==========
+  /api/positions:
+    get:
+      tags: [content]
+      summary: 获取岗位列表
+      description: 获取预置岗位列表（技术/产品/运营/市场等分类）
+      parameters:
+        - name: category
+          in: query
+          description: 按岗位分类筛选（可选）
+          schema:
+            type: string
+            enum: [技术, 产品, 运营, 市场, 设计, 全部]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PositionItem'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/positions/{position_id}:
+    get:
+      tags: [content]
+      summary: 获取岗位详情
+      description: 根据岗位 ID 获取岗位详细信息
+      parameters:
+        - name: position_id
+          in: path
+          required: true
+          description: 岗位 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PositionDetail'
+        '404':
+          description: 岗位不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/questions:
+    get:
+      tags: [content]
+      summary: 按岗位获取题目列表
+      description: 根据岗位 ID 和难度获取面试题目列表
+      parameters:
+        - name: position_id
+          in: query
+          required: true
+          description: 岗位 ID
+          schema:
+            type: integer
+        - name: difficulty
+          in: query
+          description: 难度等级（1-5，可选）
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+        - name: question_type
+          in: query
+          description: 题目类型（可选）
+          schema:
+            type: string
+            enum: [技术题, 行为题, 场景题, 压力题]
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/QuestionItem'
+        '400':
+          description: 参数错误（position_id 缺失）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Interview Router ==========
+  /api/interview/sessions:
+    post:
+      tags: [interview]
+      summary: 创建面试会话
+      description: 用户选择岗位后创建面试会话，返回第一道题目
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSessionRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+        '400':
+          description: 参数错误（岗位不存在）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      tags: [interview]
+      summary: 获取面试记录列表
+      description: 获取当前用户的面试历史列表
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          description: 按状态筛选（可选）
+          schema:
+            type: string
+            enum: [进行中, 已结束]
+        - name: limit
+          in: query
+          description: 返回数量限制（默认 20）
+          schema:
+            type: integer
+            default: 20
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SessionListItem'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/sessions/{session_id}:
+    get:
+      tags: [interview]
+      summary: 获取面试详情（含对话回放）
+      description: 根据会话 ID 获取面试详情，包括完整对话日志和评分
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionDetail'
+        '404':
+          description: 会话不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/next_question:
+    post:
+      tags: [interview]
+      summary: 提交回答并获取下一题/追问
+      description: |
+        用户提交当前题目的回答，系统调用 DeepSeek 生成下一题或追问。
+        **降级策略**：DeepSeek 超时（>5s）时，从内存题库随机抽取一道关联题目返回，不加追问。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NextQuestionRequest'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NextQuestionResponse'
+        '400':
+          description: 参数错误（会话已结束/回答为空）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/sessions/{session_id}/end:
+    post:
+      tags: [interview]
+      summary: 结束面试并生成评分
+      description: 用户主动结束面试或题目用完后，系统计算总分并生成反馈
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EndSessionResponse'
+        '404':
+          description: 会话不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== TTS Router ==========
+  /api/tts/generate:
+    post:
+      tags: [tts]
+      summary: 生成 TTS 音频并返回 URL
+      description: |
+        将文本转换为语音音频文件，返回可播放的 URL。
+        **降级策略**：Edge TTS 不可用时，仅返回文本内容，前端展示文字不播放语音。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TTSRequest'
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TTSResponse'
+        '400':
+          description: 参数错误（文本过长/为空）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误（TTS 服务不可用时返回降级响应）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  # ========== Security Schemes ==========
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT Token，有效期 7 天
+
+  # ========== Schemas ==========
+  schemas:
+    # ---------- 统一响应格式 ----------
+    AuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          description: JWT Token
+        token_type:
+          type: string
+          example: bearer
+        user:
+          $ref: '#/components/schemas/UserInfo'
+      required:
+        - access_token
+        - token_type
+        - user
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+          description: 用户名（Web端注册用户有值，微信登录用户为空）
+          nullable: true
+        email:
+          type: string
+          format: email
+          description: 邮箱（预留字段，MVP阶段不使用）
+          nullable: true
+        nickname:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nickname
+        - created_at
+
+    UserInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+          description: 用户名（Web端注册用户有值，微信登录用户为空）
+          nullable: true
+        email:
+          type: string
+          format: email
+          description: 邮箱（预留字段，MVP阶段不使用）
+          nullable: true
+        nickname:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+      required:
+        - id
+        - nickname
+
+    # ---------- 请求体 ----------
+    RegisterRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          description: 用户名（3-20字符，字母数字下划线）
+          minLength: 3
+          maxLength: 20
+        password:
+          type: string
+          description: 密码（至少 6 位）
+          minLength: 6
+        nickname:
+          type: string
+          description: 昵称（可选，默认使用用户名）
+      required:
+        - username
+        - password
+
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          description: 用户名
+        password:
+          type: string
+          description: 密码
+      required:
+        - username
+        - password
+
+    WxLoginRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 小程序 wx.login() 获取的 code
+      required:
+        - code
+
+    ResumeUpdateRequest:
+      type: object
+      properties:
+        education:
+          type: string
+          description: 教育背景（多行文本）
+        project_exp:
+          type: string
+          description: 项目经历（多行文本）
+        skills:
+          type: string
+          description: 技能特长（多行文本）
+        awards:
+          type: string
+          description: 获奖情况（多行文本，可选）
+      required:
+        - education
+        - project_exp
+        - skills
+
+    CreateSessionRequest:
+      type: object
+      properties:
+        position_id:
+          type: integer
+          description: 岗位 ID
+        difficulty:
+          type: integer
+          description: 难度等级（1-5，默认 3）
+          minimum: 1
+          maximum: 5
+          default: 3
+      required:
+        - position_id
+
+    NextQuestionRequest:
+      type: object
+      properties:
+        session_id:
+          type: integer
+          description: 面试会话 ID
+        question_id:
+          type: integer
+          description: 当前题目 ID
+        answer:
+          type: string
+          description: 用户回答（文字或 ASR 转文本）
+      required:
+        - session_id
+        - question_id
+        - answer
+
+    TTSRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          description: 待转换的文本（最大 500 字符）
+          maxLength: 500
+        voice:
+          type: string
+          description: 语音角色（可选，默认 zh-CN-XiaoxiaoNeural）
+          default: zh-CN-XiaoxiaoNeural
+      required:
+        - text
+
+    # ---------- 响应体 ----------
+    ResumeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        education:
+          type: string
+        project_exp:
+          type: string
+        skills:
+          type: string
+        awards:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - user_id
+        - education
+        - project_exp
+        - skills
+        - updated_at
+
+    PositionItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        icon:
+          type: string
+          description: 图标 URL 或 emoji
+      required:
+        - id
+        - title
+        - category
+
+    PositionDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+      required:
+        - id
+        - title
+        - category
+        - description
+
+    QuestionItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        question_text:
+          type: string
+        difficulty:
+          type: integer
+        question_type:
+          type: string
+          enum: [技术题, 行为题, 场景题, 压力题]
+        keywords:
+          type: array
+          items:
+            type: string
+          description: 评分关键词列表
+      required:
+        - id
+        - question_text
+        - difficulty
+        - question_type
+
+    SessionResponse:
+      type: object
+      properties:
+        session_id:
+          type: integer
+        status:
+          type: string
+          enum: [进行中, 已结束]
+        current_question:
+          $ref: '#/components/schemas/QuestionWithAudio'
+      required:
+        - session_id
+        - status
+        - current_question
+
+    QuestionWithAudio:
+      type: object
+      properties:
+        question_id:
+          type: integer
+        question_text:
+          type: string
+        audio_url:
+          type: string
+          format: uri
+          description: TTS 音频 URL（降级时为空字符串）
+        avatar_state:
+          type: string
+          enum: [说话, 思考, 静止]
+          description: 数字人头像状态
+      required:
+        - question_id
+        - question_text
+        - audio_url
+        - avatar_state
+
+    SessionListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        position_title:
+          type: string
+        status:
+          type: string
+          enum: [进行中, 已结束]
+        final_score:
+          type: number
+          format: float
+          nullable: true
+          description: 最终得分（未结束时为 null）
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - position_title
+        - status
+        - start_time
+
+    SessionDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        position_title:
+          type: string
+        status:
+          type: string
+          enum: [进行中, 已结束]
+        final_score:
+          type: number
+          format: float
+          nullable: true
+        feedback:
+          type: string
+          nullable: true
+          description: 面试反馈
+        dialogue_logs:
+          type: array
+          items:
+            $ref: '#/components/schemas/DialogueLog'
+          description: 对话日志
+        start_time:
+          type: string
+          format: date-time
+        end_time:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - position_title
+        - status
+        - dialogue_logs
+        - start_time
+
+    DialogueLog:
+      type: object
+      properties:
+        question_id:
+          type: integer
+        question_text:
+          type: string
+        answer:
+          type: string
+        score:
+          type: integer
+          description: 单题得分（0-100）
+        is_follow_up:
+          type: boolean
+          description: 是否为追问
+      required:
+        - question_id
+        - question_text
+        - answer
+        - score
+
+    NextQuestionResponse:
+      type: object
+      properties:
+        next_question:
+          $ref: '#/components/schemas/QuestionWithAudio'
+        current_score:
+          type: integer
+          description: 当前累计得分
+        is_finished:
+          type: boolean
+          description: 是否题目用完
+      required:
+        - next_question
+        - current_score
+        - is_finished
+
+    EndSessionResponse:
+      type: object
+      properties:
+        session_id:
+          type: integer
+        final_score:
+          type: number
+          format: float
+          description: 最终总分（0-100）
+        feedback:
+          type: string
+          description: 面试反馈与建议
+        dimension_scores:
+          type: object
+          properties:
+            professional:
+              type: integer
+              description: 专业能力得分
+            logic:
+              type: integer
+              description: 逻辑思维得分
+            communication:
+              type: integer
+              description: 沟通表达得分
+            match:
+              type: integer
+              description: 岗位匹配度得分
+      required:
+        - session_id
+        - final_score
+        - feedback
+
+    TTSResponse:
+      type: object
+      properties:
+        audio_url:
+          type: string
+          format: uri
+          description: 音频文件 URL（降级时为空字符串）
+        text:
+          type: string
+          description: 原始文本
+        duration:
+          type: number
+          format: float
+          description: 音频时长（秒）
+      required:
+        - audio_url
+        - text
+
+    # ---------- 错误响应 ----------
+    ErrorResponse:
+      type: object
+      properties:
+        error_code:
+          type: string
+          description: |
+            统一错误码，格式：{类别}_{3位数字}
+            
+            分类说明：
+            - PARAM_xxx: 参数错误（400）
+            - AUTH_xxx: 认证错误（401/403）
+            - NOT_FOUND_xxx: 资源不存在（404）
+            - BUSINESS_xxx: 业务错误（400）
+            - RATE_LIMIT_xxx: 限流错误（429）
+            - SERVER_xxx: 服务端错误（500/503）
+            
+            常见错误码：
+            - PARAM_001: 参数缺失
+            - PARAM_002: 参数格式错误
+            - PARAM_003: 参数值越界
+            - PARAM_004: 参数值重复（如用户名已存在）
+            - AUTH_001: Token 缺失
+            - AUTH_002: Token 无效
+            - AUTH_003: Token 已过期
+            - AUTH_004: 用户名或密码错误
+            - AUTH_005: 权限不足
+            - NOT_FOUND_001: 用户不存在
+            - NOT_FOUND_002: 简历不存在
+            - NOT_FOUND_003: 岗位不存在
+            - NOT_FOUND_004: 面试会话不存在
+            - BUSINESS_001: 会话已结束
+            - BUSINESS_002: 回答内容为空
+            - RATE_LIMIT_001: 接口调用频率超限
+            - SERVER_001: 服务器内部错误
+            - SERVER_002: 数据库连接失败
+          example: "AUTH_004"
+        message:
+          type: string
+          description: 错误信息（中文，面向开发者）
+          example: "用户名或密码错误"
+        details:
+          type: object
+          additionalProperties: true
+          description: 错误详情（可选，如具体字段名等）
+          example: {"field": "username"}
+      required:
+        - error_code
+        - message
