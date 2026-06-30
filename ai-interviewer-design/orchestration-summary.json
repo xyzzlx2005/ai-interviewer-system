@@ -1,0 +1,67 @@
+{
+  "project": {
+    "name": "AI 面试官形象设计",
+    "operation": "create",
+    "designRead": "AI interview avatar showcase / job seekers / professional calm trust / medium density / avoid generic AI robot imagery",
+    "designDials": {
+      "layoutVariance": 2,
+      "motionIntensity": 1,
+      "visualDensity": 3
+    }
+  },
+  "designSource": {
+    "libraryIdentity": {
+      "name": "谷歌",
+      "id": "dl_builtin_google",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\ZLX\\.trae-cn\\design_libraries\\dl_builtin_google",
+      "versionSource": "selected-context"
+    },
+    "styleConstraints": {
+      "radiusMax": 8,
+      "staticShadowAlphaMax": 0.05
+    }
+  },
+  "pages": [
+    {
+      "nodeId": "page-interviewer",
+      "title": "AI 面试官形象展示",
+      "htmlSrc": "pages/interviewer.html",
+      "pageIndex": 1,
+      "visualNorthStar": "Professional interview avatar showcase with clean Google-style layout, emphasizing the interviewer's authoritative yet approachable presence",
+      "compositionPattern": "centered-hero-with-status-indicators",
+      "componentPlan": {
+        "contractKind": "library",
+        "contractFile": "c:\\Users\\ZLX\\.trae-cn\\design_libraries\\dl_builtin_google\\components\\index.json"
+      },
+      "imagePlan": [
+        {
+          "role": "critical-hero",
+          "sectionType": "hero",
+          "filename": "interviewer-avatar.jpg",
+          "semanticDescription": "Professional interview avatar - young Asian man in dark navy suit, white shirt, navy tie, steeple hand gesture",
+          "status": "generated"
+        }
+      ],
+      "continuityAnchors": {
+        "colorSystem": "Google blue #4285f4 primary, white background, slate text",
+        "shapeSystem": "8px radius baseline, structured gently rounded",
+        "typographySystem": "DM Sans for UI, clean modern sans-serif",
+        "surfaceAndDepth": "Near-zero shadow, tonal contrast, border-led"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "filename": "interviewer-avatar.jpg",
+      "role": "critical-hero",
+      "sectionType": "hero",
+      "semanticDescription": "Professional interview avatar - young Asian man in dark navy suit",
+      "owningPage": "page-interviewer",
+      "status": "generated"
+    }
+  ],
+  "wiringPlan": [],
+  "hiddenInteractionPlan": []
+}

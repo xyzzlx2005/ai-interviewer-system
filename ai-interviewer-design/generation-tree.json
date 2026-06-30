@@ -1,0 +1,25 @@
+{
+  "root": {
+    "nodeId": "gen-project-shell",
+    "kind": "project-shell",
+    "pageIds": ["page-interviewer"],
+    "output": null,
+    "sharedRegions": ["header", "body-frame", "footer"],
+    "privateRegions": [],
+    "mutableSlots": ["pageTitle", "pageContent"],
+    "status": "planned",
+    "children": [
+      {
+        "nodeId": "gen-page-interviewer",
+        "kind": "page-leaf",
+        "pageIds": ["page-interviewer"],
+        "output": "pages/interviewer.html",
+        "sharedRegions": [],
+        "privateRegions": ["interviewer-hero", "status-demo", "info-section"],
+        "mutableSlots": [],
+        "status": "planned",
+        "children": []
+      }
+    ]
+  }
+}

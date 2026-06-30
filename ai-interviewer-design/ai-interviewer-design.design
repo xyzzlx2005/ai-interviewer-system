@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "id": "page-interviewer",
+      "title": "AI 面试官形象展示",
+      "type": "page",
+      "version": 1,
+      "createdAt": 1782714000000,
+      "canvasData": {
+        "x": 0,
+        "y": 0,
+        "group": 0
+      },
+      "devMetadata": {
+        "htmlSrc": "pages/interviewer.html",
+        "interactions": []
+      }
+    },
+    {
+      "id": "image-001",
+      "title": "面试官形象头像",
+      "type": "image",
+      "version": 1,
+      "createdAt": 1782714000000,
+      "canvasData": {
+        "x": 0,
+        "y": 562
+      },
+      "devMetadata": {
+        "imageSrc": "assets/interviewer-avatar.jpg"
+      }
+    }
+  ],
+  "config": {
+    "autoLayout": true,
+    "deviceType": "desktop",
+    "projectName": "AI 面试官形象设计",
+    "designLibrary": {
+      "name": "谷歌",
+      "id": "dl_builtin_google",
+      "version": null,
+      "scope": "built-in-global",
+      "path": "c:\\Users\\ZLX\\.trae-cn\\design_libraries\\dl_builtin_google",
+      "versionSource": "selected-context"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3748"/>
+      <stop offset="100%" stop-color="#1A202C"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBD38D"/>
+      <stop offset="100%" stop-color="#F6AD55"/>
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3748"/>
+      <stop offset="100%" stop-color="#1A202C"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <circle cx="200" cy="200" r="190" fill="url(#bgGrad)" opacity="0.5"/>
+  
+  <ellipse cx="200" cy="420" rx="120" ry="40" fill="#1A202C"/>
+  <path d="M100 340 Q100 280 150 270 L250 270 Q300 280 300 340 L300 460 L100 460 Z" fill="url(#suitGrad)"/>
+  <path d="M175 270 L200 340 L225 270" fill="#E2E8F0"/>
+  <circle cx="200" cy="355" r="8" fill="#4A5568"/>
+  
+  <ellipse cx="200" cy="200" rx="85" ry="95" fill="url(#skinGrad)"/>
+  
+  <path d="M115 175 Q115 100 200 90 Q285 100 285 175 Q285 160 260 150 Q230 140 200 140 Q170 140 140 150 Q115 160 115 175" fill="url(#hairGrad)"/>
+  <ellipse cx="130" cy="185" rx="15" ry="25" fill="url(#hairGrad)"/>
+  <ellipse cx="270" cy="185" rx="15" ry="25" fill="url(#hairGrad)"/>
+  
+  <g filter="url(#glow)">
+    <rect x="125" y="170" width="150" height="38" rx="18" fill="none" stroke="#FBBF24" stroke-width="3"/>
+    <line x1="200" y1="189" x2="200" y2="205" stroke="#FBBF24" stroke-width="3"/>
+    <circle cx="162" cy="189" r="18" fill="#E2E8F0" opacity="0.1"/>
+    <circle cx="238" cy="189" r="18" fill="#E2E8F0" opacity="0.1"/>
+  </g>
+  
+  <ellipse cx="162" cy="182" rx="11" ry="13" fill="#1A202C"/>
+  <circle cx="166" cy="176" r="4" fill="#FFFFFF"/>
+  <ellipse cx="238" cy="182" rx="11" ry="13" fill="#1A202C"/>
+  <circle cx="242" cy="176" r="4" fill="#FFFFFF"/>
+  
+  <path d="M145 170 Q155 158 175 165" fill="none" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+  <path d="M255 170 Q245 158 225 165" fill="none" stroke="#2D3748" stroke-width="3" stroke-linecap="round"/>
+  
+  <path d="M190 228 Q200 220 210 228" fill="none" stroke="#C05621" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <path d="M180 258 Q200 250 220 258" fill="none" stroke="#C05621" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <path d="M140 195 Q150 180 168 182" fill="none" stroke="#2D3748" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <path d="M260 195 Q250 180 232 182" fill="none" stroke="#2D3748" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  
+  <ellipse cx="140" cy="225" rx="10" ry="7" fill="#F6AD55" opacity="0.3"/>
+  <ellipse cx="260" cy="225" rx="10" ry="7" fill="#F6AD55" opacity="0.3"/>
+  
+  <ellipse cx="295" cy="275" rx="22" ry="18" fill="url(#skinGrad)"/>
+  <path d="M280 280 Q295 300 310 290 Q315 285 310 278 Q295 270 280 280" fill="url(#skinGrad)"/>
+  
+  <g opacity="0.7">
+    <circle cx="105" cy="120" r="3" fill="#FBBF24">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="85" cy="150" r="2" fill="#FBBF24">
+      <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite" begin="0.3s"/>
+    </circle>
+    <circle cx="100" cy="180" r="2.5" fill="#FBBF24">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite" begin="0.6s"/>
+    </circle>
+  </g>
+</svg>
