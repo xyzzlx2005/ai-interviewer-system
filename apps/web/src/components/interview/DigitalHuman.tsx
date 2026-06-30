@@ -21,11 +21,12 @@
  *  - 条件渲染使用三元运算符（rendering-conditional-render）
  *  - 依赖项使用原始类型（rerender-dependencies）
  */
-import { useMemo, useState, type CSSProperties } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Volume2Icon, Loader2Icon, MicIcon, CircleCheckIcon } from 'lucide-react'
 
 import {
   AVATAR_EFFECT_CONFIG,
+  AVATAR_SOURCES,
   DIGITAL_HUMAN_CONFIG,
   STATUS_COLORS,
 } from '@/components/interview/digital-human-config'
@@ -67,9 +68,6 @@ const EFFECT_BIND_JSON =
 const STATE_COLORS_JSON =
   '{"idle":"#22D3EE","listening":"#34D399","thinking":"#FBBF24","speaking":"#F472B6","ended":"#94A3B8"}'
 
-/** 静态头像素材路径（public 目录） */
-const AVATAR_SRC = '/avatar/interviewer.svg'
-
 export function DigitalHuman({
   audioUrl,
   status,
@@ -77,7 +75,7 @@ export function DigitalHuman({
   onSpeakingEnd,
   onError,
 }: DigitalHumanProps) {
-  const { scale, needsActivation, activate } = useAudioAnalyser({
+  const { scale, needsActivation, activate, stop } = useAudioAnalyser({
     audioUrl,
     onEnded: onSpeakingEnd,
     onError,
@@ -88,6 +86,101 @@ export function DigitalHuman({
   const isListening = status === 'listening'
   const isIdle = status === 'idle'
   const [avatarError, setAvatarError] = useState(false)
+  const [isBlinking, setIsBlinking] = useState(false)
+  const blinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  const canBlink = isIdle || isListening
+
+  useEffect(() => {
+    if (!canBlink) {
+      if (blinkTimerRef.current) {
+        clearTimeout(blinkTimerRef.current)
+        blinkTimerRef.current = null
+      }
+      setIsBlinking(false)
+      return
+    }
+
+    const scheduleBlink = () => {
+      const baseInterval = isIdle
+        ? DIGITAL_HUMAN_CONFIG.idle.blinkIntervalMs
+        : DIGITAL_HUMAN_CONFIG.listening.blinkIntervalMs
+      const offset = DIGITAL_HUMAN_CONFIG.blink.randomOffsetMs
+      const delay = baseInterval + (Math.random() - 0.5) * 2 * offset
+      blinkTimerRef.current = setTimeout(() => {
+        setIsBlinking(true)
+        setTimeout(() => {
+          setIsBlinking(false)
+          scheduleBlink()
+        }, DIGITAL_HUMAN_CONFIG.blink.closeDurationMs)
+      }, delay)
+    }
+
+    scheduleBlink()
+    return () => {
+      if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current)
+    }
+  }, [canBlink, isIdle, isListening])
+
+  /**
+   * Opt-3 autoplay 解锁（spec.md §Opt-3 Scenario 1）。
+   *
+   * 浏览器 autoplay policy：首次音频播放必须由用户手势触发。用户从岗位页点击"开始面试"
+   * 进入面试舱后，AudioContext 可能处于 suspended 状态导致 TTS 被拦截。
+   *
+   * 解锁策略：
+   *  - 监听全局首次用户交互（click/touchend/keydown）
+   *  - 交互触发时设置 autoplayUnlocked=true，并自动调用 activate() 重试播放
+   *  - once: true 确保只触发一次，避免重复绑定
+   *
+   * 与 useAudioAnalyser.activate() 的协同：
+   *  - needsActivation=true 表示 TTS 被 autoplay 拦截，等待用户激活
+   *  - autoplayUnlocked=true 表示用户已与页面交互，可自动重试
+   *  - 两者同时满足时，自动调用 activate() 重试播放 pendingUrl
+   *
+   * 性能规则：依赖原始类型 needsActivation + 稳定引用 activate（useCallback）。
+   */
+  const [autoplayUnlocked, setAutoplayUnlocked] = useState(false)
+
+  useEffect(() => {
+    if (autoplayUnlocked) return
+    const unlock = () => setAutoplayUnlocked(true)
+    // 任意用户手势均可解锁（click/touchend/keydown），once 避免重复触发
+    window.addEventListener('click', unlock, { once: true })
+    window.addEventListener('touchend', unlock, { once: true })
+    window.addEventListener('keydown', unlock, { once: true })
+    return () => {
+      window.removeEventListener('click', unlock)
+      window.removeEventListener('touchend', unlock)
+      window.removeEventListener('keydown', unlock)
+    }
+  }, [autoplayUnlocked])
+
+  // autoplay 解锁后，若 TTS 仍被拦截，自动重试播放
+  useEffect(() => {
+    if (autoplayUnlocked && needsActivation) {
+      activate()
+    }
+  }, [autoplayUnlocked, needsActivation, activate])
+
+  /**
+   * 全双工打断 TTS 停止（Req-3 子任务 3.4）：
+   * 当数字人离开 speaking 态时（含 speaking→listening 打断、speaking→thinking 自然结束），
+   * 立即停止 TTS 音频播放。
+   *
+   * 设计说明：
+   *  - useAudioAnalyser 仅在 audioUrl 变化时触发播放/清理，不监听 status；
+   *    故在此处通过 useEffect 响应 status 变化主动调用 stop。
+   *  - stop 内部为 teardownPlayback：暂停 audioRef + 清理 source/RAF，
+   *    不会触发 onEnded 回调（打断非自然结束，避免父组件误判切 thinking）。
+   *  - 自然结束场景：audio.onended 已先触发 teardownPlayback，此处 stop 为空操作（null 检查）。
+   *  - 依赖原始类型 status + 稳定引用 stop（useCallback），符合 rerender-dependencies。
+   */
+  useEffect(() => {
+    if (status !== 'speaking') {
+      stop()
+    }
+  }, [status, stop])
 
   /**
    * 头像 inline 样式：按状态绑定动效（互斥）。
@@ -203,19 +296,11 @@ export function DigitalHuman({
           style={{ backgroundColor: `${STATUS_COLORS.idle}26` }}
         />
 
-        {/* 摆动层（仅 thinking 态启用 CSS 摆动动画，其余态静止） */}
-        <div
-          className="relative"
-          style={{
-            transformOrigin: 'bottom center',
-            animation: isThinking
-              ? `digital-human-sway ${DIGITAL_HUMAN_CONFIG.thinking.swayPeriodMs}ms ease-in-out infinite`
-              : 'none',
-          }}
-        >
+        {/* 头像容器：图片保持静态，动效通过外层光晕和滤镜实现，避免整体晃动 */}
+        <div className="relative">
           {avatarError ? (
             <div
-              className="flex size-48 items-center justify-center rounded-2xl bg-gradient-to-b from-slate-100 to-slate-50 text-3xl font-semibold text-primary ring-1 ring-border/60 lg:size-64"
+              className="flex size-48 items-center justify-center rounded-2xl bg-gradient-to-b from-[#1E3A5F] to-[#0A192F] text-3xl font-semibold text-primary ring-1 ring-border/60 lg:size-64"
               style={avatarStyle}
               role="img"
               aria-label="AI 面试官"
@@ -223,29 +308,72 @@ export function DigitalHuman({
               AI
             </div>
           ) : (
-            <img
-              src={AVATAR_SRC}
-              alt="AI 面试官"
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              data-role="avatar-image"
-              data-state-bind="avatarState"
-              data-effect-bind={EFFECT_BIND_JSON}
+            <div
+              className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#1E3A5F] to-[#0A192F] ring-1 ring-border/40 shadow-sm size-48 lg:size-64"
               style={avatarStyle}
-              onError={() => setAvatarError(true)}
-              className={cn(
-                'size-48 select-none rounded-2xl object-contain lg:size-64 ring-1 ring-border/40 bg-white shadow-sm',
-                // idle 态呼吸灯：opacity 0.8↔1.0 缓慢交替（spec.md §4.5）
-                // 非 idle 态移除该 class，由 inline style 控制 opacity
-                isIdle && 'animate-digital-human-breath',
-              )}
-            />
+            >
+              {(Object.keys(AVATAR_SOURCES) as DigitalHumanStatus[]).map((s) => (
+                <img
+                  key={s}
+                  src={AVATAR_SOURCES[s]}
+                  alt={s === status ? 'AI 面试官' : ''}
+                  aria-hidden={s !== status}
+                  draggable={false}
+                  loading="lazy"
+                  decoding="async"
+                  data-role={s === status ? 'avatar-image' : 'avatar-image-hidden'}
+                  data-state-bind={s === status ? 'avatarState' : undefined}
+                  data-effect-bind={s === status ? EFFECT_BIND_JSON : undefined}
+                  data-avatar-state={s}
+                  onError={() => s === 'idle' && setAvatarError(true)}
+                  className={cn(
+                    'absolute inset-0 size-full select-none object-contain transition-opacity',
+                    s === status ? 'opacity-100' : 'opacity-0',
+                    s === status && isIdle && 'animate-digital-human-breath',
+                  )}
+                  style={{
+                    transitionDuration: `${DIGITAL_HUMAN_CONFIG.stateTransitionMs}ms`,
+                    transitionTimingFunction: AVATAR_EFFECT_CONFIG.transitionTiming,
+                  }}
+                />
+              ))}
+              <div
+                className={cn(
+                  'pointer-events-none absolute inset-0 transition-opacity',
+                  isBlinking ? 'opacity-100' : 'opacity-0',
+                )}
+                aria-hidden="true"
+                style={{
+                  transitionDuration: `${DIGITAL_HUMAN_CONFIG.blink.closeDurationMs / 2}ms`,
+                }}
+              >
+                <div
+                  className="absolute rounded-full bg-[#1A202C]"
+                  style={{
+                    width: '11%',
+                    height: isBlinking ? '4.5%' : '0%',
+                    left: '34.5%',
+                    top: '36.5%',
+                    transition: `height ${DIGITAL_HUMAN_CONFIG.blink.closeDurationMs / 2}ms ease-in-out`,
+                  }}
+                />
+                <div
+                  className="absolute rounded-full bg-[#1A202C]"
+                  style={{
+                    width: '11%',
+                    height: isBlinking ? '4.5%' : '0%',
+                    left: '54.5%',
+                    top: '36.5%',
+                    transition: `height ${DIGITAL_HUMAN_CONFIG.blink.closeDurationMs / 2}ms ease-in-out`,
+                  }}
+                />
+              </div>
+            </div>
           )}
         </div>
 
-        {/* autoplay 拦截时的激活按钮（保留现有降级机制） */}
-        {needsActivation ? (
+        {/* autoplay 拦截时的激活按钮（Opt-3：用户交互后自动解锁，仅在未解锁时显示） */}
+        {needsActivation && !autoplayUnlocked ? (
           <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-background/75 backdrop-blur-sm">
             <Button
               type="button"

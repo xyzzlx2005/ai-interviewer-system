@@ -17,7 +17,7 @@ export function SiteFooter() {
           </div>
           <span className="font-medium text-foreground/80">AI 模拟面试官与职业规划系统</span>
         </div>
-        <p className="text-xs">&copy; {year} 教学实践项目 &middot; 零预算方案</p>
+        <p className="text-xs">&copy; {year} AI 模拟面试官与职业规划系统</p>
       </div>
     </footer>
   )

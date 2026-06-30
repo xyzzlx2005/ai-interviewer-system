@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 
+import { AssessmentReportPage } from '@/pages/AssessmentReportPage'
 import { RootLayout } from '@/layouts/RootLayout'
 import { HistoryDetailPage } from '@/pages/HistoryDetailPage'
 import { HistoryPage } from '@/pages/HistoryPage'
@@ -23,6 +24,7 @@ import { ProtectedRoute } from '@/routes/ProtectedRoute'
  *   - /interview/:id    模拟面试
  *   - /history          面试记录列表
  *   - /history/:id      面试记录详情
+ *   - /report/:sessionId  评估报告详情（Task 19）
  * - 兜底：* → 404
  *
  * 守卫逻辑见 ProtectedRoute：未登录重定向 /login 并记录来源路径。
@@ -40,6 +42,7 @@ export function AppRoutes() {
           <Route path="/interview/:id" element={<InterviewPage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<HistoryDetailPage />} />
+          <Route path="/report/:sessionId" element={<AssessmentReportPage />} />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

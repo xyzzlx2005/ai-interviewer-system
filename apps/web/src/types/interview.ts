@@ -1,5 +1,4 @@
-/**
- * 面试相关类型（与 openapi.yaml interview 标签下的 schema 对齐）
+/** 面试相关类型（与 openapi.yaml interview 标签下的 schema 对齐）
  *
  * 契约对齐：
  * - QuestionWithAudio  ↔ openapi QuestionWithAudio（含 TTS 音频与数字人状态）
@@ -9,8 +8,12 @@
  * - DialogueLog        ↔ openapi DialogueLog
  * - NextQuestionResponse ↔ openapi NextQuestionResponse
  * - EndSessionResponse ↔ openapi EndSessionResponse
+ * - CandidateQuestionRequest / CandidateAnswerResponse ↔ 反问环节
  */
 import type { Difficulty } from './position'
+
+/** 压力等级（L1=温和, L2=普通, L3=高压） */
+export type PressureLevel = 'L1' | 'L2' | 'L3'
 
 /** 面试会话状态（与 openapi 枚举一致） */
 export type SessionStatus = '进行中' | '已结束'
@@ -34,6 +37,8 @@ export interface CreateSessionRequest {
   position_id: number
   /** 难度等级 1-5，默认 3 */
   difficulty?: Difficulty
+  /** 压力等级 L1/L2/L3，默认 L2 */
+  pressure_level?: PressureLevel
 }
 
 /** 创建会话响应（含第一道题目） */
@@ -66,16 +71,60 @@ export interface DialogueLog {
   is_follow_up?: boolean
 }
 
-/** 维度评分（结束面试响应中的分项得分） */
+/** 维度评分（结束面试响应中的分项得分，5维） */
 export interface DimensionScores {
   /** 专业能力得分 */
   professional: number
   /** 逻辑思维得分 */
-  logic: number
+  logical: number
   /** 沟通表达得分 */
   communication: number
+  /** 抗压能力得分 */
+  resilience: number
   /** 岗位匹配度得分 */
-  match: number
+  fit: number
+}
+
+/** 逐题点评 */
+export interface QuestionReview {
+  question_id: number
+  question_text: string
+  question_type: string
+  user_answer: string
+  score: number
+  highlights: string[]
+  improvements: string[]
+}
+
+/** 改进建议 */
+export interface ImprovementTip {
+  title: string
+  content: string
+  practice_method: string
+  expected_effect: string
+  related_article_id: number | null
+}
+
+/** 面试评估报告完整响应 */
+export interface InterviewReportResponse {
+  report_id: number
+  session_id: number
+  total_score: number
+  dimension_scores: DimensionScores
+  strengths: string[]
+  weaknesses: string[]
+  summary: string
+  question_reviews: QuestionReview[]
+  improvement_tips: ImprovementTip[]
+  is_degraded: boolean
+  created_at: string
+}
+
+/** 报告生成中响应 */
+export interface ReportGeneratingResponse {
+  status: string
+  estimated_time: number
+  message: string
 }
 
 /** 面试详情（含完整对话回放） */
@@ -110,6 +159,15 @@ export interface NextQuestionResponse {
   current_score: number
   /** 是否题目用完 */
   is_finished: boolean
+  /** next_question 是否为追问 */
+  is_follow_up?: boolean
+  /**
+   * 是否降级到题库出题（openapi.yaml NextQuestionResponse.degraded）。
+   * - false：DeepSeek 正常 AI 出题
+   * - true：DeepSeek 超时降级到内存题库出题
+   * 前端根据此字段显示"AI 正在思考中，已切换至题库出题"提示弹窗。
+   */
+  degraded?: boolean
 }
 
 /** 结束面试响应（含总分与维度评分） */
@@ -121,6 +179,8 @@ export interface EndSessionResponse {
   feedback: string
   /** 维度评分（可选） */
   dimension_scores?: DimensionScores
+  /** 评估报告 ID（可用于跳转到完整报告页） */
+  report_id?: number | null
 }
 
 /** 获取面试记录列表查询参数 */
@@ -129,4 +189,23 @@ export interface GetSessionsParams {
   status?: SessionStatus
   /** 返回数量限制，默认 20 */
   limit?: number
+}
+
+/** 候选人反问请求体 */
+export interface CandidateQuestionRequest {
+  session_id: number
+  /** 候选人提出的问题 */
+  question: string
+}
+
+/** 候选人反问回答响应 */
+export interface CandidateAnswerResponse {
+  /** AI 面试官的回答 */
+  answer: string
+  /** 问题质量评分 0-100 */
+  question_score: number
+  /** 问题分类 */
+  question_category: string
+  /** 回答音频 URL（TTS 降级时为空字符串） */
+  audio_url: string
 }

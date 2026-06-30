@@ -19,9 +19,11 @@
  * 设计取舍：纯展示组件，所有数据由父组件（HistoryDetailPage）传入，
  * 不含数据获取与错误处理逻辑，便于复用与测试。
  */
-import { Award, Clock, MessageSquare } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Award, BarChart3, Clock, MessageSquare } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { formatDateTime } from '@/lib/format'
@@ -34,6 +36,7 @@ export interface SessionDetailProps {
 }
 
 export function SessionDetail({ session }: SessionDetailProps) {
+  const navigate = useNavigate()
   const statusBadge = getStatusBadge(session.status)
   const scoreBadge = session.final_score !== null ? getScoreBadge(session.final_score) : null
   const isFinished = session.status === '已结束'
@@ -105,6 +108,14 @@ export function SessionDetail({ session }: SessionDetailProps) {
                 <p className="text-sm text-muted-foreground">暂无反馈</p>
               )}
             </div>
+            <Button
+              variant="default"
+              onClick={() => navigate(`/report/${session.id}`)}
+              className="w-fit gap-2 bg-brand-gradient hover:opacity-90 transition-opacity"
+            >
+              <BarChart3 className="size-4" />
+              查看完整评估报告
+            </Button>
           </CardContent>
         </Card>
       ) : null}

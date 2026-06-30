@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -106,10 +107,12 @@ export function SiteHeader() {
               />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-48">
-              <DropdownMenuLabel className="flex flex-col gap-0.5">
-                <span className="text-xs text-muted-foreground">当前用户</span>
-                <span>{user?.username ?? '用户'}</span>
-              </DropdownMenuLabel>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel className="flex flex-col gap-0.5">
+                  <span className="text-xs text-muted-foreground">当前用户</span>
+                  <span>{user?.username ?? '用户'}</span>
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onClick={handleLogout} className="gap-2">
                 <LogOutIcon className="size-4" aria-hidden="true" />

@@ -171,7 +171,7 @@ export function RegisterPage() {
         </div>
 
         {/* 底部版权 */}
-        <div className="relative z-10 text-xs text-white/75">教学实践项目 &middot; 零预算方案</div>
+        <div className="relative z-10 text-xs text-white/75">AI 模拟面试官与职业规划系统</div>
       </div>
 
       {/* 右侧表单区 */}

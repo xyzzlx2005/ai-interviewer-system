@@ -74,11 +74,19 @@ test.describe('模拟面试流程', () => {
     // 题号 Badge
     await expect(page.getByText('第 1 题')).toBeVisible()
     // 岗位名称（来自 SessionDetail.position_title）
-    await expect(page.getByText('前端工程师')).toBeVisible()
-    // 当前得分初始为 0
-    await expect(page.getByText(/当前得分/)).toContainText('0')
-    // 数字人 thinking 态文案（audio_url 为空 → TTS 降级）
-    await expect(page.getByText('等待回答')).toBeVisible()
+    // 限定到 question-display 区，避免与 RoleSelector 岗位切换矩阵按钮、
+    // StatusFooter "岗位:前端工程师" 文本冲突导致 strict mode violation
+    await expect(
+      page.locator('[data-role="question-display"]').getByText('前端工程师'),
+    ).toBeVisible()
+    // 当前得分初始为 0（徽章式显示，标签与分值为独立元素）
+    await expect(page.getByText('当前得分')).toBeVisible()
+    await expect(
+      page.locator('[data-role="question-display"]').locator('.bg-primary\\/10'),
+    ).toContainText('0')
+    // 数字人稳定状态（TTS 降级：2s speaking 后自动切 listening，稳定态为 listening）
+    // 验证 StatusIndicator 组件存在且处于有效状态（选择 data-subrole 以区分 DigitalHuman 内的 figcaption）
+    await expect(page.locator('[data-subrole="status-indicator"]')).toBeVisible()
   })
 
   test('提交回答后展示下一题与当前得分 Toast', async ({ page }) => {
@@ -134,10 +142,12 @@ test.describe('模拟面试流程', () => {
       }),
     )
 
-    // 点击「结束面试」弹出确认框
+    // 点击「结束面试」弹出确认框（Opt-2 三选项对话框）
     await page.getByRole('button', { name: '结束面试' }).click()
-    await expect(page.getByText('结束面试？')).toBeVisible()
-    await expect(page.getByText('结束后将生成最终评分，无法继续回答当前题目。')).toBeVisible()
+    await expect(page.getByText('接下来如何处理这场面试?')).toBeVisible()
+    await expect(
+      page.getByText('可继续答题、稍后继续（保留当前进度）或确认结束（生成评分）。'),
+    ).toBeVisible()
 
     // 确认结束
     await page.getByRole('button', { name: '确认结束' }).click()
@@ -146,11 +156,19 @@ test.describe('模拟面试流程', () => {
     await expect(page.getByText('面试已完成')).toBeVisible()
     // 总分
     await expect(page.getByText('82')).toBeVisible()
-    // 维度评分（精确匹配维度标签 span，避免与 AI 反馈文案中的同名子串冲突导致 strict mode 违规）
-    await expect(page.getByText('专业能力', { exact: true })).toBeVisible()
-    await expect(page.getByText('逻辑思维', { exact: true })).toBeVisible()
-    await expect(page.getByText('沟通表达', { exact: true })).toBeVisible()
-    await expect(page.getByText('岗位匹配度', { exact: true })).toBeVisible()
+    // 五维雷达图
+    await expect(page.locator('[data-role="radar-chart"]')).toBeVisible()
+    // 优劣势分析
+    await expect(page.locator('[data-role="strengths-analysis"]')).toBeVisible()
+    await expect(page.locator('[data-role="weaknesses-analysis"]')).toBeVisible()
+    // 维度评分（限定在 dimension-scores 范围内，避免与雷达图文字冲突）
+    const dimScores = page.locator('[data-role="dimension-scores"]')
+    await expect(dimScores.getByText('专业能力', { exact: true })).toBeVisible()
+    await expect(dimScores.getByText('逻辑思维', { exact: true })).toBeVisible()
+    await expect(dimScores.getByText('沟通表达', { exact: true })).toBeVisible()
+    await expect(dimScores.getByText('岗位匹配度', { exact: true })).toBeVisible()
+    // AI 反馈
+    await expect(page.locator('[data-role="ai-feedback"]')).toBeVisible()
     // 成功 Toast
     await expect(page.getByText('面试已结束，查看你的评分')).toBeVisible()
   })
@@ -159,13 +177,13 @@ test.describe('模拟面试流程', () => {
     await enterInterview(page)
 
     await page.getByRole('button', { name: '结束面试' }).click()
-    await expect(page.getByText('结束面试？')).toBeVisible()
+    await expect(page.getByText('接下来如何处理这场面试?')).toBeVisible()
 
-    // 取消
-    await page.getByRole('button', { name: '取消' }).click()
+    // 取消（继续答题）
+    await page.getByRole('button', { name: '继续答题' }).click()
 
     // 对话框关闭，仍在面试页，首题仍在
-    await expect(page.getByText('结束面试？')).toBeHidden()
+    await expect(page.getByText('接下来如何处理这场面试?')).toBeHidden()
     await expect(page.getByText('第 1 题')).toBeVisible()
   })
 

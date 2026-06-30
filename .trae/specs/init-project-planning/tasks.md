@@ -1,6 +1,16 @@
 # Tasks
 
 > 标注 `[二期]` 的任务在 MVP 完成后启动。
+>
+> **完成状态汇总**（2026-06-29 同步）：
+> - Task 1-8（后端 + 数字人）：✅ 已完成（详见 `docs/Task1-8任务完成汇报.md`，2026-06-26）
+> - Task 10（用户门户 Web 端）：✅ 已完成（详见 `.trae/specs/task10-web-portal/tasks.md`，2026-06-26，34/34 E2E 通过）
+> - Task 9（微信小程序端）：⏳ 待启动（优先级 1，3-5 天）
+> - Task 11（运维管理后台）：⏳ 待启动（优先级 2，2-3 天）
+> - Task 12-13（行业数据 + 测试）：⏳ 待启动（优先级 3，3-5 天）
+> - Task 14-20：`[二期]` MVP 完成后启动
+>
+> **真源文档**：`docs/unfinished-frontend-tasks-report.md`（2026-06-29 生成，未完成前端任务清单）
 
 - [ ] Task 1: 项目初始化与 Monorepo 结构搭建
   - [ ] SubTask 1.1: 创建目录结构（apps/web, apps/admin, apps/wechat, apps/api, apps/ai, docs/）
@@ -64,7 +74,7 @@
   - [ ] SubTask 9.5: 实现数字人面试舱页面（含语音输入 + 频谱动画）
   - [ ] SubTask 9.6: 实现面试记录与结果页面
 
-- [ ] Task 10: 用户门户 Web 端
+- [x] Task 10: 用户门户 Web 端 ✅ 2026-06-26（34/34 E2E 通过）
   - [ ] SubTask 10.1: 搭建 React 项目骨架与路由
   - [ ] SubTask 10.2: 实现邮箱注册/登录页面
   - [ ] SubTask 10.3: 实现简历录入页面

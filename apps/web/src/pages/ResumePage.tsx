@@ -1,12 +1,14 @@
-import { FileText, Info } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { FileText, Info, Sparkles, ChevronDown, ChevronRight } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 
 import { ResumeForm } from '@/components/resume/ResumeForm'
+import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { ErrorState } from '@/components/ui/error-state'
 import { Field, FieldGroup } from '@/components/ui/field'
 import { Skeleton } from '@/components/ui/skeleton'
+import { cn } from '@/lib/utils'
 import { formatDateTime } from '@/lib/format'
 import { ApiError } from '@/services/api'
 import { getResume, updateResume } from '@/services/resumeService'
@@ -25,10 +27,127 @@ import type { ResumeResponse, ResumeUpdateRequest } from '@/types/resume'
  */
 type PageStatus = 'loading' | 'error' | 'notFound' | 'loaded'
 
+interface ResumeSuggestion {
+  category: string
+  priority: 'high' | 'medium' | 'low'
+  title: string
+  description: string
+}
+
+/**
+ * 简历优化建议规则引擎（P1-5 功能，前端规则生成，零成本）
+ * 基于内容长度、结构完整性、关键词丰富度等维度给出建议
+ */
+function generateResumeSuggestions(resume: {
+  education: string
+  project_exp: string
+  skills: string
+  awards?: string
+}): ResumeSuggestion[] {
+  const suggestions: ResumeSuggestion[] = []
+
+  // 教育经历分析
+  const eduLen = resume.education.trim().length
+  if (eduLen === 0) {
+    suggestions.push({
+      category: '教育经历',
+      priority: 'high',
+      title: '请补充教育经历',
+      description: '教育经历是面试官了解你的基础背景，请填写学校、专业、学历和在校时间。',
+    })
+  } else if (eduLen < 50) {
+    suggestions.push({
+      category: '教育经历',
+      priority: 'medium',
+      title: '教育经历可以更丰富',
+      description: '建议补充 GPA、核心课程、学术成果等信息，让面试官更全面地了解你的学术背景。',
+    })
+  }
+
+  // 项目经验分析
+  const projLen = resume.project_exp.trim().length
+  const hasSTAR = /负责|主导|参与|完成|优化|提升|实现|设计/g.test(resume.project_exp)
+  if (projLen === 0) {
+    suggestions.push({
+      category: '项目经验',
+      priority: 'high',
+      title: '请补充项目经验',
+      description:
+        '项目经验是技术面试的核心考察点，请详细描述你做过的项目，包括项目背景、你的职责和技术方案。',
+    })
+  } else if (projLen < 200) {
+    suggestions.push({
+      category: '项目经验',
+      priority: 'high',
+      title: '项目经验描述偏短',
+      description:
+        '建议使用 STAR 法则（情境-任务-行动-结果）展开描述，重点突出你的技术贡献和项目成果。',
+    })
+  } else if (!hasSTAR) {
+    suggestions.push({
+      category: '项目经验',
+      priority: 'medium',
+      title: '建议突出个人贡献',
+      description:
+        '在项目描述中多使用"负责""主导""实现""优化"等动词，清晰展示你在项目中的具体角色和贡献。',
+    })
+  }
+
+  // 技能分析
+  const skillsLen = resume.skills.trim().length
+  const skillCount = resume.skills
+    .trim()
+    .split(/[,，、\n；;]/)
+    .filter((s) => s.trim().length > 0).length
+  if (skillsLen === 0) {
+    suggestions.push({
+      category: '技能清单',
+      priority: 'high',
+      title: '请补充技能清单',
+      description:
+        '列出你掌握的技术栈，包括编程语言、框架、工具等，帮助面试官快速评估你的技术广度。',
+    })
+  } else if (skillCount < 5) {
+    suggestions.push({
+      category: '技能清单',
+      priority: 'medium',
+      title: '技能清单可以更全面',
+      description:
+        '建议从编程语言、框架、数据库、工具等多个维度梳理你的技能，数量建议在 8-15 项左右。',
+    })
+  }
+
+  // 奖项与荣誉
+  const awardsLen = (resume.awards ?? '').trim().length
+  if (awardsLen === 0) {
+    suggestions.push({
+      category: '奖项荣誉',
+      priority: 'low',
+      title: '可补充奖项与荣誉',
+      description:
+        '如果有竞赛获奖、奖学金、认证证书等，补充上去可以增加简历亮点。没有也没关系，可以跳过。',
+    })
+  }
+
+  // 整体建议
+  if (projLen >= 200 && skillCount >= 5 && eduLen >= 50) {
+    suggestions.unshift({
+      category: '整体评估',
+      priority: 'low',
+      title: '简历结构完整，继续优化细节',
+      description:
+        '你的简历已经包含了核心要素，建议进一步量化项目成果（如"提升性能 30%""减少 bug 50%"），让成果更有说服力。',
+    })
+  }
+
+  return suggestions
+}
+
 export function ResumePage() {
   const [status, setStatus] = useState<PageStatus>('loading')
   const [resume, setResume] = useState<ResumeResponse | null>(null)
   const [loadError, setLoadError] = useState('')
+  const [showSuggestions, setShowSuggestions] = useState(true)
 
   const loadResume = useCallback(async () => {
     setStatus('loading')
@@ -72,6 +191,19 @@ export function ResumePage() {
       toast.error(message, { duration: 5000 })
     }
   }, [])
+
+  // 根据已保存的简历生成优化建议
+  const suggestions = useMemo(() => {
+    if (!resume) return []
+    return generateResumeSuggestions({
+      education: resume.education,
+      project_exp: resume.project_exp,
+      skills: resume.skills,
+      awards: resume.awards ?? '',
+    })
+  }, [resume])
+
+  const highPriorityCount = suggestions.filter((s) => s.priority === 'high').length
 
   // 页面状态语义映射：loading / error / create(新建态) / success
   const pageState: 'loading' | 'error' | 'create' | 'success' =
@@ -150,6 +282,94 @@ export function ResumePage() {
           )}
         </CardContent>
       </Card>
+
+      {/* 简历优化建议面板 */}
+      {status === 'loaded' && resume && suggestions.length > 0 && (
+        <Card className="mt-6 overflow-hidden" data-role="resume-suggestions">
+          <div
+            className="h-1 w-full bg-gradient-to-r from-amber-400 to-orange-500"
+            aria-hidden="true"
+          />
+          <CardContent className="pt-5">
+            <button
+              type="button"
+              className="flex w-full items-center gap-3 text-left"
+              onClick={() => setShowSuggestions(!showSuggestions)}
+              aria-expanded={showSuggestions}
+            >
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 shadow-md shadow-orange-500/20">
+                <Sparkles className="size-5 text-white" />
+              </div>
+              <div className="flex flex-1 flex-col gap-0.5">
+                <span className="font-medium text-foreground">AI 优化建议</span>
+                <span className="text-xs text-muted-foreground">
+                  共 {suggestions.length} 条建议
+                  {highPriorityCount > 0 && (
+                    <span className="ml-2 text-rose-500">· {highPriorityCount} 条高优先级</span>
+                  )}
+                </span>
+              </div>
+              {showSuggestions ? (
+                <ChevronDown className="size-5 text-muted-foreground" />
+              ) : (
+                <ChevronRight className="size-5 text-muted-foreground" />
+              )}
+            </button>
+
+            {showSuggestions && (
+              <div className="mt-4 flex flex-col gap-3">
+                {suggestions.map((s, idx) => (
+                  <div
+                    key={idx}
+                    className={cn(
+                      'flex gap-3 rounded-xl border p-4',
+                      s.priority === 'high'
+                        ? 'border-rose-500/20 bg-rose-500/5'
+                        : s.priority === 'medium'
+                          ? 'border-amber-500/20 bg-amber-500/5'
+                          : 'border-emerald-500/20 bg-emerald-500/5',
+                    )}
+                  >
+                    <div
+                      className={cn(
+                        'mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
+                        s.priority === 'high'
+                          ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
+                          : s.priority === 'medium'
+                            ? 'bg-amber-500/20 text-amber-600 dark:text-amber-400'
+                            : 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400',
+                      )}
+                    >
+                      {idx + 1}
+                    </div>
+                    <div className="flex flex-1 flex-col gap-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-medium text-foreground">{s.title}</span>
+                        <Badge
+                          variant="outline"
+                          className={cn(
+                            'border-transparent text-[10px]',
+                            s.priority === 'high'
+                              ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400'
+                              : s.priority === 'medium'
+                                ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400'
+                                : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+                          )}
+                        >
+                          {s.category}
+                        </Badge>
+                      </div>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {s.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
     </div>
   )
 }

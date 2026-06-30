@@ -36,15 +36,46 @@ class Settings(BaseSettings):
     # DeepSeek 配置
     DEEPSEEK_API_KEY: str | None = None
     DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
-    DEEPSEEK_TIMEOUT: int = 5
+    # 单次调用超时（秒）：spec.md Opt-1 要求 10s，覆盖正常响应 3-5s + 网络抖动余量
+    # 前端 InterviewPage.tsx THINKING_TIMEOUT_MS=15s 是第二层保护，本层超时后走题库降级
+    DEEPSEEK_TIMEOUT: int = 10
     # 降级测试开关：设为 true 时模拟 DeepSeek 失败
     DEEPSEEK_MOCK_FAILURE: bool = False
 
-    # Edge TTS 配置
-    TTS_VOICE: str = "zh-CN-XiaoxiaoNeural"
+    # TTS 语音合成配置
+    # 主选：百度智能云 TTS（自然语调、支持情感/风格参数，面试官场景更专业）
+    # 备选：Edge TTS（免费 Neural 语音，百度不可用时自动降级）
+    TTS_PROVIDER: str = "baidu"  # baidu / edge
     TTS_OUTPUT_DIR: str = "./temp/audio"
     # 降级测试开关：设为 true 时模拟 TTS 失败
     TTS_MOCK_FAILURE: bool = False
+
+    # 百度 TTS 配置（与 ASR 共用 API Key / Secret Key）
+    # 音色：0=度小美(女,清晰自然,推荐), 1=度小宇(男,沉稳), 3=度逍遥(男,磁性), 4=度丫丫(女,活泼)
+    BAIDU_TTS_VOICE: int = 0  # 度小美，适合面试官角色
+    # 语速：0-15，默认 5，中等语速
+    BAIDU_TTS_SPEED: int = 5
+    # 音调：0-15，默认 5，中等音调
+    BAIDU_TTS_PITCH: int = 5
+    # 音量：0-15，默认 5
+    BAIDU_TTS_VOLUME: int = 6
+    # 端点：默认 0（标准 mp3）
+    BAIDU_TTS_AUE: int = 3  # 3=mp3, 4=pcm-16k, 5=pcm-8k, 6=wav
+
+    # Edge TTS 配置（百度 TTS 不可用时的降级备选）
+    EDGE_TTS_VOICE: str = "zh-CN-XiaoxiaoNeural"
+
+    # ASR 配置（spec.md Opt-4：百度智能云免费层 5 万次/日）
+    # 音频上传上限（字节，默认 5MB）
+    ASR_MAX_AUDIO_SIZE: int = 5 * 1024 * 1024
+    # 允许的音频 content_type 白名单
+    ASR_ALLOWED_CONTENT_TYPES: list[str] = ["audio/webm", "audio/wav"]
+    # 百度智能云 ASR 凭据（未配置时降级为 Mock）
+    BAIDU_ASR_API_KEY: str | None = None
+    BAIDU_ASR_SECRET_KEY: str | None = None
+    # 强制 Mock 开关：设为 true 时即使配置了百度凭据也走 Mock（降级测试用）
+    # Opt-4 后默认 false，让真实 ASR 启用；未配置凭据时仍自动降级 Mock
+    ASR_MOCK_FORCE: bool = False
 
     # 运维后台固定账号（不存数据库，走 .env 配置）
     ADMIN_USERNAME: str | None = None

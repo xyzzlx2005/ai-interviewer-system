@@ -143,6 +143,7 @@ export function Waveform({ type, width = '100%', height = 40, className }: Wavef
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const animationRef = useRef<number | null>(null)
   const phaseRef = useRef(0)
+  const wrapperRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -151,30 +152,54 @@ export function Waveform({ type, width = '100%', height = 40, className }: Wavef
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
+    const wrapper = wrapperRef.current ?? canvas.parentElement
+
     /**
      * 设置 canvas 实际像素尺寸(考虑 devicePixelRatio,保证高清渲染)。
      * 使用 setTransform 替代 scale,避免多次调用导致缩放累积。
+     * 增加最小/最大尺寸保护,避免初始布局时尺寸为 0 或异常大。
      */
     const setupCanvas = () => {
       const dpr = window.devicePixelRatio || 1
       const rect = canvas.getBoundingClientRect()
-      canvas.width = Math.max(1, Math.floor(rect.width * dpr))
-      canvas.height = Math.max(1, Math.floor(rect.height * dpr))
+      // 优先使用 CSS 计算尺寸，fallback 到父容器宽度，确保初始渲染有合理尺寸
+      let cssWidth = rect.width
+      let cssHeight = rect.height
+      if ((cssWidth < 2 || cssHeight < 2) && wrapper) {
+        const wrapperRect = wrapper.getBoundingClientRect()
+        cssWidth = wrapperRect.width || 100
+        cssHeight = wrapperRect.height || 32
+      }
+      // 安全限制:最小 2px，最大宽度 1024px CSS 像素，最大高度 256px
+      const safeWidth = Math.min(Math.max(2, cssWidth), 1024)
+      const safeHeight = Math.min(Math.max(2, cssHeight), 256)
+      canvas.width = Math.floor(safeWidth * dpr)
+      canvas.height = Math.floor(safeHeight * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
-    setupCanvas()
 
-    // 监听容器尺寸变化,自适应重绘
+    // 首次初始化 + 下一帧再确认（确保布局完成后尺寸正确）
+    setupCanvas()
+    const initTimer = requestAnimationFrame(() => {
+      setupCanvas()
+    })
+
+    // 监听父容器尺寸变化,自适应重绘（父容器尺寸变化比 canvas 自身更可靠）
     const resizeObserver = new ResizeObserver(() => {
       setupCanvas()
     })
-    resizeObserver.observe(canvas)
+    if (wrapper) {
+      resizeObserver.observe(wrapper)
+    } else {
+      resizeObserver.observe(canvas)
+    }
 
     // silent 态:清空 canvas,不启动动画循环
     if (type === 'silent') {
       const dpr = window.devicePixelRatio || 1
       ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr)
       return () => {
+        cancelAnimationFrame(initTimer)
         resizeObserver.disconnect()
       }
     }
@@ -185,6 +210,10 @@ export function Waveform({ type, width = '100%', height = 40, className }: Wavef
     const render = () => {
       const w = canvas.width / dpr
       const h = canvas.height / dpr
+      if (w < 2 || h < 2) {
+        animationRef.current = requestAnimationFrame(render)
+        return
+      }
       ctx.clearRect(0, 0, w, h)
       ctx.shadowBlur = 0
 
@@ -204,6 +233,7 @@ export function Waveform({ type, width = '100%', height = 40, className }: Wavef
     render()
 
     return () => {
+      cancelAnimationFrame(initTimer)
       if (animationRef.current !== null) {
         cancelAnimationFrame(animationRef.current)
         animationRef.current = null
@@ -213,16 +243,17 @@ export function Waveform({ type, width = '100%', height = 40, className }: Wavef
   }, [type])
 
   return (
-    <canvas
-      ref={canvasRef}
-      data-role="waveform-canvas"
-      data-bind-state="true"
-      data-wave-types="idle,recording,playing"
-      data-state-wave-map={STATE_WAVE_MAP_JSON}
-      data-state={type}
-      aria-hidden="true"
-      style={{ width, height }}
-      className={cn('block', className)}
-    />
+    <div ref={wrapperRef} className={cn('relative', className)} style={{ width, height }}>
+      <canvas
+        ref={canvasRef}
+        data-role="waveform-canvas"
+        data-bind-state="true"
+        data-wave-types="idle,recording,playing"
+        data-state-wave-map={STATE_WAVE_MAP_JSON}
+        data-state={type}
+        aria-hidden="true"
+        className="block size-full"
+      />
+    </div>
   )
 }

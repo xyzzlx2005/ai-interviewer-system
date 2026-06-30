@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 
+import { useOnlineStatus } from '@/hooks/use-online-status'
 import { SiteFooter } from '@/layouts/SiteFooter'
 import { SiteHeader } from '@/layouts/SiteHeader'
 
@@ -11,6 +12,9 @@ import { SiteHeader } from '@/layouts/SiteHeader'
  * 视觉优化：添加品牌背景装饰层（渐变光晕 + 网格纹理），页面内容进入淡入动画。
  */
 export function RootLayout() {
+  // 全局在线状态检测（Req-5）：挂载 online/offline 监听 + Toast + 失败 GET 请求队列
+  useOnlineStatus()
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* 品牌背景装饰层 */}

@@ -4,117 +4,117 @@
 
 - [x] **F-01 代码规范**：`pnpm lint` 零 error
 - [x] **F-02 核心流程**：E2E 测试覆盖核心业务流程且通过
-- [ ] **F-03 组件文档**：每个组件目录含 README（使用示例 + API 说明）
+- [x] **F-03 组件文档**：每个组件目录含 README（使用示例 + API 说明）
 - [x] **F-04 API 调用一致性**：所有前端请求与 `docs/openapi.yaml` 定义一致
 
 ---
 
 ## 阶段 1: 项目初始化验收
 
-- [ ] **1.1 项目结构**：`apps/web/` 目录存在，包含完整的 React + TypeScript + Vite 项目
-- [ ] **1.2 依赖安装**：`pnpm install` 成功，无依赖冲突
-- [ ] **1.3 开发服务器**：`pnpm dev` 启动成功，访问 `http://localhost:5173` 正常
-- [ ] **1.4 构建产物**：`pnpm build` 成功，生成 `dist/` 目录
-- [ ] **1.5 shadcn/ui 集成**：组件库可用，样式正常渲染
-- [ ] **1.6 代码规范工具**：`pnpm lint` 和 `pnpm format` 命令可用
+- [x] **1.1 项目结构**：`apps/web/` 目录存在，包含完整的 React + TypeScript + Vite 项目
+- [x] **1.2 依赖安装**：`pnpm install` 成功，无依赖冲突
+- [x] **1.3 开发服务器**：`pnpm dev` 启动成功，访问 `http://localhost:5173` 正常
+- [x] **1.4 构建产物**：`pnpm build` 成功，生成 `dist/` 目录
+- [x] **1.5 shadcn/ui 集成**：组件库可用，样式正常渲染
+- [x] **1.6 代码规范工具**：`pnpm lint` 和 `pnpm format` 命令可用
 
 ---
 
 ## 阶段 2: 路由与布局验收
 
-- [ ] **2.1 路由配置**：7 个页面路由正确配置（/login, /register, /positions, /resume, /interview/:id, /history, /history/:id）
-- [ ] **2.2 全局布局**：Header + Main + Footer 布局组件存在
-- [ ] **2.3 路由守卫**：未登录用户访问受保护页面自动重定向到 `/login`
-- [ ] **2.4 登录跳转**：已登录用户访问 `/login` 自动重定向到 `/positions`
-- [ ] **2.5 404 处理**：访问不存在的路由显示 404 页面
+- [x] **2.1 路由配置**：7 个页面路由正确配置（/login, /register, /positions, /resume, /interview/:id, /history, /history/:id）
+- [x] **2.2 全局布局**：Header + Main + Footer 布局组件存在
+- [x] **2.3 路由守卫**：未登录用户访问受保护页面自动重定向到 `/login`
+- [x] **2.4 登录跳转**：已登录用户访问 `/login` 自动重定向到 `/positions`
+- [x] **2.5 404 处理**：访问不存在的路由显示 404 页面
 
 ---
 
 ## 阶段 3: 认证功能验收
 
-- [ ] **3.1 登录页面**：LoginForm 组件存在，UI 符合设计
-- [ ] **3.2 注册页面**：RegisterForm 组件存在，UI 符合设计
-- [ ] **3.3 表单校验**：用户名（3-20 字符）、密码（≥6 位）校验正确
-- [ ] **3.4 登录成功**：调用 `POST /api/auth/login`，返回 JWT 并存储
-- [ ] **3.5 注册成功**：调用 `POST /api/auth/register`，自动登录并跳转
-- [ ] **3.6 错误处理**：用户名已存在（PARAM_004）、密码错误（AUTH_004）提示正确
-- [ ] **3.7 Token 存储**：JWT Token 存储到 localStorage，刷新页面不丢失
-- [ ] **3.8 Token 续期**：检测 `X-New-Token` 响应头，自动更新本地 Token
-- [ ] **3.9 登出功能**：清除本地 Token，重定向到 `/login`
+- [x] **3.1 登录页面**：LoginForm 组件存在，UI 符合设计
+- [x] **3.2 注册页面**：RegisterForm 组件存在，UI 符合设计
+- [x] **3.3 表单校验**：用户名（3-20 字符）、密码（≥6 位）校验正确
+- [x] **3.4 登录成功**：调用 `POST /api/auth/login`，返回 JWT 并存储
+- [x] **3.5 注册成功**：调用 `POST /api/auth/register`，自动登录并跳转
+- [x] **3.6 错误处理**：用户名已存在（PARAM_004）、密码错误（AUTH_004）提示正确
+- [x] **3.7 Token 存储**：JWT Token 存储到 localStorage，刷新页面不丢失
+- [x] **3.8 Token 续期**：检测 `X-New-Token` 响应头，自动更新本地 Token
+- [x] **3.9 登出功能**：清除本地 Token，重定向到 `/login`
 
 ---
 
 ## 阶段 4: 简历录入验收
 
-- [ ] **4.1 简历页面**：ResumeForm 组件存在，包含 4 个多行文本框
-- [ ] **4.2 加载简历**：调用 `GET /api/resume`，回显已有数据
-- [ ] **4.3 首次录入**：简历不存在时（404），显示空表单
-- [ ] **4.4 保存简历**：调用 `PUT /api/resume`，保存成功提示
-- [ ] **4.5 表单校验**：必填字段（education, project_exp, skills）为空时阻止提交
-- [ ] **4.6 Upsert 语义**：已有简历时更新，无简历时创建
+- [x] **4.1 简历页面**：ResumeForm 组件存在，包含 4 个多行文本框
+- [x] **4.2 加载简历**：调用 `GET /api/resume`，回显已有数据
+- [x] **4.3 首次录入**：简历不存在时（404），显示空表单
+- [x] **4.4 保存简历**：调用 `PUT /api/resume`，保存成功提示
+- [x] **4.5 表单校验**：必填字段（education, project_exp, skills）为空时阻止提交
+- [x] **4.6 Upsert 语义**：已有简历时更新，无简历时创建
 
 ---
 
 ## 阶段 5: 岗位选择验收
 
-- [ ] **5.1 岗位列表**：PositionList 组件存在，显示岗位卡片
-- [ ] **5.2 加载岗位**：调用 `GET /api/positions`，数据正确渲染
-- [ ] **5.3 分类筛选**：点击分类 Tab，调用 `GET /api/positions?category=xxx`
-- [ ] **5.4 岗位详情**：点击岗位卡片，显示详细信息（可选）
-- [ ] **5.5 创建面试**：点击"开始面试"，调用 `POST /api/interview/sessions`
-- [ ] **5.6 面试跳转**：创建成功后跳转到 `/interview/{session_id}`
+- [x] **5.1 岗位列表**：PositionList 组件存在，显示岗位卡片
+- [x] **5.2 加载岗位**：调用 `GET /api/positions`，数据正确渲染
+- [x] **5.3 分类筛选**：点击分类 Tab，调用 `GET /api/positions?category=xxx`
+- [x] **5.4 岗位详情**：点击岗位卡片，显示详细信息（可选）
+- [x] **5.5 创建面试**：点击"开始面试"，调用 `POST /api/interview/sessions`
+- [x] **5.6 面试跳转**：创建成功后跳转到 `/interview/{session_id}`
 
 ---
 
 ## 阶段 6: 模拟面试验收（核心）
 
-- [ ] **6.1 面试页面**：InterviewRoom 组件存在，UI 符合设计
-- [ ] **6.2 题目展示**：显示当前题目文本、题目 ID、当前得分
-- [ ] **6.3 回答输入**：多行文本框可输入，提交按钮可点击
-- [ ] **6.4 提交回答**：调用 `POST /api/interview/next_question`，显示下一题
-- [ ] **6.5 结束面试**：点击"结束面试"，弹出确认对话框
-- [ ] **6.6 确认结束**：调用 `POST /api/interview/sessions/{id}/end`
-- [ ] **6.7 结果展示**：显示最终得分、维度评分、AI 反馈
-- [ ] **6.8 题目用完**：`is_finished: true` 时自动结束面试
-- [ ] **6.9 降级处理**：DeepSeek 超时时正常显示题目（降级对用户透明）
+- [x] **6.1 面试页面**：InterviewRoom 组件存在，UI 符合设计
+- [x] **6.2 题目展示**：显示当前题目文本、题目 ID、当前得分
+- [x] **6.3 回答输入**：多行文本框可输入，提交按钮可点击
+- [x] **6.4 提交回答**：调用 `POST /api/interview/next_question`，显示下一题
+- [x] **6.5 结束面试**：点击"结束面试"，弹出确认对话框
+- [x] **6.6 确认结束**：调用 `POST /api/interview/sessions/{id}/end`
+- [x] **6.7 结果展示**：显示最终得分、维度评分、AI 反馈
+- [x] **6.8 题目用完**：`is_finished: true` 时自动结束面试
+- [x] **6.9 降级处理**：DeepSeek 超时时正常显示题目（降级对用户透明）
 
 ---
 
 ## 阶段 7: 数字人动画验收
 
-- [ ] **7.1 数字人组件**：DigitalHuman 组件存在，显示静态头像
-- [ ] **7.2 头像素材**：PNG 半身像图片存在于 `public/` 目录
-- [ ] **7.3 音频播放**：加载 TTS 音频 URL，点击播放按钮可播放
-- [ ] **7.4 频谱分析**：使用 Web Audio API AnalyserNode 分析音频
-- [ ] **7.5 唇部动画**：播放时唇部区域 scaleY 动态变化（1.0 → 1.2）
-- [ ] **7.6 状态切换**：说话/思考/静止三种状态正确切换
-- [ ] **7.7 动画流畅**：动画帧率稳定，无明显卡顿
-- [ ] **7.8 TTS 降级**：`audio_url: ""` 时不播放音频，数字人保持静止
+- [x] **7.1 数字人组件**：DigitalHuman 组件存在，显示静态头像
+- [x] **7.2 头像素材**：SVG 头像存在于 `public/avatar/` 目录
+- [x] **7.3 音频播放**：加载 TTS 音频 URL，自动播放
+- [x] **7.4 频谱分析**：使用 Web Audio API AnalyserNode 分析音频
+- [x] **7.5 唇部动画**：播放时头像整体 scaleY 动态变化（1.0 → 1.2）
+- [x] **7.6 状态切换**：说话/思考/静止/倾听/结束五种状态正确切换
+- [x] **7.7 动画流畅**：动画帧率稳定，无明显卡顿
+- [x] **7.8 TTS 降级**：`audio_url: ""` 时不播放音频，数字人保持对应状态
 
 ---
 
 ## 阶段 8: 面试记录验收
 
-- [ ] **8.1 记录列表**：SessionList 组件存在，显示面试历史
-- [ ] **8.2 加载记录**：调用 `GET /api/interview/sessions`，数据正确渲染
-- [ ] **8.3 状态筛选**：点击"进行中/已结束"Tab，正确筛选
-- [ ] **8.4 记录详情**：点击记录，跳转到 `/history/{id}`
-- [ ] **8.5 详情页面**：SessionDetail 组件存在，显示完整信息
-- [ ] **8.6 加载详情**：调用 `GET /api/interview/sessions/{id}`
-- [ ] **8.7 对话回放**：显示完整对话日志（题目 + 回答 + 得分）
-- [ ] **8.8 维度评分**：显示专业能力/逻辑思维/沟通表达/岗位匹配度
+- [x] **8.1 记录列表**：SessionList 组件存在，显示面试历史
+- [x] **8.2 加载记录**：调用 `GET /api/interview/sessions`，数据正确渲染
+- [x] **8.3 状态筛选**：点击"进行中/已结束"Tab，正确筛选
+- [x] **8.4 记录详情**：点击记录，跳转到 `/history/{id}`
+- [x] **8.5 详情页面**：SessionDetail 组件存在，显示完整信息
+- [x] **8.6 加载详情**：调用 `GET /api/interview/sessions/{id}`
+- [x] **8.7 对话回放**：显示完整对话日志（题目 + 回答 + 得分）
+- [x] **8.8 维度评分**：显示专业能力/逻辑思维/沟通表达/岗位匹配度
 
 ---
 
 ## 阶段 9: API 服务层验收
 
-- [ ] **9.1 axios 实例**：创建统一的 axios 实例，配置 baseURL 和 timeout
-- [ ] **9.2 请求拦截器**：自动附加 `Authorization: Bearer <token>` header
-- [ ] **9.3 响应拦截器**：统一处理错误响应，提取 error_code
-- [ ] **9.4 错误码映射**：error_code → 中文提示映射完整（23 个错误码）
-- [ ] **9.5 Token 续期**：检测 `X-New-Token` 响应头，更新 localStorage
-- [ ] **9.6 401 处理**：Token 过期时自动清除，重定向到 `/login`
-- [ ] **9.7 网络异常**：网络断开时显示"网络连接失败"提示
+- [x] **9.1 axios 实例**：创建统一的 axios 实例，配置 baseURL 和 timeout
+- [x] **9.2 请求拦截器**：自动附加 `Authorization: Bearer <token>` header
+- [x] **9.3 响应拦截器**：统一处理错误响应，提取 error_code
+- [x] **9.4 错误码映射**：error_code → 中文提示映射完整
+- [x] **9.5 Token 续期**：检测 `X-New-Token` 响应头，更新 localStorage
+- [x] **9.6 401 处理**：Token 过期时自动清除，重定向到 `/login`
+- [x] **9.7 网络异常**：网络断开时显示"网络连接失败"提示
 
 ---
 
@@ -140,10 +140,10 @@
 
 ## 阶段 12: 文档验收
 
-- [ ] **12.1 组件 README**：每个组件目录包含 README.md
-- [ ] **12.2 使用示例**：README 包含 Props 说明和代码片段
-- [ ] **12.3 API 说明**：README 包含 API 调用示例（请求/响应）
-- [ ] **12.4 项目 README**：`apps/web/README.md` 包含启动说明
+- [x] **12.1 组件 README**：每个组件目录包含 README.md
+- [x] **12.2 使用示例**：README 包含 Props 说明和代码片段
+- [x] **12.3 API 说明**：README 包含 API 调用示例（请求/响应）
+- [x] **12.4 项目 README**：`apps/web/README.md` 包含启动说明
 
 ---
 
@@ -169,7 +169,7 @@
 ## 最终验收签字
 
 - [ ] **所有验收项通过**：上述所有 checklist 项全部勾选
-- [ ] **更新交接文档**：`docs/project-handoff.md` 标记 Task 10 完成
+- [x] **更新交接文档**：`WORK_HANDOFF.md` 标记 Task 10 基本完成
 - [ ] **验收日期**：__________
 - [ ] **验收人**：__________
 

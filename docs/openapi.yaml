@@ -38,6 +38,7 @@ paths:
       tags: [auth]
       summary: Web 端用户名注册
       description: 用户通过用户名和密码注册账号（零预算方案，无邮箱验证）
+      security: []
       requestBody:
         required: true
         content:
@@ -69,6 +70,7 @@ paths:
       tags: [auth]
       summary: Web 端用户名密码登录
       description: 用户通过用户名和密码登录
+      security: []
       requestBody:
         required: true
         content:
@@ -100,6 +102,7 @@ paths:
       tags: [auth]
       summary: 小程序微信授权登录
       description: 小程序通过 wx.login() 获取 code，后端调用 code2session 换取 openid
+      security: []
       requestBody:
         required: true
         content:
@@ -230,6 +233,7 @@ paths:
       tags: [content]
       summary: 获取岗位列表
       description: 获取预置岗位列表（技术/产品/运营/市场等分类）
+      security: []
       parameters:
         - name: category
           in: query
@@ -258,6 +262,7 @@ paths:
       tags: [content]
       summary: 获取岗位详情
       description: 根据岗位 ID 获取岗位详细信息
+      security: []
       parameters:
         - name: position_id
           in: path
@@ -290,6 +295,7 @@ paths:
       tags: [content]
       summary: 按岗位获取题目列表
       description: 根据岗位 ID 和难度获取面试题目列表
+      security: []
       parameters:
         - name: position_id
           in: query
@@ -516,6 +522,158 @@ paths:
                 $ref: '#/components/schemas/EndSessionResponse'
         '404':
           description: 会话不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/asr:
+    post:
+      tags: [interview]
+      summary: 语音识别（ASR）
+      description: |
+        接收前端上传的音频片段（webm/wav），返回识别后的文本。
+        **零预算约束**：契约层不限定 ASR 实现方案，后端可选型免费 ASR 服务。
+        **隐私约束（P-08）**：不存储原始录音文件，仅传输音频片段并返回识别文本。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                audio:
+                  type: string
+                  format: binary
+                  description: 音频文件（webm/wav 格式，最大 5MB）
+              required:
+                - audio
+      responses:
+        '200':
+          description: 识别成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsrResponse'
+        '400':
+          description: 参数错误（音频格式不支持/文件过大/无音频字段）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证（Token 缺失或过期）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误（ASR 服务内部异常）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: ASR 服务不可用（额度耗尽/服务不可用）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/sessions/{session_id}/report:
+    get:
+      tags: [interview]
+      summary: 获取面试评估报告
+      description: |
+        获取指定面试会话的多维度 AI 评估报告。
+        **二期功能（Task 19）**：5 维评分 + 逐题点评 + 改进建议。
+        **降级策略**：AI 不可用时返回模板化基础报告，is_degraded=true。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 报告生成完成，返回完整报告数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterviewReportResponse'
+        '202':
+          description: 报告正在生成中，请稍后重试
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportGeneratingResponse'
+        '404':
+          description: 会话不存在或无权限访问
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误（报告生成失败）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/interview/sessions/{session_id}/report/regenerate:
+    post:
+      tags: [interview]
+      summary: 重新生成评估报告
+      description: |
+        手动触发重新生成面试评估报告（AI 不可用时可在恢复后手动重试）。
+        **二期功能（Task 19）**。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: session_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '202':
+          description: 已接受重新生成请求，报告正在生成中
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportGeneratingResponse'
+        '404':
+          description: 会话不存在或无权限访问
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '400':
+          description: 报告正在生成中，请勿重复请求
           content:
             application/json:
               schema:
@@ -982,10 +1140,19 @@ components:
         is_finished:
           type: boolean
           description: 是否题目用完
+        degraded:
+          type: boolean
+          description: |
+            是否降级到题库出题。
+            - false：DeepSeek 正常 AI 出题
+            - true：DeepSeek 超时降级到内存题库出题
+            前端根据此字段显示"AI 正在思考中，已切换至题库出题"提示。
+          default: false
       required:
         - next_question
         - current_score
         - is_finished
+        - degraded
 
     EndSessionResponse:
       type: object
@@ -1014,10 +1181,191 @@ components:
             match:
               type: integer
               description: 岗位匹配度得分
+            resilience:
+              type: integer
+              description: 抗压能力得分
+        report_id:
+          type: integer
+          description: 评估报告 ID（可用于跳转到完整报告页）
+          nullable: true
       required:
         - session_id
         - final_score
         - feedback
+
+    DimensionScores:
+      type: object
+      properties:
+        professional:
+          type: integer
+          description: 专业能力得分（0-100）
+          minimum: 0
+          maximum: 100
+        logical:
+          type: integer
+          description: 逻辑思维得分（0-100）
+          minimum: 0
+          maximum: 100
+        communication:
+          type: integer
+          description: 沟通表达得分（0-100）
+          minimum: 0
+          maximum: 100
+        fit:
+          type: integer
+          description: 岗位匹配度得分（0-100）
+          minimum: 0
+          maximum: 100
+        resilience:
+          type: integer
+          description: 抗压能力得分（0-100）
+          minimum: 0
+          maximum: 100
+      required:
+        - professional
+        - logical
+        - communication
+        - fit
+        - resilience
+
+    QuestionReview:
+      type: object
+      properties:
+        question_id:
+          type: integer
+          description: 题目 ID
+        question_text:
+          type: string
+          description: 题目内容
+        question_type:
+          type: string
+          description: 题目类型（technical/behavioral/situational/pressure）
+        user_answer:
+          type: string
+          description: 用户回答
+        score:
+          type: integer
+          description: 本题得分（0-100）
+        highlights:
+          type: array
+          description: 回答亮点
+          items:
+            type: string
+        improvements:
+          type: array
+          description: 改进建议
+          items:
+            type: string
+      required:
+        - question_id
+        - question_text
+        - question_type
+        - user_answer
+        - score
+        - highlights
+        - improvements
+
+    ImprovementTip:
+      type: object
+      properties:
+        title:
+          type: string
+          description: 建议标题
+        content:
+          type: string
+          description: 建议内容
+        practice_method:
+          type: string
+          description: 练习方法
+        expected_effect:
+          type: string
+          description: 预期效果
+        related_article_id:
+          type: integer
+          description: 关联技巧库文章 ID（预留）
+          nullable: true
+      required:
+        - title
+        - content
+        - practice_method
+        - expected_effect
+
+    InterviewReportResponse:
+      type: object
+      properties:
+        report_id:
+          type: integer
+          description: 报告 ID
+        session_id:
+          type: integer
+          description: 面试会话 ID
+        total_score:
+          type: number
+          format: float
+          description: 综合总分（0-100）
+        dimension_scores:
+          $ref: '#/components/schemas/DimensionScores'
+        strengths:
+          type: array
+          description: 优势分析（2-3 条）
+          items:
+            type: string
+        weaknesses:
+          type: array
+          description: 不足分析（2-3 条）
+          items:
+            type: string
+        summary:
+          type: string
+          description: 总体评价（100-200 字）
+        question_reviews:
+          type: array
+          description: 逐题点评列表
+          items:
+            $ref: '#/components/schemas/QuestionReview'
+        improvement_tips:
+          type: array
+          description: 改进建议（3-5 条）
+          items:
+            $ref: '#/components/schemas/ImprovementTip'
+        is_degraded:
+          type: boolean
+          description: 是否为降级生成（AI 不可用时为 true）
+          default: false
+        created_at:
+          type: string
+          format: date-time
+          description: 报告生成时间
+      required:
+        - report_id
+        - session_id
+        - total_score
+        - dimension_scores
+        - strengths
+        - weaknesses
+        - summary
+        - question_reviews
+        - improvement_tips
+        - is_degraded
+        - created_at
+
+    ReportGeneratingResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          description: 生成状态
+          enum: [generating]
+        estimated_time:
+          type: integer
+          description: 预计剩余时间（秒）
+        message:
+          type: string
+          description: 提示信息
+      required:
+        - status
+        - estimated_time
+        - message
 
     TTSResponse:
       type: object
@@ -1037,6 +1385,22 @@ components:
         - audio_url
         - text
 
+    AsrResponse:
+      type: object
+      properties:
+        text:
+          type: string
+          description: ASR 识别出的文本（不可为 null，识别失败时走错误响应）
+        confidence:
+          type: number
+          format: float
+          description: 识别置信度（0-1）
+          minimum: 0
+          maximum: 1
+      required:
+        - text
+        - confidence
+
     # ---------- 错误响应 ----------
     ErrorResponse:
       type: object
@@ -1053,6 +1417,8 @@ components:
             - BUSINESS_xxx: 业务错误（400）
             - RATE_LIMIT_xxx: 限流错误（429）
             - SERVER_xxx: 服务端错误（500/503）
+            - INVALID_AUDIO_xxx: 音频参数错误（ASR 端点 400）
+            - ASR_xxx: 语音识别服务错误（ASR 端点 500/503）
             
             常见错误码：
             - PARAM_001: 参数缺失
@@ -1073,6 +1439,9 @@ components:
             - RATE_LIMIT_001: 接口调用频率超限
             - SERVER_001: 服务器内部错误
             - SERVER_002: 数据库连接失败
+            - INVALID_AUDIO_001: 音频格式不支持/文件过大/无音频字段（ASR 端点 400）
+            - ASR_001: 语音识别服务内部异常（ASR 端点 500）
+            - ASR_002: 语音识别服务不可用/额度耗尽（ASR 端点 503）
           example: "AUTH_004"
         message:
           type: string

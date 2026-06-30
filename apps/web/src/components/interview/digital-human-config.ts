@@ -72,6 +72,15 @@ export const AVATAR_EFFECT_CONFIG = {
   endedOpacity: 0.6,
 } as const
 
+/** 5 态表情头像素材路径（Opt-5：多表情 SVG 切换） */
+export const AVATAR_SOURCES: Record<DigitalHumanStatus, string> = {
+  idle: '/avatar/idle.svg',
+  listening: '/avatar/listening.svg',
+  thinking: '/avatar/thinking.svg',
+  speaking: '/avatar/speaking.svg',
+  ended: '/avatar/ended.svg',
+}
+
 /** 数字人动画参数（设计规范 §5.3） */
 export const DIGITAL_HUMAN_CONFIG = {
   /** 渲染尺寸（桌面端 px，对应 Tailwind size-64） */
@@ -117,7 +126,7 @@ export const DIGITAL_HUMAN_CONFIG = {
     /** 呼吸灯周期（ms） */
     breathPeriodMs: 2000,
     opacity: 1.0,
-    /** 眨眼间隔（可选实现） */
+    /** 眨眼间隔 */
     blinkIntervalMs: 4000,
     blinkDurationMs: 150,
   },
@@ -128,6 +137,8 @@ export const DIGITAL_HUMAN_CONFIG = {
     tiltDeg: 5,
     /** 状态切换过渡（ms） */
     transitionMs: 200,
+    /** 倾听态眨眼间隔稍短（更生动） */
+    blinkIntervalMs: 3000,
   },
 
   /** 结束态：灰度效果（spec.md §4.5：filter: grayscale(100%) + opacity 0.6） */
@@ -136,8 +147,16 @@ export const DIGITAL_HUMAN_CONFIG = {
     opacity: 0.6,
   },
 
-  /** 状态切换全局过渡 */
+  /** 状态切换全局过渡（表情 SVG 交叉淡入淡出） */
   stateTransitionMs: 300,
+
+  /** 眨眼动画配置（Opt-5） */
+  blink: {
+    /** 闭眼持续时间（ms） */
+    closeDurationMs: 120,
+    /** 随机偏移（±ms，避免机械感） */
+    randomOffsetMs: 1500,
+  },
 } as const
 
 /** 音频频谱分析参数（设计规范 §5.4） */

@@ -32,13 +32,34 @@ export const ERROR_CODES = [
   // 服务端错误（500/503）
   'SERVER_001',
   'SERVER_002',
+  /**
+   * 前端语义标识：服务不可用（HTTP 503）。
+   *
+   * 契约说明（宪法 B-02 契约一致性）：
+   *  - 后端 503 实际返回的 error_code 为 SERVER_002（数据库连接失败）、
+   *    SERVER_003（AI 服务不可用）或 ASR_002（语音识别服务不可用），
+   *    详见 apps/api/app/core/exceptions.py 的 ERROR_HTTP_STATUS 映射。
+   *  - 本枚举值不与后端某个具体 error_code 一一对应，而是作为前端
+   *    "服务不可用场景"的统一语义标识，用于 UI 层区分 503 错误页文案。
+   *  - 业务层判断 503 时，应优先使用 ApiError.status === 503（HTTP 状态码），
+   *    以兼容后端上述三种 error_code；本枚举仅用于 UI 语义标记。
+   */
+  'SERVICE_UNAVAILABLE',
 ] as const
 
 /** 已知错误码字面量联合类型 */
 export type ErrorCode = (typeof ERROR_CODES)[number]
 
 /** 错误码类别前缀（与 HTTP 状态码语义对应） */
-export type ErrorCategory = 'PARAM' | 'AUTH' | 'NOT_FOUND' | 'BUSINESS' | 'RATE_LIMIT' | 'SERVER'
+export type ErrorCategory =
+  | 'PARAM'
+  | 'AUTH'
+  | 'NOT_FOUND'
+  | 'BUSINESS'
+  | 'RATE_LIMIT'
+  | 'SERVER'
+  /** 前端语义标识：服务不可用（503） */
+  | 'SERVICE_UNAVAILABLE'
 
 /**
  * 后端统一错误响应体（openapi.yaml ErrorResponse）

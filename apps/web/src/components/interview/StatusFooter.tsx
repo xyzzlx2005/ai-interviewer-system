@@ -66,7 +66,8 @@ export interface StatusFooterProps {
  * - idle → idle(平缓正弦波)
  * - listening → recording(随机柱状图)
  * - speaking → playing(规律柱状图)
- * - thinking/ended → silent(不绘制)
+ * - thinking → idle(思考时也显示平缓波形，保持视觉活跃)
+ * - ended → silent(结束时静默)
  */
 function stateToWaveform(state: PanelAvatarState): WaveformType {
   switch (state) {
@@ -76,6 +77,8 @@ function stateToWaveform(state: PanelAvatarState): WaveformType {
       return 'recording'
     case 'speaking':
       return 'playing'
+    case 'thinking':
+      return 'idle'
     default:
       return 'silent'
   }

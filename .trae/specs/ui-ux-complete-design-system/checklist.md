@@ -317,7 +317,7 @@
 - 执行 42 个 E2E 用例真机测试
 - 完成 F-02 完整验收
 
-### 4. Git 提交（对应 §13.2 代码交付）
-- 按 P-09 创建 feature/ui-ux-complete-design-system 分支
-- 暂存本次 UI 整改相关文件
-- 遵循 conventional commit 规范提交
+### 4. Git 提交（对应 §13.2 代码交付）— 2026-06-27 已完成
+- ✅ commit `519d845` + tag `v1.0-ui-complete`（一次性初始提交，含项目骨架 + UI 整改完整状态）
+- ⚠️ 未走 feature 分支：sandbox 环境 `git checkout -b` 会清空 .git 目录（已验证复现），后续开发需在非 sandbox 环境按 P-09 切出 feature 分支
+- ✅ conventional commit 规范：`chore: initial project scaffold with UI design system`

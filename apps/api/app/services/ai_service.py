@@ -13,6 +13,7 @@ DeepSeek API 使用 OpenAI 兼容格式：
 """
 
 import asyncio
+import json
 import time
 from dataclasses import dataclass
 
@@ -21,11 +22,19 @@ from openai import AsyncOpenAI
 from app.core.config import settings
 from app.core.logging import logger
 from app.services.prompts import (
+    PROMPT_ANSWER_CANDIDATE_QUESTION,
     PROMPT_EVALUATE_ANSWER,
+    PROMPT_EVALUATE_CANDIDATE_QUESTION,
+    PROMPT_EVALUATE_PRESSURE_RESILIENCE,
+    PROMPT_GENERATE_DIMENSION_SCORES,
     PROMPT_GENERATE_FEEDBACK,
     PROMPT_GENERATE_FOLLOW_UP,
+    PROMPT_GENERATE_FULL_REPORT,
+    PROMPT_GENERATE_PRESSURE_FOLLOW_UP,
+    PROMPT_GENERATE_PRESSURE_QUESTION,
     PROMPT_GENERATE_QUESTION,
     SYSTEM_PROMPT_INTERVIEWER,
+    SYSTEM_PROMPT_PRESSURE_INTERVIEWER,
 )
 
 # 熔断器参数
@@ -199,19 +208,247 @@ class DeepSeekService:
         answer: str,
         follow_up_count: int,
         resume_context: str = "",
+        pressure_level: str = "L2",
     ) -> str | None:
         """生成追问
+
+        Args:
+            question_text: 当前题目
+            answer: 候选人回答
+            follow_up_count: 已追问次数
+            resume_context: 简历上下文
+            pressure_level: 压力等级 L1/L2/L3
 
         Returns:
             追问题目文本（不需要追问时返回 "NEXT"），降级时返回 None
         """
-        prompt = PROMPT_GENERATE_FOLLOW_UP.format(
+        if pressure_level == "L1":
+            prompt = PROMPT_GENERATE_FOLLOW_UP.format(
+                question_text=question_text,
+                answer=answer,
+                follow_up_count=follow_up_count,
+                resume_context=resume_context,
+            )
+            return await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+        else:
+            prompt = PROMPT_GENERATE_PRESSURE_FOLLOW_UP.format(
+                question_text=question_text,
+                answer=answer,
+                pressure_level=pressure_level,
+                follow_up_count=follow_up_count,
+                resume_context=resume_context,
+            )
+            return await cls.chat(SYSTEM_PROMPT_PRESSURE_INTERVIEWER, prompt)
+
+    @classmethod
+    async def generate_pressure_question(
+        cls,
+        position_title: str,
+        question_text: str,
+        answer: str,
+        follow_up_count: int,
+        pressure_level: str,
+        resume_context: str = "",
+    ) -> str | None:
+        """生成压力面试题
+
+        Returns:
+            压力题目文本，降级时返回 None
+        """
+        prompt = PROMPT_GENERATE_PRESSURE_QUESTION.format(
+            position_title=position_title,
+            pressure_level=pressure_level,
             question_text=question_text,
             answer=answer,
             follow_up_count=follow_up_count,
             resume_context=resume_context,
         )
+        return await cls.chat(SYSTEM_PROMPT_PRESSURE_INTERVIEWER, prompt)
+
+    @classmethod
+    async def evaluate_pressure_resilience(
+        cls,
+        question_text: str,
+        answer: str,
+        pressure_level: str,
+        is_pressure_question: bool = False,
+    ) -> int | None:
+        """评估抗压能力
+
+        Returns:
+            抗压能力分（0-100），降级时返回 None
+        """
+        prompt = PROMPT_EVALUATE_PRESSURE_RESILIENCE.format(
+            question_text=question_text,
+            answer=answer,
+            pressure_level=pressure_level,
+            is_pressure_question=is_pressure_question,
+        )
+        result = await cls.chat(SYSTEM_PROMPT_PRESSURE_INTERVIEWER, prompt)
+        if result is None:
+            return None
+        try:
+            score = int("".join(c for c in result if c.isdigit()))
+            return max(0, min(100, score))
+        except (ValueError, TypeError):
+            logger.warning(f"抗压能力评分解析失败: {result[:50]}")
+            return None
+
+    @classmethod
+    async def answer_candidate_question(
+        cls,
+        position_title: str,
+        candidate_question: str,
+        question_category: str,
+    ) -> str | None:
+        """回答候选人的反问
+
+        Returns:
+            回答文本，降级时返回 None
+        """
+        prompt = PROMPT_ANSWER_CANDIDATE_QUESTION.format(
+            position_title=position_title,
+            candidate_question=candidate_question,
+            question_category=question_category,
+        )
         return await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+
+    @classmethod
+    async def evaluate_candidate_question(
+        cls,
+        position_title: str,
+        candidate_question: str,
+        question_category: str,
+    ) -> int | None:
+        """评估候选人反问的质量
+
+        Returns:
+            问题质量分（0-100），降级时返回 None
+        """
+        prompt = PROMPT_EVALUATE_CANDIDATE_QUESTION.format(
+            position_title=position_title,
+            candidate_question=candidate_question,
+            question_category=question_category,
+        )
+        result = await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+        if result is None:
+            return None
+        try:
+            score = int("".join(c for c in result if c.isdigit()))
+            return max(0, min(100, score))
+        except (ValueError, TypeError):
+            logger.warning(f"反问质量评分解析失败: {result[:50]}")
+            return None
+
+    @classmethod
+    async def generate_dimension_scores(
+        cls,
+        position_title: str,
+        dialogue_summary: str,
+    ) -> dict[str, int] | None:
+        """生成结构化维度评分
+
+        Returns:
+            各维度评分字典，降级时返回 None
+            keys: professional, logic, communication, resilience, match
+        """
+        prompt = PROMPT_GENERATE_DIMENSION_SCORES.format(
+            position_title=position_title,
+            dialogue_summary=dialogue_summary,
+        )
+        result = await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+        if result is None:
+            return None
+        try:
+            scores: dict[str, int] = {}
+            lines = result.strip().split("\n")
+            key_mapping = {
+                "专业能力": "professional",
+                "逻辑思维": "logic",
+                "沟通表达": "communication",
+                "抗压能力": "resilience",
+                "岗位匹配": "match",
+            }
+            for line in lines:
+                line = line.strip()
+                if not line or ":" not in line:
+                    continue
+                label, rest = line.split(":", 1)
+                label = label.strip()
+                if "|" in rest:
+                    score_str = rest.split("|", 1)[0].strip()
+                else:
+                    score_str = rest.strip()
+                score = int("".join(c for c in score_str if c.isdigit()))
+                if label in key_mapping:
+                    scores[key_mapping[label]] = max(0, min(100, score))
+            # 确保5个维度都有值
+            if len(scores) >= 3:
+                for k in ["professional", "logic", "communication", "resilience", "match"]:
+                    if k not in scores:
+                        scores[k] = 70  # 缺省值
+                return scores
+            return None
+        except (ValueError, TypeError) as e:
+            logger.warning(f"维度评分解析失败: {e}")
+            return None
+
+    @classmethod
+    async def generate_full_report(
+        cls,
+        position_title: str,
+        dialogue_summary: str,
+    ) -> dict | None:
+        """生成完整的多维度评估报告
+
+        Returns:
+            完整报告数据字典，降级时返回 None
+            包含: dimension_scores, strengths, weaknesses, summary,
+                  question_reviews, improvement_tips
+        """
+        prompt = PROMPT_GENERATE_FULL_REPORT.format(
+            position_title=position_title,
+            dialogue_summary=dialogue_summary,
+        )
+        result = await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+        if result is None:
+            return None
+        try:
+            # 尝试解析 JSON
+            # 清理可能的 markdown 代码块标记
+            cleaned = result.strip()
+            if cleaned.startswith("```json"):
+                cleaned = cleaned[7:]
+            if cleaned.startswith("```"):
+                cleaned = cleaned[3:]
+            if cleaned.endswith("```"):
+                cleaned = cleaned[:-3]
+            cleaned = cleaned.strip()
+
+            report_data = json.loads(cleaned)
+
+            # 验证必要字段
+            required_fields = [
+                "dimension_scores",
+                "strengths",
+                "weaknesses",
+                "summary",
+                "question_reviews",
+                "improvement_tips",
+            ]
+            for field in required_fields:
+                if field not in report_data:
+                    logger.warning(f"报告缺少字段: {field}")
+                    return None
+
+            return report_data
+        except json.JSONDecodeError as e:
+            logger.warning(f"报告 JSON 解析失败: {e}")
+            logger.debug(f"原始响应: {result[:200]}")
+            return None
+        except Exception as e:
+            logger.warning(f"报告生成异常: {type(e).__name__}")
+            return None
 
     @classmethod
     async def evaluate_answer(

@@ -9,7 +9,7 @@
  *
  * 视觉优化：Tabs 样式与岗位页一致，卡片增加渐变装饰条和精致 hover 效果。
  */
-import { ChevronRight, History } from 'lucide-react'
+import { ChevronRight, History, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 import { EmptyState } from '@/components/ui/empty-state'
@@ -44,6 +44,8 @@ export interface SessionListProps {
   onItemClick: (session: SessionListItem) => void
   /** 重新加载回调 */
   onRetry: () => void
+  /** 当前搜索关键词（用于空状态提示） */
+  searchQuery?: string
 }
 
 export function SessionList({
@@ -54,8 +56,10 @@ export function SessionList({
   onFilterChange,
   onItemClick,
   onRetry,
+  searchQuery,
 }: SessionListProps) {
   const navigate = useNavigate()
+  const isSearchEmpty = !!searchQuery?.trim() && sessions.length === 0 && !loading && !error
   const listState = error
     ? 'error'
     : loading
@@ -101,12 +105,20 @@ export function SessionList({
           ))}
         </div>
       ) : sessions.length === 0 ? (
-        <EmptyState
-          icon={History}
-          title="还没有面试记录"
-          description="完成你的第一次模拟面试，这里将展示你的成绩与反馈"
-          action={{ label: '去面试', onClick: () => navigate('/positions') }}
-        />
+        isSearchEmpty ? (
+          <EmptyState
+            icon={Search}
+            title="没有找到匹配的记录"
+            description={`未找到包含「${searchQuery?.trim()}」的面试记录，试试其他关键词`}
+          />
+        ) : (
+          <EmptyState
+            icon={History}
+            title="还没有面试记录"
+            description="完成你的第一次模拟面试，这里将展示你的成绩与反馈"
+            action={{ label: '去面试', onClick: () => navigate('/positions') }}
+          />
+        )
       ) : (
         <div
           className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 animate-fade-in-up"

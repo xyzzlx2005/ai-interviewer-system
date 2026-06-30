@@ -10,11 +10,13 @@
 - DialogueLog
 - NextQuestionResponse
 - EndSessionResponse
+- AsrResponse
 
 设计说明：
 - audio_url 字段：Task7 中 TTS 未实现，降级返回空字符串（TTS 降级语义）
 - avatar_state 字段：返回"说话"（Task8 实现真正的数字人动效）
 - source 字段：标记题目来源（ai_generated/fallback/question_bank），不在 openapi 中但前端用于降级提示
+- AsrResponse.confidence：Mock 模式返回 0.0，真实 ASR 接入后返回 0-1 浮点
 """
 
 from datetime import datetime
@@ -33,6 +35,10 @@ class CreateSessionRequest(BaseModel):
         description="难度等级（1-5，默认 3）",
         ge=1,
         le=5,
+    )
+    pressure_level: str = Field(
+        "L2",
+        description="压力等级（L1=温和, L2=普通, L3=高压，默认 L2）",
     )
 
 
@@ -116,12 +122,13 @@ class NextQuestionResponse(BaseModel):
 
 
 class DimensionScores(BaseModel):
-    """维度得分"""
+    """维度得分（5维）"""
 
-    professional: int = Field(..., description="专业能力得分")
-    logic: int = Field(..., description="逻辑思维得分")
-    communication: int = Field(..., description="沟通表达得分")
-    match: int = Field(..., description="岗位匹配度得分")
+    professional: int = Field(..., description="专业能力得分", ge=0, le=100)
+    logical: int = Field(..., description="逻辑思维得分", ge=0, le=100)
+    communication: int = Field(..., description="沟通表达得分", ge=0, le=100)
+    fit: int = Field(..., description="岗位匹配度得分", ge=0, le=100)
+    resilience: int = Field(..., description="抗压能力得分", ge=0, le=100)
 
 
 class EndSessionResponse(BaseModel):
@@ -131,3 +138,91 @@ class EndSessionResponse(BaseModel):
     final_score: float = Field(..., description="最终总分（0-100）")
     feedback: str = Field(..., description="面试反馈与建议")
     dimension_scores: DimensionScores | None = Field(None, description="维度得分")
+    report_id: int | None = Field(None, description="评估报告 ID")
+
+
+class QuestionReview(BaseModel):
+    """逐题点评"""
+
+    question_id: int = Field(..., description="题目 ID")
+    question_text: str = Field(..., description="题目内容")
+    question_type: str = Field(..., description="题目类型")
+    user_answer: str = Field(..., description="用户回答")
+    score: int = Field(..., description="本题得分（0-100）", ge=0, le=100)
+    highlights: list[str] = Field(default_factory=list, description="回答亮点")
+    improvements: list[str] = Field(default_factory=list, description="改进建议")
+
+
+class ImprovementTip(BaseModel):
+    """改进建议"""
+
+    title: str = Field(..., description="建议标题")
+    content: str = Field(..., description="建议内容")
+    practice_method: str = Field(..., description="练习方法")
+    expected_effect: str = Field(..., description="预期效果")
+    related_article_id: int | None = Field(None, description="关联技巧库文章 ID")
+
+
+class InterviewReportResponse(BaseModel):
+    """面试评估报告响应"""
+
+    report_id: int = Field(..., description="报告 ID")
+    session_id: int = Field(..., description="面试会话 ID")
+    total_score: float = Field(..., description="综合总分（0-100）")
+    dimension_scores: DimensionScores = Field(..., description="5 维度得分")
+    strengths: list[str] = Field(default_factory=list, description="优势分析")
+    weaknesses: list[str] = Field(default_factory=list, description="不足分析")
+    summary: str = Field(..., description="总体评价")
+    question_reviews: list[QuestionReview] = Field(default_factory=list, description="逐题点评")
+    improvement_tips: list[ImprovementTip] = Field(default_factory=list, description="改进建议")
+    is_degraded: bool = Field(False, description="是否为降级生成")
+    created_at: datetime = Field(..., description="报告生成时间")
+
+
+class ReportGeneratingResponse(BaseModel):
+    """报告生成中响应"""
+
+    status: str = Field("generating", description="生成状态")
+    estimated_time: int = Field(..., description="预计剩余时间（秒）")
+    message: str = Field(..., description="提示信息")
+
+
+class AsrResponse(BaseModel):
+    """ASR 语音识别响应
+
+    对应 openapi.yaml 中的 AsrResponse schema。
+    降级语义：Mock 模式下 confidence=0.0、text 为占位提示，
+    前端可据此提示用户"语音识别未启用，请使用文本输入"。
+    """
+
+    text: str = Field(..., description="ASR 识别出的文本")
+    confidence: float = Field(
+        ...,
+        description="识别置信度（0-1），Mock 模式为 0.0",
+        ge=0,
+        le=1,
+    )
+
+
+# ========== 反问环节模型 ==========
+
+
+class CandidateQuestionRequest(BaseModel):
+    """候选人反问请求"""
+
+    session_id: int = Field(..., description="面试会话 ID")
+    question: str = Field(
+        ...,
+        description="候选人提出的问题",
+        min_length=1,
+        max_length=500,
+    )
+
+
+class CandidateAnswerResponse(BaseModel):
+    """候选人反问回答响应"""
+
+    answer: str = Field(..., description="AI 面试官的回答")
+    question_score: int = Field(..., description="问题质量评分（0-100）")
+    question_category: str = Field(..., description="问题分类")
+    audio_url: str = Field("", description="回答音频 URL（TTS 降级时为空）")

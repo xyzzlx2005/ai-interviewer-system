@@ -19,7 +19,12 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Briefcase } from 'lucide-react'
 
+import {
+  PressureController,
+  type PressureLevel as UiPressureLevel,
+} from '@/components/interview/PressureController'
 import { PositionList } from '@/components/positions/PositionList'
+import { uiToApiPressureLevel } from '@/lib/pressure-level'
 import { ApiError } from '@/services/api'
 import { createSession } from '@/services/interviewService'
 import { getPositions } from '@/services/positionService'
@@ -32,6 +37,7 @@ export function PositionsPage() {
   const [error, setError] = useState<string | null>(null)
   const [category, setCategory] = useState<PositionCategory>('全部')
   const [creatingId, setCreatingId] = useState<number | null>(null)
+  const [pressureLevel, setPressureLevel] = useState<UiPressureLevel>('mid')
 
   /** 加载岗位列表；「全部」不传 category，其余按分类筛选 */
   const loadPositions = useCallback(async (cat: PositionCategory) => {
@@ -59,12 +65,12 @@ export function PositionsPage() {
       setCreatingId(position.id)
       const toastId = toast.loading('正在创建面试会话...')
       try {
-        // difficulty 由后端按契约默认值 3 处理
-        const res = await createSession({ position_id: position.id })
+        const res = await createSession({
+          position_id: position.id,
+          pressure_level: uiToApiPressureLevel(pressureLevel),
+        })
         toast.success('面试会话已创建', { id: toastId })
-        // 携带第一题供面试页消费，键名 currentQuestion 与 InterviewPage.readInitialQuestion 读取逻辑一致
         navigate(`/interview/${res.session_id}`, {
-          // key 与契约字段名 current_question 一致，供 InterviewPage.readInitialQuestion 读取
           state: { current_question: res.current_question },
         })
       } catch (err) {
@@ -74,7 +80,7 @@ export function PositionsPage() {
         setCreatingId(null)
       }
     },
-    [navigate],
+    [navigate, pressureLevel],
   )
 
   // 页面整体状态语义：loading / error / success
@@ -98,15 +104,22 @@ export function PositionsPage() {
           className="pointer-events-none absolute -top-8 -right-8 size-40 rounded-full bg-brand-gradient opacity-[0.08] blur-2xl"
           aria-hidden="true"
         />
-        <div className="relative z-10 flex items-start gap-4">
-          <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient shadow-md shadow-accent/20">
-            <Briefcase className="size-5 text-white" aria-hidden="true" />
+        <div className="relative z-10 flex flex-col gap-5">
+          <div className="flex items-start gap-4">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient shadow-md shadow-accent/20">
+              <Briefcase className="size-5 text-white" aria-hidden="true" />
+            </div>
+            <div className="flex flex-col gap-1">
+              <h1 className="text-2xl font-semibold tracking-tight" data-role="page-title">
+                岗位选择
+              </h1>
+              <p className="text-sm text-muted-foreground">选择目标岗位，开启模拟面试训练</p>
+            </div>
           </div>
-          <div className="flex flex-col gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight" data-role="page-title">
-              岗位选择
-            </h1>
-            <p className="text-sm text-muted-foreground">选择目标岗位，开启模拟面试训练</p>
+
+          {/* 压力等级选择 */}
+          <div className="max-w-md">
+            <PressureController currentLevel={pressureLevel} onLevelChange={setPressureLevel} />
           </div>
         </div>
       </div>

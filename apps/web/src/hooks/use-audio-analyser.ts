@@ -43,6 +43,12 @@ interface UseAudioAnalyserResult {
   needsActivation: boolean
   /** 用户点击激活 AudioContext 并重试播放 */
   activate: () => void
+  /**
+   * 停止当前播放并清理单次资源（保留 AudioContext 供复用）。
+   * 用于全双工打断：数字人离开 speaking 态时由 DigitalHuman 调用，
+   * 立即停止 TTS 播放。不会触发 onEnded 回调（打断非自然结束）。
+   */
+  stop: () => void
 }
 
 /** 判断音频 URL 是否同源（同源才能用 MediaElementSource 取频谱，否则会静音） */
@@ -287,5 +293,5 @@ export function useAudioAnalyser({
     }
   }, [audioUrl, playUrl])
 
-  return { scale, isPlaying, needsActivation, activate }
+  return { scale, isPlaying, needsActivation, activate, stop: teardownPlayback }
 }

@@ -43,6 +43,7 @@ from app.schemas.interview import (
 from app.services.ai_service import DeepSeekService
 from app.services.content_service import ContentService, QuestionBankCache
 from app.services.prompts import build_resume_context
+from app.services.report_service import ReportService
 from app.services.scoring_service import ScoringService
 from app.services.tts_service import TTSService
 from app.services.vector_service import VectorService
@@ -52,6 +53,15 @@ _MAX_QUESTIONS = 8  # 默认题目数上限
 _MAX_FOLLOW_UPS = 2  # 每道原题最多追问轮数
 _MAX_DURATION_MINUTES = 30  # 面试时长上限（分钟）
 _QUESTION_TYPES = ["技术题", "行为题", "场景题", "压力题"]
+# 压力等级：L1 温和 / L2 普通 / L3 高压
+_PRESSURE_LEVELS = ["L1", "L2", "L3"]
+_DEFAULT_PRESSURE = "L2"
+# 动态调压阈值（连续高分/低分触发调压）
+_PRESSURE_ADJUST_HIGH_THRESHOLD = 85  # 连续 ≥ 2 题得分超此值 → 升压
+_PRESSURE_ADJUST_LOW_THRESHOLD = 55  # 连续 ≥ 2 题得分低于此值 → 降压
+_PRESSURE_ADJUST_CONSECUTIVE = 2  # 连续几题触发调压
+# 反问质量权重（占总分的比例上限）
+_CANDIDATE_QUESTION_WEIGHT = 0.05
 
 
 class InterviewService:
@@ -95,7 +105,12 @@ class InterviewService:
             db, request.position_id, request.difficulty
         )
 
-        # 4. 更新会话元数据（记录当前题目和已用题 ID）
+        # 4. 验证压力等级合法性
+        pressure_level = request.pressure_level
+        if pressure_level not in _PRESSURE_LEVELS:
+            pressure_level = _DEFAULT_PRESSURE
+
+        # 5. 更新会话元数据（记录当前题目和已用题 ID + 压力等级）
         session_meta = {
             "current_question_id": first_question.id,
             "current_is_follow_up": False,
@@ -103,6 +118,13 @@ class InterviewService:
             "used_question_ids": [first_question.id],
             "total_questions_asked": 1,
             "difficulty": request.difficulty,
+            "pressure_level": pressure_level,
+            "initial_pressure_level": pressure_level,
+            "pressure_resilience_scores": [],  # 抗压能力得分列表
+            "consecutive_high_scores": 0,  # 连续高分计数
+            "consecutive_low_scores": 0,  # 连续低分计数
+            "candidate_question_score": 0,  # 反问质量分
+            "candidate_question_count": 0,  # 反问次数
         }
         session.dialogue_logs = [session_meta]  # 第一项存储会话元数据
 
@@ -242,6 +264,10 @@ class InterviewService:
         follow_up_count = meta.get("current_follow_up_count", 0)
         current_is_follow_up = meta.get("current_is_follow_up", False)
         total_asked = meta.get("total_questions_asked", 1)
+        pressure_level = meta.get("pressure_level", _DEFAULT_PRESSURE)
+        resilience_scores = list(meta.get("pressure_resilience_scores", []))
+        consecutive_high = meta.get("consecutive_high_scores", 0)
+        consecutive_low = meta.get("consecutive_low_scores", 0)
 
         # 5. 获取当前题目（用于评分）
         current_question = await InterviewService._get_question_by_id(db, question_id)
@@ -252,7 +278,7 @@ class InterviewService:
         )
         resume_context = build_resume_context(retrieved_chunks)
 
-        # 7. 计算得分（关键词 + 完整度 + AI 质量分）
+        # 7. 计算得分（关键词 + 完整度 + 语义流畅度 + AI 质量分）
         ai_quality_score = await DeepSeekService.evaluate_answer(
             position_title=position.title,
             question_text=current_question.question_text,
@@ -267,6 +293,50 @@ class InterviewService:
         )
         ai_available = ai_quality_score is not None
 
+        # 7.5 压力测试：评估抗压能力 + 动态调压
+        is_pressure_context = pressure_level in ("L2", "L3") or current_is_follow_up
+        resilience_score = None
+        if ai_available and is_pressure_context:
+            resilience_score = await DeepSeekService.evaluate_pressure_resilience(
+                question_text=current_question.question_text,
+                answer=answer,
+                pressure_level=pressure_level,
+                is_pressure_question=current_is_follow_up,
+            )
+            if resilience_score is not None:
+                resilience_scores.append(resilience_score)
+
+        # 7.6 动态调压（基于连续得分趋势）
+        if score >= _PRESSURE_ADJUST_HIGH_THRESHOLD:
+            consecutive_high += 1
+            consecutive_low = 0
+        elif score <= _PRESSURE_ADJUST_LOW_THRESHOLD:
+            consecutive_low += 1
+            consecutive_high = 0
+        else:
+            consecutive_high = 0
+            consecutive_low = 0
+
+        # 连续高分 → 升压（不超过 L3）
+        if (
+            consecutive_high >= _PRESSURE_ADJUST_CONSECUTIVE
+            and pressure_level != "L3"
+        ):
+            idx = _PRESSURE_LEVELS.index(pressure_level)
+            pressure_level = _PRESSURE_LEVELS[min(idx + 1, len(_PRESSURE_LEVELS) - 1)]
+            consecutive_high = 0
+            logger.info(f"动态调压: 升压至 {pressure_level}")
+
+        # 连续低分 → 降压（不低于 L1）
+        if (
+            consecutive_low >= _PRESSURE_ADJUST_CONSECUTIVE
+            and pressure_level != "L1"
+        ):
+            idx = _PRESSURE_LEVELS.index(pressure_level)
+            pressure_level = _PRESSURE_LEVELS[max(idx - 1, 0)]
+            consecutive_low = 0
+            logger.info(f"动态调压: 降压至 {pressure_level}")
+
         # 8. 记录对话日志（脱敏：不打印 answer 内容）
         log_entry = {
             "question_id": question_id,
@@ -275,6 +345,8 @@ class InterviewService:
             "score": score,
             "is_follow_up": current_is_follow_up,
             "source": "ai_generated" if ai_available else "fallback",
+            "pressure_level": pressure_level,
+            "resilience_score": resilience_score,
         }
         # 创建新 list 副本（SQLAlchemy JSON 字段需要新对象才触发脏标记）
         dialogue_logs = list(session.dialogue_logs or [])
@@ -282,7 +354,7 @@ class InterviewService:
 
         logger.info(
             f"回答已评分: session_id={session_id}, question_id={question_id}, "
-            f"score={score}, ai_available={ai_available}"
+            f"score={score}, pressure_level={pressure_level}, ai_available={ai_available}"
         )
 
         # 9. 计算当前累计得分
@@ -305,6 +377,7 @@ class InterviewService:
                 used_ids=used_ids,
                 resume_context=resume_context,
                 ai_available=ai_available,
+                pressure_level=pressure_level,
             )
         )
 
@@ -320,6 +393,10 @@ class InterviewService:
             meta["current_question_id"] = next_question_id
             meta["current_is_follow_up"] = is_follow_up
             meta["current_follow_up_count"] = next_follow_up_count
+            meta["pressure_level"] = pressure_level
+            meta["pressure_resilience_scores"] = resilience_scores
+            meta["consecutive_high_scores"] = consecutive_high
+            meta["consecutive_low_scores"] = consecutive_low
             if not is_follow_up:
                 # 新原题，加入已用列表
                 used_ids.add(next_question_id)
@@ -390,23 +467,44 @@ class InterviewService:
 
         # 幂等：已结束的会话直接返回结果
         if session.status == "已结束" and session.final_score is not None:
+            meta = InterviewService._get_session_meta(session)
+            resilience_scores = meta.get("pressure_resilience_scores", [])
+            # 查找已有报告
+            from sqlalchemy import select
+
+            from app.models.interview import InterviewReport
+            result = await db.execute(
+                select(InterviewReport).where(InterviewReport.session_id == session.id)
+            )
+            report = result.scalar_one_or_none()
+            report_id = report.id if report else None
             return EndSessionResponse(
                 session_id=session.id,
                 final_score=float(session.final_score),
                 feedback=session.feedback or "面试已结束",
                 dimension_scores=ScoringService.calculate_dimension_scores(
-                    final_score=session.final_score, ai_available=False
+                    final_score=session.final_score,
+                    ai_available=False,
+                    resilience_scores=resilience_scores,
                 ),
+                report_id=report_id,
             )
 
         # 解析对话日志
         dialogue_logs_raw = session.dialogue_logs or []
+        meta = InterviewService._get_session_meta(session)
+        resilience_scores = meta.get("pressure_resilience_scores", [])
+        candidate_question_score = meta.get("candidate_question_score", 0)
         all_scores = [
             item["score"]
             for item in dialogue_logs_raw[1:]
             if isinstance(item, dict) and "score" in item
         ]
-        final_score = ScoringService.calculate_final_score(all_scores)
+        base_score = ScoringService.calculate_final_score(all_scores)
+
+        # 反问质量加分（上限 5%）
+        candidate_bonus = int(candidate_question_score * _CANDIDATE_QUESTION_WEIGHT)
+        final_score = max(0, min(100, base_score + candidate_bonus))
 
         # 生成面试反馈
         dialogue_summary = InterviewService._build_dialogue_summary(dialogue_logs_raw[1:])
@@ -423,9 +521,20 @@ class InterviewService:
                 question_count=len(all_scores),
             )
 
+        # AI 生成维度评分（更准确）
+        ai_dimension_scores = None
+        if ai_available:
+            ai_dimension_scores = await DeepSeekService.generate_dimension_scores(
+                position_title=position.title,
+                dialogue_summary=dialogue_summary,
+            )
+
         # 计算维度得分
         dimension_scores = ScoringService.calculate_dimension_scores(
-            final_score=final_score, ai_available=ai_available
+            final_score=final_score,
+            ai_available=ai_available,
+            ai_dimension_scores=ai_dimension_scores,
+            resilience_scores=resilience_scores,
         )
 
         # 更新会话
@@ -439,12 +548,258 @@ class InterviewService:
             f"ai_feedback={ai_available}"
         )
 
+        # 触发报告生成（异步，不阻塞响应）
+        report_id = None
+        try:
+            await ReportService._trigger_generation(db, user_id, session_id)
+            # 获取刚创建的报告 ID
+            from sqlalchemy import select as sa_select
+
+            from app.models.interview import InterviewReport
+            result = await db.execute(
+                sa_select(InterviewReport).where(
+                    InterviewReport.session_id == session_id
+                )
+            )
+            report = result.scalar_one_or_none()
+            if report:
+                report_id = report.id
+        except Exception as e:
+            logger.warning(f"触发报告生成失败: {e}")
+
         return EndSessionResponse(
             session_id=session.id,
             final_score=float(final_score),
             feedback=feedback,
             dimension_scores=dimension_scores,
+            report_id=report_id,
         )
+
+    # ========== 反问环节 ==========
+
+    @staticmethod
+    async def candidate_question(
+        db: AsyncSession,
+        user_id: int,
+        session_id: int,
+        question: str,
+    ) -> tuple[str, int, str, str]:
+        """候选人反问：AI 回答 + 质量评估
+
+        流程：
+        1. 归属校验 + 会话状态校验
+        2. 问题分类（启发式关键词匹配）
+        3. AI 生成回答
+        4. AI 评估问题质量（用于主动性加分）
+        5. 累计反问质量分到会话元数据
+        6. TTS 生成回答音频
+
+        Args:
+            db: 数据库会话
+            user_id: 用户 ID
+            session_id: 会话 ID
+            question: 候选人问题
+
+        Returns:
+            (answer_text, question_score, question_category, audio_url)
+
+        Raises:
+            AppException(NOT_FOUND_004): 会话不存在或不属于当前用户
+            AppException(BUSINESS_001): 会话已结束
+        """
+        # 1. 归属校验
+        session, position = await InterviewService._get_session_with_ownership(
+            db, user_id, session_id
+        )
+
+        # 2. 会话状态校验
+        if session.status != "进行中":
+            raise business_session_ended()
+
+        # 3. 问题分类（启发式）
+        category = InterviewService._classify_candidate_question(question)
+
+        # 4. AI 生成回答
+        answer = await DeepSeekService.answer_candidate_question(
+            position_title=position.title,
+            candidate_question=question,
+            question_category=category,
+        )
+        ai_available = answer is not None
+        if answer is None:
+            # 降级：模板回答
+            answer = InterviewService._build_fallback_candidate_answer(category)
+
+        # 5. AI 评估问题质量
+        question_score = None
+        if ai_available:
+            question_score = await DeepSeekService.evaluate_candidate_question(
+                position_title=position.title,
+                candidate_question=question,
+                question_category=category,
+            )
+        if question_score is None:
+            # 降级：基于长度和关键词的启发式评分
+            question_score = InterviewService._heuristic_question_score(question)
+
+        # 6. 累计反问质量分到会话元数据
+        meta = InterviewService._get_session_meta(session)
+        current_q_score = meta.get("candidate_question_score", 0)
+        q_count = meta.get("candidate_question_count", 0)
+        # 加权平均（最多 3 次反问有效）
+        if q_count < 3:
+            new_avg = int(
+                (current_q_score * q_count + question_score) / (q_count + 1)
+            )
+            meta["candidate_question_score"] = new_avg
+            meta["candidate_question_count"] = q_count + 1
+            dialogue_logs = list(session.dialogue_logs or [])
+            dialogue_logs[0] = meta
+            session.dialogue_logs = dialogue_logs
+
+        logger.info(
+            f"候选人反问: session_id={session_id}, category={category}, "
+            f"score={question_score}, ai_available={ai_available}"
+        )
+
+        # 7. TTS 生成回答音频（降级时返回空字符串）
+        audio_url = await TTSService.generate_audio(answer)
+
+        return answer, question_score, category, audio_url
+
+    @staticmethod
+    def _classify_candidate_question(question: str) -> str:
+        """候选人问题分类（启发式关键词匹配）
+
+        分类：
+        - technology: 技术深度/技术栈/技术挑战
+        - team: 团队规模/协作流程/团队文化
+        - career: 职业发展/晋升路径/培训机会
+        - culture: 公司文化/价值观/工作氛围
+        - business: 业务方向/产品规划/市场竞争
+        - benefits: 薪资福利/工作时间/假期
+        - other: 其他
+        """
+        q = question.lower()
+
+        # 技术类
+        tech_keywords = [
+            "技术", "技术栈", "技术架构", "技术挑战", "技术难点",
+            "代码", "编程", "开发", "框架", "算法", "数据库",
+        ]
+        if any(kw in q for kw in tech_keywords):
+            return "technology"
+
+        # 团队/流程类
+        team_keywords = [
+            "团队", "同事", "协作", "流程", "敏捷", "scrum",
+            "项目管理", "代码审查", "code review", "部署",
+        ]
+        if any(kw in q for kw in team_keywords):
+            return "team"
+
+        # 职业发展类
+        career_keywords = [
+            "职业", "发展", "晋升", "成长", "培训", "学习",
+            "路径", "规划", "前景",
+        ]
+        if any(kw in q for kw in career_keywords):
+            return "career"
+
+        # 公司文化类
+        culture_keywords = [
+            "文化", "氛围", "价值观", "加班", "work life balance",
+            "工作氛围", "团队氛围",
+        ]
+        if any(kw in q for kw in culture_keywords):
+            return "culture"
+
+        # 业务/产品类
+        business_keywords = [
+            "业务", "产品", "市场", "用户", "竞品", "规划",
+            "方向", "战略", "营收",
+        ]
+        if any(kw in q for kw in business_keywords):
+            return "business"
+
+        # 薪资福利类
+        benefits_keywords = [
+            "薪资", "工资", "薪酬", "福利", "待遇", "五险一金",
+            "假期", "年假", "病假", "工作时间", "上下班",
+        ]
+        if any(kw in q for kw in benefits_keywords):
+            return "benefits"
+
+        return "other"
+
+    @staticmethod
+    def _heuristic_question_score(question: str) -> int:
+        """启发式问题质量评分（降级用）
+
+        维度：
+        - 长度（40%）：合理长度的问题得分高
+        - 问号数量（20%）：有明确的问号
+        - 具体性（40%）：包含具体关键词的问题得分高
+        """
+        q = question.strip()
+        if not q:
+            return 0
+
+        length = len(q)
+        # 长度分：10-100 字最佳
+        if 10 <= length <= 100:
+            length_score = 100
+        elif length < 10:
+            length_score = length * 10
+        else:
+            length_score = max(0, 100 - (length - 100) // 5)
+
+        # 问号分
+        question_marks = q.count("?") + q.count("？")
+        question_score = min(100, question_marks * 50)
+
+        # 具体性分：包含"什么""怎么""为什么""如何"等词
+        specific_keywords = ["什么", "怎么", "为什么", "如何", "怎样", "哪些", "多少"]
+        specific_count = sum(1 for kw in specific_keywords if kw in q)
+        specific_score = min(100, specific_count * 35)
+
+        total = length_score * 0.4 + question_score * 0.2 + specific_score * 0.4
+        return max(0, min(100, int(total)))
+
+    @staticmethod
+    def _build_fallback_candidate_answer(category: str) -> str:
+        """降级候选人回答模板"""
+        templates = {
+            "technology": (
+                "我们的技术栈会根据业务需求持续优化，团队注重技术深度和工程质量。"
+                "具体的技术细节会在入职后逐步了解，欢迎加入后一起探讨技术方案。"
+            ),
+            "team": (
+                "团队规模适中，成员之间沟通顺畅。我们推崇协作文化，"
+                "有完善的代码评审和知识分享机制，帮助新人快速成长。"
+            ),
+            "career": (
+                "公司有明确的职业发展路径，提供技术和管理双通道。"
+                "我们重视员工成长，会提供培训和晋升机会，鼓励持续学习。"
+            ),
+            "culture": (
+                "我们倡导开放、平等的团队文化，尊重每个人的想法。"
+                "工作氛围融洽，团队会定期组织技术分享和团建活动。"
+            ),
+            "business": (
+                "业务处于快速发展阶段，有清晰的产品规划和市场策略。"
+                "我们关注用户价值，持续优化产品体验，探索新的业务机会。"
+            ),
+            "benefits": (
+                "公司提供有竞争力的薪酬福利体系，包括五险一金、带薪年假等。"
+                "具体细节可以和 HR 进一步沟通了解。"
+            ),
+            "other": (
+                "感谢你的提问。关于这个问题，具体情况可以在后续沟通中详细了解，"
+                "或者咨询 HR 获取更准确的信息。"
+            ),
+        }
+        return templates.get(category, templates["other"])
 
     # ========== 内部辅助方法 ==========
 
@@ -497,11 +852,12 @@ class InterviewService:
         used_ids: set[int],
         resume_context: str,
         ai_available: bool,
+        pressure_level: str = "L2",
     ) -> tuple[str, int, bool, str, int]:
         """生成下一题
 
         策略（backend-design.md §4.6.1）：
-        1. 若 AI 可用且追问次数 < 2，调用 AI 生成追问
+        1. 若 AI 可用且追问次数 < 2，调用 AI 生成追问（考虑压力等级）
         2. AI 追问失败或追问次数已达上限，从题库抽下一题
         3. 题库无可用题，返回题目用完标识
 
@@ -515,6 +871,7 @@ class InterviewService:
                 answer=answer,
                 follow_up_count=follow_up_count,
                 resume_context=resume_context,
+                pressure_level=pressure_level,
             )
             if follow_up and follow_up.strip().upper() != "NEXT":
                 # AI 生成了追问题
@@ -634,6 +991,13 @@ class InterviewService:
                 "used_question_ids": [],
                 "total_questions_asked": 0,
                 "difficulty": 3,
+                "pressure_level": _DEFAULT_PRESSURE,
+                "initial_pressure_level": _DEFAULT_PRESSURE,
+                "pressure_resilience_scores": [],
+                "consecutive_high_scores": 0,
+                "consecutive_low_scores": 0,
+                "candidate_question_score": 0,
+                "candidate_question_count": 0,
             }
         meta = session.dialogue_logs[0]
         if not isinstance(meta, dict):
@@ -644,7 +1008,22 @@ class InterviewService:
                 "used_question_ids": [],
                 "total_questions_asked": 0,
                 "difficulty": 3,
+                "pressure_level": _DEFAULT_PRESSURE,
+                "initial_pressure_level": _DEFAULT_PRESSURE,
+                "pressure_resilience_scores": [],
+                "consecutive_high_scores": 0,
+                "consecutive_low_scores": 0,
+                "candidate_question_score": 0,
+                "candidate_question_count": 0,
             }
+        # 兼容旧会话：补充缺失字段
+        meta.setdefault("pressure_level", _DEFAULT_PRESSURE)
+        meta.setdefault("initial_pressure_level", _DEFAULT_PRESSURE)
+        meta.setdefault("pressure_resilience_scores", [])
+        meta.setdefault("consecutive_high_scores", 0)
+        meta.setdefault("consecutive_low_scores", 0)
+        meta.setdefault("candidate_question_score", 0)
+        meta.setdefault("candidate_question_count", 0)
         return meta
 
     @staticmethod

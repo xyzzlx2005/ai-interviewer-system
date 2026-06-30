@@ -28,11 +28,16 @@ dependencies = [
     
     # TTS
     "edge-tts>=6.1.0",
-    
+
+    # ASR 音频转码（spec.md Opt-4：百度 ASR 要求 wav/pcm，前端 webm 需转码）
+    # ffmpeg 二进制（系统未安装 ffmpeg 时自动使用此包自带二进制，国内网络友好）
+    # 直接调用 ffmpeg subprocess 转码，不依赖 pydub（避免 ffprobe 依赖）
+    "imageio-ffmpeg>=0.5.1",
+
     # 向量检索
     "faiss-cpu>=1.7.4",
     "numpy>=1.26.0",
-    
+
     # 工具
     "python-dotenv>=1.0.0",
 ]

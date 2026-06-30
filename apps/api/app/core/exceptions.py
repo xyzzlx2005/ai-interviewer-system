@@ -48,6 +48,11 @@ class ErrorCode(StrEnum):
     SERVER_002 = "SERVER_002"  # 数据库连接失败
     SERVER_003 = "SERVER_003"  # AI 服务不可用
 
+    # ASR 错误（400/500/503）
+    INVALID_AUDIO_001 = "INVALID_AUDIO_001"  # 音频格式不支持/文件过大/无音频字段
+    ASR_001 = "ASR_001"  # 语音识别服务内部异常
+    ASR_002 = "ASR_002"  # 语音识别服务不可用/额度耗尽
+
 
 # 错误码到 HTTP 状态码的映射
 ERROR_HTTP_STATUS = {
@@ -73,6 +78,9 @@ ERROR_HTTP_STATUS = {
     ErrorCode.SERVER_001: 500,
     ErrorCode.SERVER_002: 503,
     ErrorCode.SERVER_003: 503,
+    ErrorCode.INVALID_AUDIO_001: 400,
+    ErrorCode.ASR_001: 500,
+    ErrorCode.ASR_002: 503,
 }
 
 # 错误码到默认消息的映射
@@ -99,6 +107,9 @@ ERROR_MESSAGES = {
     ErrorCode.SERVER_001: "服务器内部错误",
     ErrorCode.SERVER_002: "数据库连接失败",
     ErrorCode.SERVER_003: "AI 服务不可用",
+    ErrorCode.INVALID_AUDIO_001: "音频格式不支持或文件过大",
+    ErrorCode.ASR_001: "语音识别服务内部异常",
+    ErrorCode.ASR_002: "语音识别服务不可用",
 }
 
 
@@ -223,3 +234,28 @@ def server_db_error() -> AppException:
 
 def server_ai_unavailable() -> AppException:
     return AppException(ErrorCode.SERVER_003)
+
+
+# ========== ASR 异常工厂函数 ==========
+
+
+def invalid_audio(reason: str = "") -> AppException:
+    """音频参数错误（格式不支持/文件过大/无音频字段）
+
+    Args:
+        reason: 具体原因（如 "文件大小超过 5MB"），用于 details
+    """
+    return AppException(
+        ErrorCode.INVALID_AUDIO_001,
+        details={"reason": reason} if reason else None,
+    )
+
+
+def asr_internal_error() -> AppException:
+    """ASR 服务内部异常"""
+    return AppException(ErrorCode.ASR_001)
+
+
+def asr_unavailable() -> AppException:
+    """ASR 服务不可用（额度耗尽/服务不可用）"""
+    return AppException(ErrorCode.ASR_002)
