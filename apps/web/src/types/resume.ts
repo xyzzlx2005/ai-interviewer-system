@@ -4,9 +4,10 @@
  * 契约对齐：
  * - ResumeUpdateRequest ↔ openapi ResumeUpdateRequest
  * - ResumeResponse     ↔ openapi ResumeResponse
- *
- * 设计约束（宪法 P-06）：MVP 简历为手动录入，三个多行文本框（教育/项目/技能）
- * + 可选获奖，不做文件解析。
+ * - ParseResumeResponse ↔ openapi ParseResumeResponse
+ * - ExtractedData      ↔ openapi ExtractedData
+ * - ConfidenceScores   ↔ openapi ConfidenceScores
+ * - PersonalInfo       ↔ openapi PersonalInfo
  */
 
 /** 简历更新请求体（手动录入） */
@@ -32,4 +33,56 @@ export interface ResumeResponse {
   awards?: string
   /** 最后更新时间 */
   updated_at: string
+}
+
+/** 提取模式 */
+export type ExtractMode = 'basic' | 'structured'
+
+/** 文件类型 */
+export type FileType = 'pdf' | 'docx'
+
+/** 个人基本信息 */
+export interface PersonalInfo {
+  name?: string | null
+  phone?: string | null
+  email?: string | null
+}
+
+/** 提取的结构化数据 */
+export interface ExtractedData {
+  /** 教育背景（可直接填入表单） */
+  education?: string | null
+  /** 技能关键词（逗号分隔或多行） */
+  skills?: string | null
+  /** 项目经历（可直接填入表单） */
+  project_exp?: string | null
+  /** 工作经历 */
+  work_exp?: string | null
+  /** 个人基本信息 */
+  personal_info?: PersonalInfo
+}
+
+/** 各字段提取置信度（0-1） */
+export interface ConfidenceScores {
+  education: number
+  skills: number
+  project_exp: number
+}
+
+/** 简历解析结果响应 */
+export interface ParseResumeResponse {
+  /** 解析是否成功 */
+  success: boolean
+  /** 原始文件名 */
+  file_name: string
+  /** 文件类型 */
+  file_type: FileType
+  /** 提取的原始文本长度 */
+  raw_text_length: number
+  /** 提取的结构化数据 */
+  extracted_data: ExtractedData
+  /** 各字段置信度 */
+  confidence: ConfidenceScores
+  /** 解析警告信息 */
+  warnings: string[]
 }

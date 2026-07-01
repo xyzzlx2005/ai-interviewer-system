@@ -21,6 +21,7 @@ import { createContext, useContext, useEffect, useMemo, useReducer, type ReactNo
 import { AUTH_EVENTS } from '@/services/api'
 import * as authService from '@/services/authService'
 import { clearSession, getToken, getUser, setSession } from '@/lib/auth'
+import { setAuthToken } from '@/lib/auth-token'
 import type { UserInfo } from '@/types/auth'
 
 // ── State ───────────────────────────────────────────────────
@@ -106,6 +107,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
   useEffect(() => {
     const token = getToken()
     const user = getUser()
+    setAuthToken(token)
     dispatch({ type: 'INIT', user, token })
   }, [])
 
@@ -115,6 +117,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     function handleTokenRefresh(event: Event) {
       const detail = (event as CustomEvent<{ token: string }>).detail
       if (detail?.token) {
+        setAuthToken(detail.token)
         dispatch({ type: 'UPDATE_TOKEN', token: detail.token })
       }
     }
@@ -132,10 +135,12 @@ export function AuthProvider({ children }: AuthProviderProps) {
       initialized: state.initialized,
       login: (token, user) => {
         setSession(token, user)
+        setAuthToken(token)
         dispatch({ type: 'LOGIN', user, token })
       },
       logout: () => {
         clearSession()
+        setAuthToken(null)
         dispatch({ type: 'LOGOUT' })
       },
       async refreshUser() {

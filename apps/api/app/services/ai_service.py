@@ -26,6 +26,7 @@ from app.services.prompts import (
     PROMPT_EVALUATE_ANSWER,
     PROMPT_EVALUATE_CANDIDATE_QUESTION,
     PROMPT_EVALUATE_PRESSURE_RESILIENCE,
+    PROMPT_GENERATE_ASSESSMENT_REPORT,
     PROMPT_GENERATE_DIMENSION_SCORES,
     PROMPT_GENERATE_FEEDBACK,
     PROMPT_GENERATE_FOLLOW_UP,
@@ -33,6 +34,7 @@ from app.services.prompts import (
     PROMPT_GENERATE_PRESSURE_FOLLOW_UP,
     PROMPT_GENERATE_PRESSURE_QUESTION,
     PROMPT_GENERATE_QUESTION,
+    SYSTEM_PROMPT_CAREER_COUNSELOR,
     SYSTEM_PROMPT_INTERVIEWER,
     SYSTEM_PROMPT_PRESSURE_INTERVIEWER,
 )
@@ -496,6 +498,167 @@ class DeepSeekService:
             dialogue_summary=dialogue_summary,
         )
         return await cls.chat(SYSTEM_PROMPT_INTERVIEWER, prompt)
+
+    @classmethod
+    async def generate_assessment_report(
+        cls,
+        assessment_type: str,
+        type_code: str,
+        scores: dict,
+        resume_context: str = "",
+    ) -> str | None:
+        """生成职业测评个性化报告
+
+        Args:
+            assessment_type: 测评类型（holland/mbti）
+            type_code: 类型代码
+            scores: 各维度得分字典
+            resume_context: 简历画像上下文（可选）
+
+        Returns:
+            报告文本，降级时返回 None
+        """
+        type_name_map = {
+            "holland": "霍兰德职业兴趣",
+            "mbti": "MBTI 性格类型",
+        }
+        type_name = type_name_map.get(assessment_type, "职业")
+
+        scores_summary = cls._format_scores_summary(assessment_type, scores)
+
+        if not resume_context:
+            resume_context = "（候选人未提供简历，请生成通用建议）"
+
+        prompt = PROMPT_GENERATE_ASSESSMENT_REPORT.format(
+            assessment_type=type_name,
+            type_code=type_code,
+            scores_summary=scores_summary,
+            resume_context=resume_context,
+        )
+        return await cls.chat(SYSTEM_PROMPT_CAREER_COUNSELOR, prompt)
+
+    @classmethod
+    async def generate_pathway_advice(
+        cls,
+        position_title: str,
+        phases: list,
+        nodes: list,
+        skill_tree: list,
+        preferences: dict | None = None,
+    ) -> dict | None:
+        """生成职业路径个性化建议
+
+        Args:
+            position_title: 岗位名称
+            phases: 阶段定义
+            nodes: 路径节点
+            skill_tree: 技能树数据
+            preferences: 用户偏好设置
+
+        Returns:
+            建议数据字典，降级时返回 None
+            包含: node_adjustments, skill_priorities, advice_list
+        """
+        # 构建节点摘要
+        node_summary = "\n".join(
+            [f"- 阶段{n.get('phase_index', 0)}: {n.get('title', '')}" for n in nodes[:6]]
+        )
+
+        # 构建偏好摘要
+        if preferences:
+            pref_text = (
+                f"每日学习时间: {preferences.get('daily_study_time', '1h')}\n"
+                f"学习风格: {preferences.get('learning_style', 'reading')}\n"
+                f"目标水平: {preferences.get('target_level', 'senior')}"
+            )
+        else:
+            pref_text = "（用户未提供偏好，生成通用建议）"
+
+        prompt = (
+            f"你是一位资深职业规划顾问。请为{position_title}岗位的学习者提供个性化发展建议。\n\n"
+            f"## 路径结构\n"
+            f"共 {len(phases)} 个阶段，{len(nodes)} 个核心节点。\n"
+            f"核心节点:\n{node_summary}\n\n"
+            f"## 用户偏好\n"
+            f"{pref_text}\n\n"
+            f"请输出严格的 JSON 格式，包含以下字段：\n"
+            f"- node_adjustments: 数组，每个元素包含 node_id, tag(priority/accelerate/skip), reason\n"
+            f"- skill_priorities: 数组，每个元素包含 skill_id, priority(high/medium/low), reason\n"
+            f"- advice_list: 数组，每个元素包含 id, title, content, action_plan，共5条建议\n\n"
+            f"要求：\n"
+            f"1. 建议要具体、可执行\n"
+            f"2. 结合岗位特点和学习路径\n"
+            f"3. 输出纯 JSON，不要 markdown 标记"
+        )
+
+        result = await cls.chat(SYSTEM_PROMPT_CAREER_COUNSELOR, prompt)
+        if result is None:
+            return None
+
+        try:
+            cleaned = result.strip()
+            if cleaned.startswith("```json"):
+                cleaned = cleaned[7:]
+            if cleaned.startswith("```"):
+                cleaned = cleaned[3:]
+            if cleaned.endswith("```"):
+                cleaned = cleaned[:-3]
+            cleaned = cleaned.strip()
+
+            advice_data = json.loads(cleaned)
+
+            # 验证必要字段
+            if "advice_list" not in advice_data:
+                logger.warning("路径建议缺少 advice_list 字段")
+                return None
+
+            return advice_data
+        except json.JSONDecodeError as e:
+            logger.warning(f"路径建议 JSON 解析失败: {e}")
+            logger.debug(f"原始响应: {result[:200]}")
+            return None
+        except Exception as e:
+            logger.warning(f"路径建议生成异常: {type(e).__name__}")
+            return None
+
+    @staticmethod
+    def _format_scores_summary(assessment_type: str, scores: dict) -> str:
+        """格式化得分摘要"""
+        if assessment_type == "holland":
+            dim_names = {
+                "realistic": "现实型（R）",
+                "investigative": "研究型（I）",
+                "artistic": "艺术型（A）",
+                "social": "社会型（S）",
+                "enterprising": "企业型（E）",
+                "conventional": "常规型（C）",
+            }
+            lines = []
+            for key, name in dim_names.items():
+                score = scores.get(key, 0)
+                lines.append(f"- {name}: {score}分")
+            return "\n".join(lines)
+        elif assessment_type == "mbti":
+            lines = []
+            dim_configs = [
+                ("ei", "外向（E）", "内向（I）"),
+                ("sn", "感觉（S）", "直觉（N）"),
+                ("tf", "思考（T）", "情感（F）"),
+                ("jp", "判断（J）", "知觉（P）"),
+            ]
+            for dim_key, left_label, right_label in dim_configs:
+                dim = scores.get(dim_key, {})
+                dominant = dim.get("dominant", "")
+                percentage = dim.get("percentage", 50)
+                left_score = dim.get("left_score", 0)
+                right_score = dim.get("right_score", 0)
+                lines.append(
+                    f"- {left_label} vs {right_label}: {dominant}倾向 ({percentage}%)"
+                    f" [左={left_score}, 右={right_score}]"
+                )
+            return "\n".join(lines)
+        else:
+            return str(scores)
 
     @classmethod
     def reset_breaker(cls) -> None:

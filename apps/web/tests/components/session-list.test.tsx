@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { render, screen, within, fireEvent } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { SessionList } from '@/components/history/SessionList'
-import type { SessionListItem, SessionFilter } from '@/types/interview'
+import type { SessionListItem } from '@/types/interview'
 
 const MOCK_SESSIONS: SessionListItem[] = [
   {

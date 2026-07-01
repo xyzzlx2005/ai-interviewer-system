@@ -59,6 +59,15 @@ export function enqueueFailedRequest(retry: RetryFn): void {
 }
 
 /**
+ * 清空失败请求队列（供测试环境使用）。
+ *
+ * 注意：仅用于测试隔离，生产代码不应调用。
+ */
+export function clearFailedQueue(): void {
+  failedQueue.length = 0
+}
+
+/**
  * 网络恢复时依次重试队列中的失败 GET 请求（best-effort）。
  *
  * 重试结果不再回投原调用方（其 Promise 已 reject），仅触发请求；
@@ -82,6 +91,8 @@ interface UseOnlineStatusReturn {
   isOnline: boolean
   /** 将失败 GET 请求入队（供 withRetry 调用） */
   enqueueFailedRequest: (retry: RetryFn) => void
+  /** 清空失败请求队列（仅用于测试隔离） */
+  clearFailedQueue: () => void
 }
 
 /**
@@ -140,5 +151,5 @@ export function useOnlineStatus(): UseOnlineStatusReturn {
     }
   }, [])
 
-  return { isOnline, enqueueFailedRequest }
+  return { isOnline, enqueueFailedRequest, clearFailedQueue }
 }

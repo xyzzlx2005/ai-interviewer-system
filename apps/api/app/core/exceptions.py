@@ -33,6 +33,9 @@ class ErrorCode(StrEnum):
     NOT_FOUND_002 = "NOT_FOUND_002"  # 简历不存在
     NOT_FOUND_003 = "NOT_FOUND_003"  # 岗位不存在
     NOT_FOUND_004 = "NOT_FOUND_004"  # 面试会话不存在
+    NOT_FOUND_005 = "NOT_FOUND_005"  # 优化记录不存在
+    NOT_FOUND_006 = "NOT_FOUND_006"  # 文章不存在
+    NOT_FOUND_007 = "NOT_FOUND_007"  # 分类不存在
 
     # 业务错误（400/409）
     BUSINESS_001 = "BUSINESS_001"  # 会话已结束
@@ -70,6 +73,9 @@ ERROR_HTTP_STATUS = {
     ErrorCode.NOT_FOUND_002: 404,
     ErrorCode.NOT_FOUND_003: 404,
     ErrorCode.NOT_FOUND_004: 404,
+    ErrorCode.NOT_FOUND_005: 404,
+    ErrorCode.NOT_FOUND_006: 404,
+    ErrorCode.NOT_FOUND_007: 404,
     ErrorCode.BUSINESS_001: 400,
     ErrorCode.BUSINESS_002: 400,
     ErrorCode.BUSINESS_003: 400,
@@ -99,6 +105,9 @@ ERROR_MESSAGES = {
     ErrorCode.NOT_FOUND_002: "简历不存在",
     ErrorCode.NOT_FOUND_003: "岗位不存在",
     ErrorCode.NOT_FOUND_004: "面试会话不存在",
+    ErrorCode.NOT_FOUND_005: "优化记录不存在",
+    ErrorCode.NOT_FOUND_006: "文章不存在",
+    ErrorCode.NOT_FOUND_007: "分类不存在",
     ErrorCode.BUSINESS_001: "会话已结束",
     ErrorCode.BUSINESS_002: "回答内容为空",
     ErrorCode.BUSINESS_003: "面试题已用完",
@@ -202,6 +211,18 @@ def not_found_position() -> AppException:
 
 def not_found_session() -> AppException:
     return AppException(ErrorCode.NOT_FOUND_004)
+
+
+def not_found_optimization() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_005)
+
+
+def not_found_article() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_006)
+
+
+def not_found_category() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_007)
 
 
 def business_session_ended() -> AppException:

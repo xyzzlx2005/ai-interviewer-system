@@ -62,6 +62,11 @@ vi.mock('@/lib/auth', () => ({
   setToken: vi.fn(),
 }))
 
+vi.mock('@/lib/auth-token', () => ({
+  getAuthToken: vi.fn(),
+  setAuthToken: vi.fn(),
+}))
+
 vi.mock('@/hooks/use-online-status', () => ({
   enqueueFailedRequest: vi.fn(),
 }))
@@ -69,6 +74,7 @@ vi.mock('@/hooks/use-online-status', () => ({
 import axios from 'axios'
 import { api, ApiError, AUTH_EVENTS, TOKEN_REFRESH_HEADER } from '@/services/api'
 import { getToken, setToken } from '@/lib/auth'
+import { getAuthToken, setAuthToken } from '@/lib/auth-token'
 import {
   NETWORK_ERROR_MESSAGE,
   SERVER_ERROR_MESSAGE,
@@ -77,6 +83,8 @@ import {
 
 const mockedGetToken = vi.mocked(getToken)
 const mockedSetToken = vi.mocked(setToken)
+const mockedGetAuthToken = vi.mocked(getAuthToken)
+const mockedSetAuthToken = vi.mocked(setAuthToken)
 
 type RequestInterceptor = (
   config: InternalAxiosRequestConfig,
@@ -150,6 +158,8 @@ describe('api.ts 拦截器与 normalizeError', () => {
     // 不 reset interceptors.*.use，保留 beforeAll 已提取的拦截器可用
     mockedGetToken.mockReset()
     mockedSetToken.mockReset()
+    mockedGetAuthToken.mockReset()
+    mockedSetAuthToken.mockReset()
     methodMocks.get.mockReset()
     methodMocks.post.mockReset()
     methodMocks.put.mockReset()
@@ -159,7 +169,7 @@ describe('api.ts 拦截器与 normalizeError', () => {
   // ── 请求拦截器 ─────────────────────────────────────────────
   describe('请求拦截器', () => {
     it('有 Token 时附加 Authorization Bearer', async () => {
-      mockedGetToken.mockReturnValue('mock-token')
+      mockedGetAuthToken.mockReturnValue('mock-token')
       const config = makeRequestConfig()
 
       const result = await requestInterceptor(config)
@@ -169,7 +179,7 @@ describe('api.ts 拦截器与 normalizeError', () => {
     })
 
     it('无 Token 时不附加 Authorization', async () => {
-      mockedGetToken.mockReturnValue(null)
+      mockedGetAuthToken.mockReturnValue(null)
       const config = makeRequestConfig()
 
       await requestInterceptor(config)
@@ -194,6 +204,7 @@ describe('api.ts 拦截器与 normalizeError', () => {
 
       expect(result).toBe(response)
       expect(mockedSetToken).toHaveBeenCalledWith('new-token-xyz')
+      expect(mockedSetAuthToken).toHaveBeenCalledWith('new-token-xyz')
       expect(tokenHandler).toHaveBeenCalledTimes(1)
       const event = tokenHandler.mock.calls[0][0] as CustomEvent
       expect(event.detail).toEqual({ token: 'new-token-xyz' })
@@ -212,6 +223,7 @@ describe('api.ts 拦截器与 normalizeError', () => {
 
       expect(result).toBe(response)
       expect(mockedSetToken).not.toHaveBeenCalled()
+      expect(mockedSetAuthToken).not.toHaveBeenCalled()
     })
   })
 

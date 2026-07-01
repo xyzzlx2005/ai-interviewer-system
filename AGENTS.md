@@ -224,7 +224,7 @@ AI模拟面试官与职业规划系统/
 
 | 文档 | 路径 | 用途 | 维护者 | 依从关系 |
 |------|------|------|--------|---------|
-| Agent 宪法 | `.trae/rules/constitution.md` | 所有 Agent 最高行为准则（7 原则 + 10 禁止 + 6 验收 + 10 操作规则） | 架构师 Agent | 本文件依从宪法 |
+| Agent 宪法 | `.trae/rules/constitution.md` | 所有 Agent 最高行为准则（7 原则 + 11 禁止 + 7 类验收 + 13 操作规则）v1.1 | 架构师 Agent | 本文件依从宪法 |
 | AGENTS.md | `AGENTS.md`（本文件） | 全局协作指南与角色职责 | 架构师 Agent | 依从宪法 |
 | OpenAPI 契约 | `docs/openapi.yaml` | 前后端唯一事实来源 | 架构师 Agent | 依从宪法 P-10 |
 | 后端设计真源 | `.trae/specs/init-project-planning/backend-design.md` | 后端技术设计详细规范 | 后端开发 Agent | 依从宪法 |

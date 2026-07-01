@@ -41,6 +41,7 @@ import {
 import { DigitalHuman } from '@/components/interview/DigitalHuman'
 import type { DigitalHumanStatus } from '@/components/interview/digital-human-config'
 import { PressureController, type PressureLevel } from '@/components/interview/PressureController'
+import { QuestionDisplay } from '@/components/interview/QuestionDisplay'
 import { RoleSelector } from '@/components/interview/RoleSelector'
 import { StatusFooter } from '@/components/interview/StatusFooter'
 import { StatusIndicator, type PanelAvatarState } from '@/components/interview/StatusIndicator'
@@ -180,64 +181,6 @@ export function InterviewRoom({
   const [candidateQuestionText, setCandidateQuestionText] = useState('')
   const [candidateAnswer, setCandidateAnswer] = useState<CandidateAnswerResponse | null>(null)
   const [isCandidateQuestionLoading, setIsCandidateQuestionLoading] = useState(false)
-
-  /**
-   * Opt-3 TTS 降级打字机效果（spec.md §Opt-3 Scenario 2）。
-   *
-   * 触发条件：question.audio_url 为空（TTS 降级，无音频可播放）。
-   * 行为：题目文本逐字显示（每字 50ms），模拟数字人"说话"。
-   * 完成后保持完整文本，避免重复触发。
-   *
-   * 设计取舍：
-   *  - 每字 50ms：50 字题目约 2.5s，与 InterviewPage 的 2s speaking→thinking 定时器协调
-   *  - 监听 question_id 变化：题目切换时重置打字机
-   *  - audio_url 非空时直接显示完整文本（正常 TTS 路径，不打字机）
-   *  - 双重保险：effect 开始时先清空 typewriterText，避免新旧内容叠加
-   */
-  const isTtsDegraded = !question.audio_url
-  const [typewriterText, setTypewriterText] = useState(isTtsDegraded ? '' : question.question_text)
-  const typewriterTimerRef = useRef<ReturnType<typeof setInterval> | null>(null)
-
-  useEffect(() => {
-    // 清理上一题的打字机定时器（幂等）
-    if (typewriterTimerRef.current) {
-      clearInterval(typewriterTimerRef.current)
-      typewriterTimerRef.current = null
-    }
-
-    if (!isTtsDegraded) {
-      // TTS 正常：直接显示完整文本
-      setTypewriterText(question.question_text)
-      return
-    }
-
-    // TTS 降级：先清空，再启动打字机效果（确保旧内容完全清除）
-    setTypewriterText('')
-    const fullText = question.question_text
-    let charIndex = 0
-
-    // 下一帧启动打字机，确保清空渲染完成后再开始追加
-    const startTimer = setTimeout(() => {
-      typewriterTimerRef.current = setInterval(() => {
-        charIndex += 1
-        setTypewriterText(fullText.slice(0, charIndex))
-        if (charIndex >= fullText.length) {
-          if (typewriterTimerRef.current) {
-            clearInterval(typewriterTimerRef.current)
-            typewriterTimerRef.current = null
-          }
-        }
-      }, 50) // spec.md：每字 50ms
-    }, 0)
-
-    return () => {
-      clearTimeout(startTimer)
-      if (typewriterTimerRef.current) {
-        clearInterval(typewriterTimerRef.current)
-        typewriterTimerRef.current = null
-      }
-    }
-  }, [question.question_id, question.question_text, isTtsDegraded])
 
   // 麦克风采集(Req-1 子任务 1.1):为后续 ASR 与全双工打断提供输入源
   // VAD 语音活动检测(Req-1 子任务 1.2):双阈值 + 持续时间判定语音起止
@@ -573,43 +516,14 @@ export function InterviewRoom({
           </section>
 
           {/* 当前题目展示(AI 原生界面协议 §2.2) */}
-          <section
-            data-role="question-display"
-            data-question-id={question.question_id}
-            data-round={questionIndex}
-            className="flex flex-col gap-3 rounded-xl border border-border/60 bg-background/40 p-4"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge
-                variant="outline"
-                className="border-primary/40 bg-primary/5 font-medium text-primary"
-              >
-                第 {questionIndex} 题
-              </Badge>
-              {positionTitle && (
-                <span className="text-xs text-muted-foreground">{positionTitle}</span>
-              )}
-              <span className="ml-auto flex items-center gap-2">
-                <span className="text-xs text-muted-foreground">当前得分</span>
-                <span className="flex min-w-[3rem] items-center justify-center rounded-md bg-primary/10 px-2.5 py-1 text-base font-bold text-primary ring-1 ring-primary/20">
-                  {currentScore}
-                </span>
-              </span>
-            </div>
-            <h2
-              data-role="question-title"
-              data-tts-degraded={isTtsDegraded ? 'true' : 'false'}
-              className={cn(
-                'whitespace-pre-wrap text-base leading-relaxed font-medium text-foreground',
-                // TTS 降级时添加打字机光标效果（闪烁竖线）
-                isTtsDegraded && typewriterText.length < question.question_text.length
-                  ? "after:ml-0.5 after:inline-block after:w-0.5 after:animate-pulse after:bg-primary after:content-['']"
-                  : '',
-              )}
-            >
-              {typewriterText}
-            </h2>
-          </section>
+          <QuestionDisplay
+            questionId={question.question_id}
+            questionText={question.question_text}
+            audioUrl={question.audio_url}
+            questionIndex={questionIndex}
+            positionTitle={positionTitle}
+            currentScore={currentScore}
+          />
 
           {/* 回答输入区(AI 原生界面协议 §2.4) */}
           <div data-role="answer-input" className="flex flex-1 flex-col gap-3">

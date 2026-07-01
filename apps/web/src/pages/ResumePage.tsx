@@ -1,9 +1,22 @@
-import { FileText, Info, Sparkles, ChevronDown, ChevronRight } from 'lucide-react'
+import {
+  FileText,
+  Info,
+  Sparkles,
+  ChevronDown,
+  ChevronRight,
+  FileUp,
+  Wand2,
+  Mic,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
 
+import { ParseResultReview } from '@/components/resume/ParseResultReview'
 import { ResumeForm } from '@/components/resume/ResumeForm'
+import { ResumeUploader } from '@/components/resume/ResumeUploader'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { ErrorState } from '@/components/ui/error-state'
 import { Field, FieldGroup } from '@/components/ui/field'
@@ -12,7 +25,12 @@ import { cn } from '@/lib/utils'
 import { formatDateTime } from '@/lib/format'
 import { ApiError } from '@/services/api'
 import { getResume, updateResume } from '@/services/resumeService'
-import type { ResumeResponse, ResumeUpdateRequest } from '@/types/resume'
+import type {
+  ExtractedData,
+  ParseResumeResponse,
+  ResumeResponse,
+  ResumeUpdateRequest,
+} from '@/types/resume'
 
 /**
  * 简历录入页（/resume）
@@ -148,6 +166,12 @@ export function ResumePage() {
   const [resume, setResume] = useState<ResumeResponse | null>(null)
   const [loadError, setLoadError] = useState('')
   const [showSuggestions, setShowSuggestions] = useState(true)
+  const [showUploader, setShowUploader] = useState(false)
+  const [parseResult, setParseResult] = useState<ParseResumeResponse | null>(null)
+  const [formKey, setFormKey] = useState(0)
+  const [pendingFormValues, setPendingFormValues] = useState<Partial<ResumeUpdateRequest> | null>(
+    null,
+  )
 
   const loadResume = useCallback(async () => {
     setStatus('loading')
@@ -192,6 +216,47 @@ export function ResumePage() {
     }
   }, [])
 
+  const handleParseSuccess = useCallback((result: ParseResumeResponse) => {
+    setParseResult(result)
+    toast.success('简历解析成功，请确认后应用')
+  }, [])
+
+  const handleApplyParseResult = useCallback(
+    (data: ExtractedData) => {
+      const currentBase = resume
+        ? {
+            education: resume.education,
+            project_exp: resume.project_exp,
+            skills: resume.skills,
+            awards: resume.awards ?? '',
+          }
+        : {
+            education: '',
+            project_exp: '',
+            skills: '',
+            awards: '',
+          }
+
+      const newValues: ResumeUpdateRequest = {
+        education: data.education || currentBase.education,
+        project_exp: data.project_exp || currentBase.project_exp,
+        skills: data.skills || currentBase.skills,
+        awards: currentBase.awards || undefined,
+      }
+
+      setPendingFormValues(newValues)
+      setFormKey((prev) => prev + 1)
+      setParseResult(null)
+      setShowUploader(false)
+      toast.success('已应用到表单，请检查后保存')
+    },
+    [resume],
+  )
+
+  const handleCloseParseReview = useCallback(() => {
+    setParseResult(null)
+  }, [])
+
   // 根据已保存的简历生成优化建议
   const suggestions = useMemo(() => {
     if (!resume) return []
@@ -229,13 +294,40 @@ export function ResumePage() {
         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-gradient shadow-md shadow-accent/20">
           <FileText className="size-5 text-white" aria-hidden="true" />
         </div>
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-1 flex-col gap-1">
           <h1 className="text-xl font-semibold tracking-tight" data-role="page-title">
             我的简历
           </h1>
-          <p className="text-sm text-muted-foreground">手动录入简历信息，用于面试个性化出题</p>
+          <p className="text-sm text-muted-foreground">
+            手动录入或上传简历文件，用于面试个性化出题
+          </p>
         </div>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={() => setShowUploader(!showUploader)}
+          data-role="toggle-uploader-button"
+          disabled={status !== 'loaded' && status !== 'notFound'}
+        >
+          <FileUp className="size-4" aria-hidden="true" />
+          {showUploader ? '收起上传' : '上传简历'}
+        </Button>
       </div>
+
+      {showUploader && (status === 'loaded' || status === 'notFound') && (
+        <div className="mb-6">
+          {parseResult ? (
+            <ParseResultReview
+              result={parseResult}
+              onApply={handleApplyParseResult}
+              onClose={handleCloseParseReview}
+            />
+          ) : (
+            <ResumeUploader onParseSuccess={handleParseSuccess} />
+          )}
+        </div>
+      )}
 
       <Card
         className="overflow-hidden"
@@ -266,15 +358,17 @@ export function ResumePage() {
                 </div>
               )}
               <ResumeForm
+                key={formKey}
                 defaultValues={
-                  resume
+                  pendingFormValues ??
+                  (resume
                     ? {
                         education: resume.education,
                         project_exp: resume.project_exp,
                         skills: resume.skills,
                         awards: resume.awards ?? '',
                       }
-                    : undefined
+                    : undefined)
                 }
                 onSubmit={handleSave}
               />
@@ -367,6 +461,42 @@ export function ResumePage() {
                 ))}
               </div>
             )}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* 简历工具箱入口 */}
+      {status === 'loaded' && resume && (
+        <Card className="mt-6 overflow-hidden" data-role="resume-toolbox">
+          <div
+            className="h-1 w-full bg-gradient-to-r from-accent to-indigo-500"
+            aria-hidden="true"
+          />
+          <CardContent className="pt-5">
+            <h3 className="mb-4 text-sm font-medium">简历工具箱</h3>
+            <div className="grid grid-cols-3 gap-3">
+              <Link to="/resume/optimize" className="block">
+                <div className="flex flex-col items-center gap-2 rounded-lg border p-4 transition-colors hover:border-accent/40 hover:bg-accent/5">
+                  <Wand2 className="size-6 text-accent" />
+                  <span className="text-sm font-medium">智能优化</span>
+                  <span className="text-xs text-muted-foreground">AI 润色简历</span>
+                </div>
+              </Link>
+              <Link to="/resume/cover-letter" className="block">
+                <div className="flex flex-col items-center gap-2 rounded-lg border p-4 transition-colors hover:border-blue-500/40 hover:bg-blue-500/5">
+                  <FileText className="size-6 text-blue-500" />
+                  <span className="text-sm font-medium">求职信</span>
+                  <span className="text-xs text-muted-foreground">一键生成</span>
+                </div>
+              </Link>
+              <Link to="/resume/self-intro" className="block">
+                <div className="flex flex-col items-center gap-2 rounded-lg border p-4 transition-colors hover:border-purple-500/40 hover:bg-purple-500/5">
+                  <Mic className="size-6 text-purple-500" />
+                  <span className="text-sm font-medium">自我介绍</span>
+                  <span className="text-xs text-muted-foreground">面试必备</span>
+                </div>
+              </Link>
+            </div>
           </CardContent>
         </Card>
       )}

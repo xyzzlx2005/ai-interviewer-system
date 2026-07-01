@@ -20,7 +20,8 @@ import axios from 'axios'
 import type { AxiosRequestConfig, AxiosResponse } from 'axios'
 
 import { enqueueFailedRequest } from '@/hooks/use-online-status'
-import { getToken, setToken } from '@/lib/auth'
+import { setToken } from '@/lib/auth'
+import { getAuthToken, setAuthToken } from '@/lib/auth-token'
 import {
   NETWORK_ERROR_MESSAGE,
   SERVER_ERROR_MESSAGE,
@@ -95,7 +96,7 @@ const api = axios.create({
 
 // ── 请求拦截器：自动附加 Authorization Bearer Token ────────────
 api.interceptors.request.use((config) => {
-  const token = getToken()
+  const token = getAuthToken()
   if (token) {
     config.headers.set('Authorization', `Bearer ${token}`)
   }
@@ -109,6 +110,7 @@ api.interceptors.response.use(
     const newToken = response.headers?.[TOKEN_REFRESH_HEADER]
     if (typeof newToken === 'string' && newToken.length > 0) {
       setToken(newToken)
+      setAuthToken(newToken)
       window.dispatchEvent(
         new CustomEvent<TokenRefreshDetail>(AUTH_EVENTS.tokenRefresh, {
           detail: { token: newToken },

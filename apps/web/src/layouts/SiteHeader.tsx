@@ -19,7 +19,10 @@ import { useAuth } from '@/stores/AuthContext'
 /** 主导航项 */
 const NAV_ITEMS = [
   { to: '/positions', label: '岗位选择' },
+  { to: '/tips', label: '面试技巧' },
   { to: '/resume', label: '我的简历' },
+  { to: '/assessment', label: '职业测评' },
+  { to: '/pathway', label: '职业路径' },
   { to: '/history', label: '面试记录' },
 ] as const
 

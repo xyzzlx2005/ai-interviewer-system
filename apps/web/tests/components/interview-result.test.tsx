@@ -15,7 +15,8 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { screen, fireEvent } from '@testing-library/react'
+import { renderWithRouter } from '../utils/test-utils'
 import { InterviewResult } from '@/components/interview/InterviewResult'
 import type { EndSessionResponse, DialogueLog } from '@/types/interview'
 
@@ -27,10 +28,10 @@ const MOCK_RESULT_WITH_SCORES: EndSessionResponse = {
   feedback: '整体表现良好，专业能力扎实，建议加强项目经验的深度表达。',
   dimension_scores: {
     professional: 85,
-    logic: 78,
+    logical: 78,
     communication: 80,
     resilience: 75,
-    match: 88,
+    fit: 88,
   },
 }
 
@@ -75,7 +76,7 @@ describe('InterviewResult 组件', () => {
 
   describe('基础渲染', () => {
     it('应正确展示总分和等级标签（82分 → 优秀）', () => {
-      const { container } = render(
+      const { container } = renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           positionTitle="前端工程师"
@@ -92,7 +93,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('应正确展示 AI 反馈内容', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -107,7 +108,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('无 positionTitle 时不展示岗位名称', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -119,7 +120,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('65分应显示「良好」等级', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_MINIMAL}
           onReplay={mockOnReplay}
@@ -132,7 +133,7 @@ describe('InterviewResult 组件', () => {
 
     it('95分应显示「优秀」等级', () => {
       const highScoreResult = { ...MOCK_RESULT_MINIMAL, final_score: 95 }
-      render(
+      renderWithRouter(
         <InterviewResult result={highScoreResult} onReplay={mockOnReplay} onRetry={mockOnRetry} />,
       )
 
@@ -141,7 +142,7 @@ describe('InterviewResult 组件', () => {
 
     it('50分应显示「待提升」等级', () => {
       const lowScoreResult = { ...MOCK_RESULT_MINIMAL, final_score: 50 }
-      render(
+      renderWithRouter(
         <InterviewResult result={lowScoreResult} onReplay={mockOnReplay} onRetry={mockOnRetry} />,
       )
 
@@ -151,7 +152,7 @@ describe('InterviewResult 组件', () => {
 
   describe('五维雷达图与优劣势分析', () => {
     it('有 dimension_scores 时应展示雷达图（role=img, aria-label）', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -165,7 +166,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('应展示所有 5 个维度标签', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -182,7 +183,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('应展示核心优势与待提升方向', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -195,7 +196,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('最高分维度应出现在核心优势中', () => {
-      const { container } = render(
+      const { container } = renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -209,7 +210,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('最低分维度应出现在待提升方向中', () => {
-      const { container } = render(
+      const { container } = renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -223,7 +224,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('无 dimension_scores 时不展示雷达图和优劣势分析', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_MINIMAL}
           onReplay={mockOnReplay}
@@ -240,7 +241,7 @@ describe('InterviewResult 组件', () => {
 
   describe('逐题回顾', () => {
     it('有 dialogueLogs 时应展示逐题回顾区域', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           dialogueLogs={MOCK_DIALOGUE_LOGS}
@@ -254,7 +255,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('默认只展示原题，不展示追问题', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           dialogueLogs={MOCK_DIALOGUE_LOGS}
@@ -269,7 +270,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('点击题目可展开查看回答和点评', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           dialogueLogs={MOCK_DIALOGUE_LOGS}
@@ -292,7 +293,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('再次点击可收起题目详情', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           dialogueLogs={MOCK_DIALOGUE_LOGS}
@@ -310,7 +311,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('70分应显示「良好」档点评', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           dialogueLogs={MOCK_DIALOGUE_LOGS}
@@ -328,7 +329,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('无 dialogueLogs 时不展示逐题回顾区域', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -342,7 +343,7 @@ describe('InterviewResult 组件', () => {
 
   describe('交互行为', () => {
     it('点击「再来一次」应调用 onRetry 回调', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -355,7 +356,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('点击「查看对话回放」应调用 onReplay 回调', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -370,7 +371,7 @@ describe('InterviewResult 组件', () => {
 
   describe('数据属性与语义化', () => {
     it('根元素应设置正确的 data-role 和 data-state 属性', () => {
-      const { container } = render(
+      const { container } = renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}
@@ -384,7 +385,7 @@ describe('InterviewResult 组件', () => {
     })
 
     it('分数展示区域应有 data-role="score-display"', () => {
-      render(
+      renderWithRouter(
         <InterviewResult
           result={MOCK_RESULT_WITH_SCORES}
           onReplay={mockOnReplay}

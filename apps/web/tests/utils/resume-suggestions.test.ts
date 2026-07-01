@@ -340,7 +340,7 @@ describe('generateResumeSuggestions 简历优化建议引擎', () => {
         { education: longEdu, project_exp: '短', skills: 'a,b,c,d,e' },
         { education: longEdu, project_exp: longProj, skills: 'a,b' },
       ]
-      cases.forEach((resume, idx) => {
+      cases.forEach((resume, _idx) => {
         const result = generateResumeSuggestions({
           ...resume,
           awards: 'test',
