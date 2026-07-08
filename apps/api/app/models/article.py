@@ -8,14 +8,14 @@
 """
 
 from sqlalchemy import (
-    Column,
-    Integer,
-    String,
-    Text,
     Boolean,
+    Column,
     DateTime,
     ForeignKey,
     Index,
+    Integer,
+    String,
+    Text,
     func,
 )
 from sqlalchemy.orm import relationship
@@ -41,6 +41,8 @@ class ArticleCategory(Base):
     icon = Column(String(30), nullable=True, comment="图标名称")
     sort_order = Column(Integer, default=0, comment="排序权重")
     level = Column(Integer, nullable=False, comment="层级（1/2/3）")
+    is_active = Column(Boolean, default=True, comment="是否启用")
+    article_count = Column(Integer, default=0, comment="文章数量（缓存）")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
@@ -55,6 +57,7 @@ class ArticleCategory(Base):
     __table_args__ = (
         Index("idx_article_category_parent", "parent_id"),
         Index("idx_article_category_sort", "sort_order"),
+        Index("idx_article_category_active", "is_active"),
     )
 
     def __repr__(self):
@@ -71,22 +74,31 @@ class Article(Base):
     slug = Column(String(200), unique=True, nullable=True, comment="URL 友好标识")
     summary = Column(String(500), nullable=True, comment="摘要")
     content_md = Column(Text, nullable=False, comment="Markdown 正文内容")
+    cover_image = Column(String(500), nullable=True, comment="封面图片 URL")
     category_id = Column(
         Integer,
         ForeignKey("article_categories.id"),
         nullable=False,
         comment="所属分类",
     )
+    author_id = Column(Integer, nullable=True, comment="作者用户 ID")
     view_count = Column(Integer, default=0, comment="阅读量")
     like_count = Column(Integer, default=0, comment="点赞数")
     read_time_minutes = Column(Integer, default=5, comment="预计阅读时间（分钟）")
     is_featured = Column(Boolean, default=False, comment="是否精选/推荐")
-    status = Column(String(20), default="published", comment="状态：draft/published")
+    is_top = Column(Boolean, default=False, comment="是否置顶")
+    sort_order = Column(Integer, default=0, comment="排序权重")
+    status = Column(String(20), default="draft", comment="状态：draft/published/archived")
+    seo_title = Column(String(200), nullable=True, comment="SEO 标题")
+    seo_description = Column(String(500), nullable=True, comment="SEO 描述")
     published_at = Column(DateTime(timezone=True), nullable=True, comment="发布时间")
+    created_by = Column(Integer, nullable=True, comment="创建人用户 ID")
+    updated_by = Column(Integer, nullable=True, comment="更新人用户 ID")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+    is_deleted = Column(Boolean, default=False, comment="是否软删除")
 
     category = relationship("ArticleCategory", back_populates="articles")
     tags = relationship(
@@ -97,6 +109,9 @@ class Article(Base):
         Index("idx_article_category", "category_id"),
         Index("idx_article_status", "status"),
         Index("idx_article_featured", "is_featured"),
+        Index("idx_article_top", "is_top"),
+        Index("idx_article_deleted", "is_deleted"),
+        Index("idx_article_published", "published_at"),
     )
 
     def __repr__(self):
@@ -110,9 +125,13 @@ class ArticleTag(Base):
 
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String(30), unique=True, nullable=False, comment="标签名称")
+    slug = Column(String(30), unique=True, nullable=True, comment="URL 友好标识")
     color = Column(String(20), default="blue", comment="标签颜色")
-    use_count = Column(Integer, default=0, comment="使用次数")
+    use_count = Column(Integer, default=0, comment="使用次数（即文章数量）")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
+    updated_at = Column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
 
     articles = relationship(
         "Article", secondary="article_tag_relations", back_populates="tags"
