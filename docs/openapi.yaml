@@ -32,6 +32,26 @@ tags:
     description: TTS 语音合成
   - name: career
     description: 职业规划（测评+发展路径+技能路线图）
+  - name: admin-auth
+    description: 运营后台-认证管理（登录/登出/修改密码）
+  - name: admin-dashboard
+    description: 运营后台-数据看板（核心指标/趋势/热门排行）
+  - name: admin-users
+    description: 运营后台-用户管理（列表/详情/禁用/重置密码）
+  - name: admin-logs
+    description: 运营后台-操作日志（查询审计）
+  - name: admin-content
+    description: 运营后台-内容管理（文章/分类/标签 CRUD）
+  - name: admin-questions
+    description: 运营后台-题库管理（题目/分类/批量导入）
+  - name: admin-interviews
+    description: 运营后台-面试记录（列表/详情/报告/统计/导出）
+  - name: admin-settings
+    description: 运营后台-系统设置（分组配置项管理）
+  - name: admin-admins
+    description: 运营后台-管理员管理（账号/角色/权限）
+  - name: admin-profile
+    description: 运营后台-个人中心（信息/密码/操作日志）
 
 paths:
   # ========== Auth Router ==========
@@ -1660,6 +1680,3233 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '404':
           description: 路径不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Auth Router ==========
+  /api/admin/auth/login:
+    post:
+      tags: [admin-auth]
+      summary: 后台管理员登录
+      description: 管理员通过用户名和密码登录运营管理后台。校验 role=admin 且 is_active=true。
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminLoginRequest'
+      responses:
+        '200':
+          description: 登录成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminAuthResponse'
+        '400':
+          description: 参数错误（用户名或密码为空）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 认证失败（用户名或密码错误 / 账号已禁用）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足（非管理员角色）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/auth/logout:
+    post:
+      tags: [admin-auth]
+      summary: 后台管理员登出
+      description: 管理员登出运营管理后台（前端清除 Token，后端记录登出日志）。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 登出成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '401':
+          description: 未认证（Token 无效/过期）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/auth/me:
+    get:
+      tags: [admin-auth]
+      summary: 获取当前管理员信息
+      description: 通过 JWT Token 获取当前登录管理员的基本信息。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/auth/password:
+    put:
+      tags: [admin-auth]
+      summary: 修改管理员密码
+      description: 当前管理员修改自己的登录密码，需验证旧密码。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminChangePasswordRequest'
+      responses:
+        '200':
+          description: 修改成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（旧密码错误/新密码过短）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Dashboard Router ==========
+  /api/admin/dashboard/summary:
+    get:
+      tags: [admin-dashboard]
+      summary: 获取核心指标统计
+      description: 获取数据看板的 6 项核心指标：总用户数、今日新增、总面试数、今日面试数、完成率、文章总数。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回核心指标
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardSummaryResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/dashboard/trends:
+    get:
+      tags: [admin-dashboard]
+      summary: 获取趋势数据
+      description: 获取用户增长趋势和面试次数趋势（近 N 天，默认 30 天）。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          description: 统计天数（默认 30 天）
+          schema:
+            type: integer
+            default: 30
+            minimum: 7
+            maximum: 90
+      responses:
+        '200':
+          description: 成功返回趋势数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardTrendsResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/dashboard/top-positions:
+    get:
+      tags: [admin-dashboard]
+      summary: 获取热门岗位排行
+      description: 获取按面试次数排名的 TOP 10 热门岗位。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回热门岗位排行
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardTopPositionsResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Users Router ==========
+  /api/admin/users:
+    get:
+      tags: [admin-users]
+      summary: 获取用户列表（分页/搜索/筛选）
+      description: 分页获取用户列表，支持按用户名/昵称搜索，按状态筛选，按注册时间排序。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词（用户名/昵称模糊匹配）
+          schema:
+            type: string
+        - name: is_active
+          in: query
+          required: false
+          description: 按状态筛选（true=正常，false=禁用）
+          schema:
+            type: boolean
+        - name: sort_by
+          in: query
+          required: false
+          description: 排序字段
+          schema:
+            type: string
+            enum: [created_at, username]
+            default: created_at
+        - name: sort_order
+          in: query
+          required: false
+          description: 排序方向
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: 成功返回用户列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/users/{user_id}:
+    get:
+      tags: [admin-users]
+      summary: 获取用户详情
+      description: 获取指定用户的详细信息，含简历概览和面试记录摘要。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: 用户 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回用户详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUserDetailResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 用户不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/users/{user_id}/status:
+    patch:
+      tags: [admin-users]
+      summary: 禁用/启用用户账号
+      description: 切换用户账号状态（禁用/启用）。禁用后用户无法登录，但数据保留。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: 用户 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdateUserStatusRequest'
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（不能禁用自己）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 用户不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/users/{user_id}/reset-password:
+    post:
+      tags: [admin-users]
+      summary: 重置用户密码
+      description: 管理员重置指定用户的密码，生成随机密码并返回。操作记录操作日志。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: 用户 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 重置成功，返回新密码
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminResetPasswordResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 用户不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Operation Logs Router ==========
+  /api/admin/operation-logs:
+    get:
+      tags: [admin-logs]
+      summary: 获取操作日志列表
+      description: 分页获取操作日志列表，支持按操作人、操作类型、操作对象筛选。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: admin_id
+          in: query
+          required: false
+          description: 按操作人 ID 筛选
+          schema:
+            type: integer
+        - name: operation_type
+          in: query
+          required: false
+          description: 按操作类型筛选
+          schema:
+            type: string
+            enum: [login, create, update, delete, reset_password]
+        - name: target_type
+          in: query
+          required: false
+          description: 按操作对象类型筛选
+          schema:
+            type: string
+            enum: [user, article, question, position]
+      responses:
+        '200':
+          description: 成功返回操作日志列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationLogListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Content Router ==========
+  /api/admin/content/articles:
+    get:
+      tags: [admin-content]
+      summary: 获取文章列表（分页/搜索/筛选）
+      description: 分页获取技巧库文章列表，支持关键词搜索、分类筛选、标签筛选、状态筛选。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词（标题/摘要模糊匹配）
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          required: false
+          description: 按分类 ID 筛选
+          schema:
+            type: integer
+        - name: tag_id
+          in: query
+          required: false
+          description: 按标签 ID 筛选
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          description: 按状态筛选
+          schema:
+            type: string
+            enum: [published, draft]
+        - name: sort_by
+          in: query
+          required: false
+          description: 排序字段
+          schema:
+            type: string
+            enum: [created_at, updated_at, title, view_count]
+            default: created_at
+        - name: sort_order
+          in: query
+          required: false
+          description: 排序方向
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: 成功返回文章列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminArticleListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-content]
+      summary: 创建新文章
+      description: 创建一篇新的技巧库文章，默认为草稿状态。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminArticleCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminArticleDetailResponse'
+        '400':
+          description: 参数错误（标题为空/分类不存在）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/articles/{article_id}:
+    get:
+      tags: [admin-content]
+      summary: 获取文章详情
+      description: 获取指定文章的详细信息，包括内容、分类、标签等。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回文章详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminArticleDetailResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [admin-content]
+      summary: 更新文章
+      description: 更新文章的标题、内容、分类、标签等信息。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminArticleUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminArticleDetailResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [admin-content]
+      summary: 删除文章
+      description: 删除指定文章（软删除，保留记录）。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/articles/{article_id}/publish:
+    patch:
+      tags: [admin-content]
+      summary: 发布文章
+      description: 将文章状态从草稿改为已发布。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 发布成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（文章已是发布状态）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/articles/{article_id}/draft:
+    patch:
+      tags: [admin-content]
+      summary: 下架文章（转为草稿）
+      description: 将已发布的文章转为草稿状态，前端不再展示。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（文章已是草稿状态）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/categories:
+    get:
+      tags: [admin-content]
+      summary: 获取文章分类列表
+      description: 获取所有文章分类，支持树形结构展示。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回分类列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategoryListResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-content]
+      summary: 创建文章分类
+      description: 创建新的文章分类。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategoryItem'
+        '400':
+          description: 参数错误（分类名称重复/父分类不存在）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/categories/{category_id}:
+    put:
+      tags: [admin-content]
+      summary: 更新文章分类
+      description: 更新分类的名称、父级、排序等信息。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          description: 分类 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCategoryUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCategoryItem'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 分类不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [admin-content]
+      summary: 删除文章分类
+      description: 删除指定分类。若分类下有文章，需先移动或删除文章。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          description: 分类 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（分类下存在文章，无法删除）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 分类不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/categories/{category_id}/sort:
+    patch:
+      tags: [admin-content]
+      summary: 调整分类排序
+      description: 调整分类的排序权重，数值越小越靠前。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          description: 分类 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCategorySortRequest'
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 分类不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/tags:
+    get:
+      tags: [admin-content]
+      summary: 获取文章标签列表
+      description: 获取所有文章标签，支持分页和搜索。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 50
+            minimum: 1
+            maximum: 200
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功返回标签列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTagListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-content]
+      summary: 创建文章标签
+      description: 创建新的文章标签。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTagCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTagItem'
+        '400':
+          description: 参数错误（标签名称重复）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/tags/{tag_id}:
+    put:
+      tags: [admin-content]
+      summary: 更新文章标签
+      description: 更新标签的名称。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: tag_id
+          in: path
+          required: true
+          description: 标签 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminTagUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTagItem'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 标签不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [admin-content]
+      summary: 删除文章标签
+      description: 删除指定标签，同时移除所有文章与该标签的关联。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: tag_id
+          in: path
+          required: true
+          description: 标签 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 标签不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Questions Router ==========
+  /api/admin/questions:
+    get:
+      tags: [admin-questions]
+      summary: 获取题目列表（分页/搜索/筛选）
+      description: 分页获取题库题目列表，支持关键词搜索、分类筛选、题型筛选、难度筛选。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词（题干模糊匹配）
+          schema:
+            type: string
+        - name: category_id
+          in: query
+          required: false
+          description: 按分类 ID 筛选
+          schema:
+            type: integer
+        - name: question_type
+          in: query
+          required: false
+          description: 按题型筛选
+          schema:
+            type: string
+            enum: [single_choice, multiple_choice, true_false, short_answer, essay, coding]
+        - name: difficulty
+          in: query
+          required: false
+          description: 按难度筛选
+          schema:
+            type: string
+            enum: [easy, medium, hard]
+        - name: sort_by
+          in: query
+          required: false
+          description: 排序字段
+          schema:
+            type: string
+            enum: [created_at, updated_at, difficulty]
+            default: created_at
+        - name: sort_order
+          in: query
+          required: false
+          description: 排序方向
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: 成功返回题目列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-questions]
+      summary: 创建新题目
+      description: 创建一道新的面试题目。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionDetailResponse'
+        '400':
+          description: 参数错误（题干为空/分类不存在/选项格式错误）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/{question_id}:
+    get:
+      tags: [admin-questions]
+      summary: 获取题目详情
+      description: 获取指定题目的详细信息，包括选项、答案、解析等。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: question_id
+          in: path
+          required: true
+          description: 题目 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回题目详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionDetailResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 题目不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [admin-questions]
+      summary: 更新题目
+      description: 更新题目的题干、选项、答案、解析、分类、难度等信息。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: question_id
+          in: path
+          required: true
+          description: 题目 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionDetailResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 题目不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [admin-questions]
+      summary: 删除题目
+      description: 删除指定题目（软删除）。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: question_id
+          in: path
+          required: true
+          description: 题目 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 题目不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/import:
+    post:
+      tags: [admin-questions]
+      summary: 批量导入题目（CSV文件）
+      description: 通过上传 CSV 文件批量导入题目。支持按分类导入，重复题目自动跳过。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: CSV 文件（UTF-8 编码）
+                category_id:
+                  type: integer
+                  description: 目标分类 ID（可选）
+              required:
+                - file
+      responses:
+        '200':
+          description: 导入完成，返回统计结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionImportResponse'
+        '400':
+          description: 参数错误（文件格式错误/CSV格式不正确）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/batch-delete:
+    post:
+      tags: [admin-questions]
+      summary: 批量删除题目
+      description: 批量删除多个题目（软删除）。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionBatchDeleteRequest'
+      responses:
+        '200':
+          description: 删除完成，返回成功数量
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminBatchOperationResponse'
+        '400':
+          description: 参数错误（ID列表为空/超过上限）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/batch-update-category:
+    post:
+      tags: [admin-questions]
+      summary: 批量修改题目分类
+      description: 批量将多个题目移动到指定分类。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionBatchCategoryRequest'
+      responses:
+        '200':
+          description: 操作完成，返回成功数量
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminBatchOperationResponse'
+        '400':
+          description: 参数错误（ID列表为空/分类不存在）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/categories:
+    get:
+      tags: [admin-questions]
+      summary: 获取题目分类列表
+      description: 获取所有题库分类，支持树形结构。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回分类列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionCategoryListResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-questions]
+      summary: 创建题目分类
+      description: 创建新的题库分类。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionCategoryCreateRequest'
+      responses:
+        '201':
+          description: 创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionCategoryItem'
+        '400':
+          description: 参数错误（分类名称重复）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/questions/categories/{category_id}:
+    put:
+      tags: [admin-questions]
+      summary: 更新题目分类
+      description: 更新题分类的名称、父级、排序等信息。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          description: 分类 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminQuestionCategoryUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminQuestionCategoryItem'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 分类不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags: [admin-questions]
+      summary: 删除题目分类
+      description: 删除指定分类。分类下的题目需先移动或删除。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: category_id
+          in: path
+          required: true
+          description: 分类 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 删除成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（分类下存在题目，无法删除）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 分类不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Interviews Router ==========
+  /api/admin/interviews:
+    get:
+      tags: [admin-interviews]
+      summary: 获取面试记录列表（分页/筛选）
+      description: 分页获取面试会话记录，支持关键词搜索、岗位筛选、状态筛选、分数范围、日期范围、报告状态筛选。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词（用户名/岗位名模糊匹配）
+          schema:
+            type: string
+        - name: position_id
+          in: query
+          required: false
+          description: 按岗位 ID 筛选
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          description: 按面试状态筛选
+          schema:
+            type: string
+            enum: [in_progress, completed, cancelled, timeout]
+        - name: min_score
+          in: query
+          required: false
+          description: 最低得分
+          schema:
+            type: number
+            format: float
+            minimum: 0
+            maximum: 100
+        - name: max_score
+          in: query
+          required: false
+          description: 最高得分
+          schema:
+            type: number
+            format: float
+            minimum: 0
+            maximum: 100
+        - name: start_date
+          in: query
+          required: false
+          description: 开始日期（YYYY-MM-DD）
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          description: 结束日期（YYYY-MM-DD）
+          schema:
+            type: string
+            format: date
+        - name: report_status
+          in: query
+          required: false
+          description: 按报告状态筛选
+          schema:
+            type: string
+            enum: [not_generated, generating, generated, failed]
+        - name: sort_by
+          in: query
+          required: false
+          description: 排序字段
+          schema:
+            type: string
+            enum: [created_at, completed_at, total_score]
+            default: created_at
+        - name: sort_order
+          in: query
+          required: false
+          description: 排序方向
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        '200':
+          description: 成功返回面试列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/{interview_id}:
+    get:
+      tags: [admin-interviews]
+      summary: 获取面试详情（含对话日志）
+      description: 获取指定面试会话的详细信息，包括完整的对话日志和评分记录。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回面试详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewDetailResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 面试记录不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/{interview_id}/report:
+    get:
+      tags: [admin-interviews]
+      summary: 获取面试报告详情
+      description: 获取指定面试的评估报告详情，包括各维度评分、逐题点评、改进建议。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: interview_id
+          in: path
+          required: true
+          description: 面试会话 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回面试报告
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewReportResponse'
+        '400':
+          description: 参数错误（面试未完成，无报告）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 面试记录或报告不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/export:
+    get:
+      tags: [admin-interviews]
+      summary: 导出面试记录 CSV
+      description: 按筛选条件导出面试记录为 CSV 文件。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词
+          schema:
+            type: string
+        - name: position_id
+          in: query
+          required: false
+          description: 按岗位 ID 筛选
+          schema:
+            type: integer
+        - name: status
+          in: query
+          required: false
+          description: 按状态筛选
+          schema:
+            type: string
+            enum: [in_progress, completed, cancelled, timeout]
+        - name: start_date
+          in: query
+          required: false
+          description: 开始日期
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          description: 结束日期
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: 导出成功，返回 CSV 文件
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/stats/overview:
+    get:
+      tags: [admin-interviews]
+      summary: 面试总览统计
+      description: 获取面试相关的核心统计指标：总次数、完成率、平均得分、平均分位数。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: start_date
+          in: query
+          required: false
+          description: 统计开始日期（默认近30天）
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          description: 统计结束日期
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: 成功返回总览统计
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewStatsOverviewResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/stats/trend:
+    get:
+      tags: [admin-interviews]
+      summary: 面试趋势统计
+      description: 获取每日面试次数和平均得分的趋势数据。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          description: 统计天数（默认 30 天）
+          schema:
+            type: integer
+            default: 30
+            minimum: 7
+            maximum: 90
+      responses:
+        '200':
+          description: 成功返回趋势数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewStatsTrendResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/stats/by-position:
+    get:
+      tags: [admin-interviews]
+      summary: 按岗位统计面试
+      description: 按岗位分组统计面试次数、完成率、平均得分。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: start_date
+          in: query
+          required: false
+          description: 统计开始日期
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          description: 统计结束日期
+          schema:
+            type: string
+            format: date
+        - name: top_n
+          in: query
+          required: false
+          description: 返回前 N 个岗位（默认 10）
+          schema:
+            type: integer
+            default: 10
+            minimum: 5
+            maximum: 50
+      responses:
+        '200':
+          description: 成功返回按岗位统计
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewStatsByPositionResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/interviews/stats/score-distribution:
+    get:
+      tags: [admin-interviews]
+      summary: 面试得分分布统计
+      description: 获取得分区间分布统计（0-59, 60-69, 70-79, 80-89, 90-100）。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: start_date
+          in: query
+          required: false
+          description: 统计开始日期
+          schema:
+            type: string
+            format: date
+        - name: end_date
+          in: query
+          required: false
+          description: 统计结束日期
+          schema:
+            type: string
+            format: date
+        - name: position_id
+          in: query
+          required: false
+          description: 按岗位筛选（可选）
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回得分分布
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminInterviewScoreDistributionResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Settings Router ==========
+  /api/admin/settings:
+    get:
+      tags: [admin-settings]
+      summary: 获取所有系统设置
+      description: 获取所有分组的系统设置项，按分组组织返回。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回所有设置
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSettingsAllResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [admin-settings]
+      summary: 批量更新系统设置
+      description: 批量更新多个设置项，按 key-value 形式传入。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSettingsBatchUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（设置项不存在/值格式错误）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/settings/{group}:
+    get:
+      tags: [admin-settings]
+      summary: 获取指定分组的设置
+      description: 获取指定分组的所有系统设置项。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: group
+          in: path
+          required: true
+          description: 设置分组
+          schema:
+            type: string
+            enum: [basic, interview, notification, security]
+      responses:
+        '200':
+          description: 成功返回分组设置
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminSettingsGroupResponse'
+        '400':
+          description: 参数错误（分组不存在）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/settings/keys/{key}:
+    put:
+      tags: [admin-settings]
+      summary: 更新单个设置项
+      description: 更新指定 key 的系统设置项的值。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: key
+          in: path
+          required: true
+          description: 设置项 key
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminSettingUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（设置项不存在/值格式错误）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 设置项不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Admins Router ==========
+  /api/admin/admins:
+    get:
+      tags: [admin-admins]
+      summary: 获取管理员列表
+      description: 分页获取管理员账号列表，支持搜索和角色筛选。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: keyword
+          in: query
+          required: false
+          description: 搜索关键词（用户名/昵称）
+          schema:
+            type: string
+        - name: role
+          in: query
+          required: false
+          description: 按角色筛选
+          schema:
+            type: string
+            enum: [super_admin, admin, editor]
+        - name: status
+          in: query
+          required: false
+          description: 按状态筛选
+          schema:
+            type: string
+            enum: [active, disabled]
+      responses:
+        '200':
+          description: 成功返回管理员列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags: [admin-admins]
+      summary: 新增管理员账号
+      description: 创建新的管理员账号，生成随机初始密码。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCreateRequest'
+      responses:
+        '201':
+          description: 创建成功，返回初始密码
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCreateResponse'
+        '400':
+          description: 参数错误（用户名已存在/格式错误）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足（仅超级管理员可创建）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/admins/{admin_id}/role:
+    patch:
+      tags: [admin-admins]
+      summary: 修改管理员角色
+      description: 修改指定管理员的角色权限。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: admin_id
+          in: path
+          required: true
+          description: 管理员 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdateRoleRequest'
+      responses:
+        '200':
+          description: 修改成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（不能修改自己的角色）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 管理员不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/admins/{admin_id}/status:
+    patch:
+      tags: [admin-admins]
+      summary: 启用/禁用管理员账号
+      description: 切换管理员账号的启用/禁用状态。禁用后无法登录。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: admin_id
+          in: path
+          required: true
+          description: 管理员 ID
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminUpdateStatusRequest'
+      responses:
+        '200':
+          description: 操作成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（不能禁用自己）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 管理员不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/admins/{admin_id}/reset-password:
+    post:
+      tags: [admin-admins]
+      summary: 重置管理员密码
+      description: 重置指定管理员的密码，生成新的随机密码并返回。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: admin_id
+          in: path
+          required: true
+          description: 管理员 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 重置成功，返回新密码
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminResetPasswordResponse'
+        '400':
+          description: 参数错误（不能重置自己的密码）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 管理员不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin Profile Router ==========
+  /api/admin/profile:
+    get:
+      tags: [admin-profile]
+      summary: 获取当前管理员信息
+      description: 获取当前登录管理员的个人详细信息。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProfileResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    put:
+      tags: [admin-profile]
+      summary: 更新个人信息
+      description: 更新当前管理员的昵称、邮箱等个人信息。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminProfileUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminProfileResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/profile/password:
+    post:
+      tags: [admin-profile]
+      summary: 修改个人密码
+      description: 当前管理员修改自己的登录密码，需验证原密码。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminChangePasswordRequest'
+      responses:
+        '200':
+          description: 修改成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuccessResponse'
+        '400':
+          description: 参数错误（旧密码错误/新密码过短）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/profile/operation-logs:
+    get:
+      tags: [admin-profile]
+      summary: 获取我的操作日志
+      description: 获取当前管理员的操作日志列表。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: operation_type
+          in: query
+          required: false
+          description: 按操作类型筛选
+          schema:
+            type: string
+            enum: [login, create, update, delete, reset_password]
+      responses:
+        '200':
+          description: 成功返回操作日志
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationLogListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
           content:
             application/json:
               schema:
@@ -3441,3 +6688,1826 @@ components:
         - report_status
         - is_degraded
         - created_at
+
+    # ========== Admin: 通用响应 ==========
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          description: 操作是否成功
+          example: true
+        message:
+          type: string
+          description: 操作结果说明
+          example: "操作成功"
+      required:
+        - success
+
+    # ========== Admin Auth Schemas ==========
+    AdminLoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          description: 管理员用户名
+        password:
+          type: string
+          description: 管理员密码
+      required:
+        - username
+        - password
+
+    AdminAuthResponse:
+      type: object
+      properties:
+        access_token:
+          type: string
+          description: JWT Token（含 role=admin）
+        token_type:
+          type: string
+          example: bearer
+        user:
+          $ref: '#/components/schemas/AdminUserInfo'
+      required:
+        - access_token
+        - token_type
+        - user
+
+    AdminUserInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+          description: 管理员用户名
+        nickname:
+          type: string
+        role:
+          type: string
+          description: 角色
+          enum: [admin]
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+      required:
+        - id
+        - username
+        - nickname
+        - role
+
+    AdminUserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        nickname:
+          type: string
+        role:
+          type: string
+          enum: [admin, user]
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - username
+        - nickname
+        - role
+        - created_at
+
+    AdminChangePasswordRequest:
+      type: object
+      properties:
+        old_password:
+          type: string
+          description: 旧密码
+        new_password:
+          type: string
+          description: 新密码（至少 8 位）
+          minLength: 8
+      required:
+        - old_password
+        - new_password
+
+    # ========== Admin Dashboard Schemas ==========
+    DashboardSummaryResponse:
+      type: object
+      properties:
+        total_users:
+          type: integer
+          description: 总用户数
+        today_new_users:
+          type: integer
+          description: 今日新增用户数
+        total_interviews:
+          type: integer
+          description: 总面试次数
+        today_interviews:
+          type: integer
+          description: 今日面试次数
+        completion_rate:
+          type: number
+          format: float
+          description: 面试完成率（0-100，百分比）
+          minimum: 0
+          maximum: 100
+        total_articles:
+          type: integer
+          description: 技巧库文章总数
+      required:
+        - total_users
+        - today_new_users
+        - total_interviews
+        - today_interviews
+        - completion_rate
+        - total_articles
+
+    DashboardTrendsResponse:
+      type: object
+      properties:
+        user_growth:
+          type: array
+          description: 用户增长趋势（每日新增）
+          items:
+            $ref: '#/components/schemas/DailyDataPoint'
+        interview_trends:
+          type: array
+          description: 面试次数趋势（每日数量）
+          items:
+            $ref: '#/components/schemas/DailyDataPoint'
+      required:
+        - user_growth
+        - interview_trends
+
+    DailyDataPoint:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          description: 日期
+        count:
+          type: integer
+          description: 当日数量
+      required:
+        - date
+        - count
+
+    DashboardTopPositionsResponse:
+      type: object
+      properties:
+        positions:
+          type: array
+          description: 热门岗位排行 TOP 10
+          items:
+            $ref: '#/components/schemas/TopPositionItem'
+      required:
+        - positions
+
+    TopPositionItem:
+      type: object
+      properties:
+        position_id:
+          type: integer
+          description: 岗位 ID
+        title:
+          type: string
+          description: 岗位名称
+        interview_count:
+          type: integer
+          description: 面试次数
+        rank:
+          type: integer
+          description: 排名（1-10）
+      required:
+        - position_id
+        - title
+        - interview_count
+        - rank
+
+    # ========== Admin Users Schemas ==========
+    AdminUserListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminUserListItem'
+        total:
+          type: integer
+          description: 总记录数
+        page:
+          type: integer
+          description: 当前页码
+        page_size:
+          type: integer
+          description: 每页数量
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminUserListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+          nullable: true
+        nickname:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        role:
+          type: string
+          enum: [user, admin]
+        is_active:
+          type: boolean
+          description: 是否启用
+        total_interviews:
+          type: integer
+          description: 面试次数
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - nickname
+        - role
+        - is_active
+        - total_interviews
+        - created_at
+
+    AdminUserDetailResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+          nullable: true
+        nickname:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        role:
+          type: string
+          enum: [user, admin]
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        resume_summary:
+          $ref: '#/components/schemas/AdminResumeSummary'
+        interview_summary:
+          $ref: '#/components/schemas/AdminInterviewSummary'
+      required:
+        - id
+        - nickname
+        - role
+        - is_active
+        - created_at
+        - resume_summary
+        - interview_summary
+
+    AdminResumeSummary:
+      type: object
+      properties:
+        has_resume:
+          type: boolean
+          description: 是否填写了简历
+        education:
+          type: string
+          description: 教育背景摘要
+          nullable: true
+        skills:
+          type: string
+          description: 技能关键词摘要
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - has_resume
+
+    AdminInterviewSummary:
+      type: object
+      properties:
+        total_count:
+          type: integer
+          description: 总面试次数
+        completed_count:
+          type: integer
+          description: 已完成次数
+        avg_score:
+          type: number
+          format: float
+          description: 平均得分
+          nullable: true
+        last_interview_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - total_count
+        - completed_count
+
+    AdminUpdateUserStatusRequest:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+          description: 是否启用账号
+      required:
+        - is_active
+
+    AdminResetPasswordResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        new_password:
+          type: string
+          description: 新生成的随机密码
+        message:
+          type: string
+      required:
+        - success
+        - new_password
+
+    # ========== Admin Operation Logs Schemas ==========
+    OperationLogListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/OperationLogItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    OperationLogItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        admin_id:
+          type: integer
+          description: 操作人 ID
+        admin_username:
+          type: string
+          description: 操作人用户名
+          nullable: true
+        operation_type:
+          type: string
+          description: 操作类型
+          enum: [login, create, update, delete, reset_password]
+        target_type:
+          type: string
+          description: 操作对象类型
+          enum: [user, article, question, position]
+          nullable: true
+        target_id:
+          type: integer
+          description: 操作对象 ID
+          nullable: true
+        detail:
+          type: string
+          description: 操作详情（JSON 字符串）
+          nullable: true
+        ip_address:
+          type: string
+          description: 操作 IP 地址
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - admin_id
+        - operation_type
+        - ip_address
+        - created_at
+
+    # ========== Admin Content Schemas ==========
+    AdminArticleListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminArticleListItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminArticleListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+          description: 文章标题
+        summary:
+          type: string
+          description: 文章摘要
+          nullable: true
+        category:
+          $ref: '#/components/schemas/AdminCategoryBrief'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminTagBrief'
+        status:
+          type: string
+          enum: [published, draft]
+          description: 文章状态
+        view_count:
+          type: integer
+          description: 浏览次数
+        author:
+          type: string
+          description: 作者昵称
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - status
+        - view_count
+        - created_at
+        - updated_at
+
+    AdminArticleDetailResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        summary:
+          type: string
+          nullable: true
+        content:
+          type: string
+          description: 文章正文（HTML 或 Markdown）
+        category_id:
+          type: integer
+        category:
+          $ref: '#/components/schemas/AdminCategoryBrief'
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminTagBrief'
+        status:
+          type: string
+          enum: [published, draft]
+        view_count:
+          type: integer
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        seo_title:
+          type: string
+          nullable: true
+        seo_description:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - title
+        - content
+        - status
+        - view_count
+        - created_at
+        - updated_at
+
+    AdminArticleCreateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          description: 文章标题
+          minLength: 1
+          maxLength: 200
+        summary:
+          type: string
+          description: 文章摘要
+          maxLength: 500
+          nullable: true
+        content:
+          type: string
+          description: 文章正文
+        category_id:
+          type: integer
+          description: 分类 ID
+        tag_ids:
+          type: array
+          description: 标签 ID 列表
+          items:
+            type: integer
+        status:
+          type: string
+          enum: [published, draft]
+          default: draft
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        seo_title:
+          type: string
+          nullable: true
+        seo_description:
+          type: string
+          nullable: true
+      required:
+        - title
+        - content
+        - category_id
+
+    AdminArticleUpdateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        summary:
+          type: string
+          maxLength: 500
+          nullable: true
+        content:
+          type: string
+        category_id:
+          type: integer
+        tag_ids:
+          type: array
+          items:
+            type: integer
+        status:
+          type: string
+          enum: [published, draft]
+        cover_image:
+          type: string
+          format: uri
+          nullable: true
+        seo_title:
+          type: string
+          nullable: true
+        seo_description:
+          type: string
+          nullable: true
+
+    AdminCategoryListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminCategoryItem'
+      required:
+        - items
+
+    AdminCategoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: 分类名称
+        slug:
+          type: string
+          description: 分类别名（URL 友好）
+          nullable: true
+        parent_id:
+          type: integer
+          description: 父分类 ID（顶级为 null）
+          nullable: true
+        sort_order:
+          type: integer
+          description: 排序权重
+        article_count:
+          type: integer
+          description: 文章数量
+        children:
+          type: array
+          description: 子分类（树形结构时返回）
+          items:
+            $ref: '#/components/schemas/AdminCategoryItem'
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - sort_order
+        - article_count
+        - created_at
+
+    AdminCategoryBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    AdminCategoryCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 分类名称
+          minLength: 1
+          maxLength: 50
+        slug:
+          type: string
+          maxLength: 50
+          nullable: true
+        parent_id:
+          type: integer
+          nullable: true
+        sort_order:
+          type: integer
+          default: 0
+      required:
+        - name
+
+    AdminCategoryUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        slug:
+          type: string
+          maxLength: 50
+          nullable: true
+        parent_id:
+          type: integer
+          nullable: true
+        sort_order:
+          type: integer
+
+    AdminCategorySortRequest:
+      type: object
+      properties:
+        sort_order:
+          type: integer
+          description: 排序权重（数值越小越靠前）
+      required:
+        - sort_order
+
+    AdminTagListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminTagItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminTagItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: 标签名称
+        article_count:
+          type: integer
+          description: 引用文章数
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - article_count
+        - created_at
+
+    AdminTagBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    AdminTagCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 标签名称
+          minLength: 1
+          maxLength: 30
+      required:
+        - name
+
+    AdminTagUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 30
+      required:
+        - name
+
+    # ========== Admin Questions Schemas ==========
+    AdminQuestionListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestionListItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminQuestionListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        question_text:
+          type: string
+          description: 题干
+        question_type:
+          type: string
+          description: 题型
+          enum: [single_choice, multiple_choice, true_false, short_answer, essay, coding]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        category:
+          $ref: '#/components/schemas/AdminQuestionCategoryBrief'
+        is_active:
+          type: boolean
+          description: 是否启用
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - question_text
+        - question_type
+        - difficulty
+        - is_active
+        - created_at
+        - updated_at
+
+    AdminQuestionDetailResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        question_text:
+          type: string
+        question_type:
+          type: string
+          enum: [single_choice, multiple_choice, true_false, short_answer, essay, coding]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        category_id:
+          type: integer
+        category:
+          $ref: '#/components/schemas/AdminQuestionCategoryBrief'
+        options:
+          type: array
+          description: 选项列表（选择题使用）
+          items:
+            $ref: '#/components/schemas/AdminQuestionOption'
+        correct_answer:
+          type: string
+          description: 正确答案（选择题存选项标识，主观题存参考答案）
+          nullable: true
+        explanation:
+          type: string
+          description: 答案解析
+          nullable: true
+        reference_answer:
+          type: string
+          description: 参考答案要点（主观题）
+          nullable: true
+        keywords:
+          type: array
+          description: 评分关键词
+          items:
+            type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - question_text
+        - question_type
+        - difficulty
+        - is_active
+        - created_at
+        - updated_at
+
+    AdminQuestionOption:
+      type: object
+      properties:
+        id:
+          type: string
+          description: 选项标识（A/B/C/D 等）
+        text:
+          type: string
+          description: 选项内容
+        is_correct:
+          type: boolean
+          description: 是否正确答案
+      required:
+        - id
+        - text
+
+    AdminQuestionCreateRequest:
+      type: object
+      properties:
+        question_text:
+          type: string
+          description: 题干
+          minLength: 1
+        question_type:
+          type: string
+          enum: [single_choice, multiple_choice, true_false, short_answer, essay, coding]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+          default: medium
+        category_id:
+          type: integer
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestionOptionInput'
+        correct_answer:
+          type: string
+          nullable: true
+        explanation:
+          type: string
+          nullable: true
+        reference_answer:
+          type: string
+          nullable: true
+        keywords:
+          type: array
+          items:
+            type: string
+        is_active:
+          type: boolean
+          default: true
+      required:
+        - question_text
+        - question_type
+        - difficulty
+        - category_id
+
+    AdminQuestionOptionInput:
+      type: object
+      properties:
+        id:
+          type: string
+          description: 选项标识
+        text:
+          type: string
+          description: 选项内容
+        is_correct:
+          type: boolean
+          default: false
+      required:
+        - id
+        - text
+
+    AdminQuestionUpdateRequest:
+      type: object
+      properties:
+        question_text:
+          type: string
+          minLength: 1
+        question_type:
+          type: string
+          enum: [single_choice, multiple_choice, true_false, short_answer, essay, coding]
+        difficulty:
+          type: string
+          enum: [easy, medium, hard]
+        category_id:
+          type: integer
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestionOptionInput'
+        correct_answer:
+          type: string
+          nullable: true
+        explanation:
+          type: string
+          nullable: true
+        reference_answer:
+          type: string
+          nullable: true
+        keywords:
+          type: array
+          items:
+            type: string
+        is_active:
+          type: boolean
+
+    AdminQuestionImportResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        total_count:
+          type: integer
+          description: 总记录数
+        success_count:
+          type: integer
+          description: 成功导入数
+        skip_count:
+          type: integer
+          description: 跳过数（重复等）
+        fail_count:
+          type: integer
+          description: 失败数
+        errors:
+          type: array
+          description: 失败详情
+          items:
+            type: object
+            properties:
+              row:
+                type: integer
+                description: 行号
+              error:
+                type: string
+                description: 错误原因
+      required:
+        - success
+        - total_count
+        - success_count
+        - skip_count
+        - fail_count
+
+    AdminQuestionBatchDeleteRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          description: 题目 ID 列表
+          items:
+            type: integer
+          minItems: 1
+          maxItems: 100
+      required:
+        - ids
+
+    AdminQuestionBatchCategoryRequest:
+      type: object
+      properties:
+        ids:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+          maxItems: 100
+        category_id:
+          type: integer
+          description: 目标分类 ID
+      required:
+        - ids
+        - category_id
+
+    AdminBatchOperationResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        total_count:
+          type: integer
+        success_count:
+          type: integer
+        fail_count:
+          type: integer
+      required:
+        - success
+        - total_count
+        - success_count
+        - fail_count
+
+    AdminQuestionCategoryListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestionCategoryItem'
+      required:
+        - items
+
+    AdminQuestionCategoryItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+          description: 分类名称
+        parent_id:
+          type: integer
+          nullable: true
+        sort_order:
+          type: integer
+        question_count:
+          type: integer
+          description: 题目数量
+        children:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminQuestionCategoryItem'
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - sort_order
+        - question_count
+        - created_at
+
+    AdminQuestionCategoryBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+        - id
+        - name
+
+    AdminQuestionCategoryCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        parent_id:
+          type: integer
+          nullable: true
+        sort_order:
+          type: integer
+          default: 0
+      required:
+        - name
+
+    AdminQuestionCategoryUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 50
+        parent_id:
+          type: integer
+          nullable: true
+        sort_order:
+          type: integer
+
+    # ========== Admin Interviews Schemas ==========
+    AdminInterviewListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminInterviewListItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminInterviewListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        user_nickname:
+          type: string
+          description: 用户昵称
+        user_avatar:
+          type: string
+          format: uri
+          nullable: true
+        position_id:
+          type: integer
+        position_title:
+          type: string
+          description: 岗位名称
+        status:
+          type: string
+          enum: [in_progress, completed, cancelled, timeout]
+        total_score:
+          type: number
+          format: float
+          description: 总得分（0-100）
+          nullable: true
+        question_count:
+          type: integer
+          description: 题目数量
+        duration_seconds:
+          type: integer
+          description: 时长（秒）
+          nullable: true
+        report_status:
+          type: string
+          enum: [not_generated, generating, generated, failed]
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - user_id
+        - user_nickname
+        - position_title
+        - status
+        - question_count
+        - report_status
+        - created_at
+
+    AdminInterviewDetailResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        user:
+          $ref: '#/components/schemas/AdminUserBrief'
+        position:
+          $ref: '#/components/schemas/AdminPositionBrief'
+        status:
+          type: string
+          enum: [in_progress, completed, cancelled, timeout]
+        difficulty:
+          type: integer
+          description: 难度等级（1-5）
+        total_score:
+          type: number
+          format: float
+          nullable: true
+        duration_seconds:
+          type: integer
+          nullable: true
+        question_count:
+          type: integer
+        answered_count:
+          type: integer
+        messages:
+          type: array
+          description: 对话消息列表
+          items:
+            $ref: '#/components/schemas/AdminInterviewMessage'
+        created_at:
+          type: string
+          format: date-time
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+        - id
+        - user
+        - position
+        - status
+        - question_count
+        - answered_count
+        - messages
+        - created_at
+
+    AdminUserBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+        nickname:
+          type: string
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+      required:
+        - id
+        - nickname
+
+    AdminPositionBrief:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+      required:
+        - id
+        - title
+
+    AdminInterviewMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+        role:
+          type: string
+          enum: [interviewer, candidate, system]
+        content:
+          type: string
+        question_id:
+          type: integer
+          nullable: true
+        score:
+          type: number
+          format: float
+          nullable: true
+        is_follow_up:
+          type: boolean
+          description: 是否为追问
+        timestamp:
+          type: string
+          format: date-time
+      required:
+        - id
+        - role
+        - content
+        - timestamp
+
+    AdminInterviewReportResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        interview_id:
+          type: integer
+        total_score:
+          type: number
+          format: float
+        dimension_scores:
+          type: object
+          description: 各维度评分
+          properties:
+            professional:
+              type: number
+              format: float
+              description: 专业能力
+            logic:
+              type: number
+              format: float
+              description: 逻辑思维
+            communication:
+              type: number
+              format: float
+              description: 沟通表达
+            matching:
+              type: number
+              format: float
+              description: 岗位匹配
+            stress_resistance:
+              type: number
+              format: float
+              description: 抗压能力
+        overall_evaluation:
+          type: string
+          description: 综合评价
+        question_reviews:
+          type: array
+          description: 逐题点评
+          items:
+            $ref: '#/components/schemas/AdminQuestionReview'
+        improvement_suggestions:
+          type: array
+          description: 改进建议
+          items:
+            type: string
+        strengths:
+          type: array
+          description: 优势亮点
+          items:
+            type: string
+        generated_at:
+          type: string
+          format: date-time
+        is_ai_generated:
+          type: boolean
+      required:
+        - id
+        - interview_id
+        - total_score
+        - dimension_scores
+        - overall_evaluation
+        - question_reviews
+        - improvement_suggestions
+        - strengths
+        - generated_at
+        - is_ai_generated
+
+    AdminQuestionReview:
+      type: object
+      properties:
+        question_id:
+          type: integer
+        question_text:
+          type: string
+        score:
+          type: number
+          format: float
+        user_answer_summary:
+          type: string
+          description: 回答摘要
+        review_comment:
+          type: string
+          description: 点评内容
+        is_follow_up:
+          type: boolean
+      required:
+        - question_id
+        - question_text
+        - score
+        - review_comment
+
+    AdminInterviewStatsOverviewResponse:
+      type: object
+      properties:
+        total_interviews:
+          type: integer
+          description: 总面试次数
+        completed_count:
+          type: integer
+          description: 完成次数
+        completion_rate:
+          type: number
+          format: float
+          description: 完成率（%）
+        avg_score:
+          type: number
+          format: float
+          description: 平均得分
+          nullable: true
+        avg_duration:
+          type: integer
+          description: 平均时长（秒）
+          nullable: true
+        pass_rate:
+          type: number
+          format: float
+          description: 通过率（60分以上，%）
+          nullable: true
+      required:
+        - total_interviews
+        - completed_count
+        - completion_rate
+
+    AdminInterviewStatsTrendResponse:
+      type: object
+      properties:
+        daily_stats:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminInterviewDailyStat'
+      required:
+        - daily_stats
+
+    AdminInterviewDailyStat:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        count:
+          type: integer
+          description: 面试次数
+        avg_score:
+          type: number
+          format: float
+          nullable: true
+        completion_rate:
+          type: number
+          format: float
+      required:
+        - date
+        - count
+        - completion_rate
+
+    AdminInterviewStatsByPositionResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminInterviewPositionStat'
+      required:
+        - items
+
+    AdminInterviewPositionStat:
+      type: object
+      properties:
+        position_id:
+          type: integer
+        position_title:
+          type: string
+        interview_count:
+          type: integer
+        completion_rate:
+          type: number
+          format: float
+        avg_score:
+          type: number
+          format: float
+          nullable: true
+      required:
+        - position_id
+        - position_title
+        - interview_count
+        - completion_rate
+
+    AdminInterviewScoreDistributionResponse:
+      type: object
+      properties:
+        total_count:
+          type: integer
+        buckets:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminScoreBucket'
+      required:
+        - total_count
+        - buckets
+
+    AdminScoreBucket:
+      type: object
+      properties:
+        range:
+          type: string
+          description: 分数区间（如 "0-59", "60-69"）
+        count:
+          type: integer
+        percentage:
+          type: number
+          format: float
+          description: 占比（%）
+      required:
+        - range
+        - count
+        - percentage
+
+    # ========== Admin Settings Schemas ==========
+    AdminSettingsAllResponse:
+      type: object
+      properties:
+        basic:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSettingItem'
+        interview:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSettingItem'
+        notification:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSettingItem'
+        security:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSettingItem'
+      required:
+        - basic
+        - interview
+        - notification
+        - security
+
+    AdminSettingsGroupResponse:
+      type: object
+      properties:
+        group:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminSettingItem'
+      required:
+        - group
+        - items
+
+    AdminSettingItem:
+      type: object
+      properties:
+        key:
+          type: string
+          description: 设置项 key
+        value:
+          type: string
+          description: 设置值
+        value_type:
+          type: string
+          enum: [string, number, boolean, json]
+        description:
+          type: string
+          description: 设置项说明
+          nullable: true
+        group:
+          type: string
+          enum: [basic, interview, notification, security]
+      required:
+        - key
+        - value
+        - value_type
+        - group
+
+    AdminSettingsBatchUpdateRequest:
+      type: object
+      additionalProperties:
+        type: string
+      description: 按 key-value 形式批量更新设置项
+
+    AdminSettingUpdateRequest:
+      type: object
+      properties:
+        value:
+          type: string
+          description: 设置值
+      required:
+        - value
+
+    # ========== Admin Admins Schemas ==========
+    AdminListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminListItem'
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+      required:
+        - items
+        - total
+        - page
+        - page_size
+
+    AdminListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        role:
+          type: string
+          enum: [super_admin, admin, editor]
+        is_active:
+          type: boolean
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - username
+        - nickname
+        - role
+        - is_active
+        - created_at
+
+    AdminCreateRequest:
+      type: object
+      properties:
+        username:
+          type: string
+          description: 用户名（3-20字符）
+          minLength: 3
+          maxLength: 20
+        nickname:
+          type: string
+          description: 昵称
+          maxLength: 50
+        email:
+          type: string
+          format: email
+          nullable: true
+        role:
+          type: string
+          enum: [super_admin, admin, editor]
+          default: admin
+      required:
+        - username
+        - nickname
+
+    AdminCreateResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        nickname:
+          type: string
+        role:
+          type: string
+        initial_password:
+          type: string
+          description: 初始密码（需首次登录修改）
+      required:
+        - id
+        - username
+        - nickname
+        - role
+        - initial_password
+
+    AdminUpdateRoleRequest:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [super_admin, admin, editor]
+      required:
+        - role
+
+    AdminUpdateStatusRequest:
+      type: object
+      properties:
+        is_active:
+          type: boolean
+          description: 是否启用
+      required:
+        - is_active
+
+    # ========== Admin Profile Schemas ==========
+    AdminProfileResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        nickname:
+          type: string
+        email:
+          type: string
+          format: email
+          nullable: true
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true
+        role:
+          type: string
+          enum: [super_admin, admin, editor]
+        last_login_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_login_ip:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+      required:
+        - id
+        - username
+        - nickname
+        - role
+        - created_at
+
+    AdminProfileUpdateRequest:
+      type: object
+      properties:
+        nickname:
+          type: string
+          maxLength: 50
+        email:
+          type: string
+          format: email
+          nullable: true
+        avatar_url:
+          type: string
+          format: uri
+          nullable: true

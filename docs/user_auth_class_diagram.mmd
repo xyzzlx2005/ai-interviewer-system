@@ -1,0 +1,199 @@
+classDiagram
+    direction TB
+    
+    %% ============================================
+    %% 实体层 (Entity Layer)
+    %% ============================================
+    
+    class User {
+        -int id
+        -String username
+        -String email
+        -String hashedPassword
+        -String role
+        -boolean isActive
+        -DateTime createdAt
+        -DateTime lastLoginAt
+        +int getId()
+        +String getUsername()
+        +String getEmail()
+        +boolean isActive()
+        +void setUsername(String username)
+        +void setEmail(String email)
+        +void setHashedPassword(String password)
+    }
+    
+    %% ============================================
+    %% 服务层 (Service Layer)
+    %% ============================================
+    
+    class AuthenticationService {
+        -UserRepository userRepository
+        -PasswordEncoder passwordEncoder
+        -TokenManager tokenManager
+        +AuthResponse login(LoginRequest request)
+        +AuthResponse register(RegisterRequest request)
+        +void logout(String token)
+        +boolean validateToken(String token)
+        +User getCurrentUser(String token)
+    }
+    
+    class TokenManager {
+        -String secretKey
+        -long accessTokenExpiration
+        -long refreshTokenExpiration
+        -String algorithm
+        +String generateAccessToken(User user)
+        +String generateRefreshToken(User user)
+        +boolean validateToken(String token)
+        +Claims parseToken(String token)
+        +void revokeToken(String token)
+        +long getExpirationTime(String token)
+    }
+    
+    class PasswordEncoder {
+        -int saltRounds
+        -String algorithm
+        +String encode(String rawPassword)
+        +boolean matches(String rawPassword, String encodedPassword)
+        +boolean needsUpgrade(String encodedPassword)
+        +String upgradeEncoding(String encodedPassword)
+    }
+    
+    %% ============================================
+    %% DTO层 (Data Transfer Object Layer)
+    %% ============================================
+    
+    class LoginRequest {
+        -String username
+        -String password
+        +String getUsername()
+        +String getPassword()
+        +void setUsername(String username)
+        +void setPassword(String password)
+        +boolean isValid()
+    }
+    
+    class RegisterRequest {
+        -String username
+        -String email
+        -String password
+        -String confirmPassword
+        +String getUsername()
+        +String getEmail()
+        +String getPassword()
+        +String getConfirmPassword()
+        +void setUsername(String username)
+        +void setEmail(String email)
+        +void setPassword(String password)
+        +void setConfirmPassword(String password)
+        +boolean isValid()
+        +boolean isPasswordMatch()
+    }
+    
+    class AuthResponse {
+        -String token
+        -String refreshToken
+        -long expiresIn
+        -User user
+        -String message
+        -boolean success
+        +String getToken()
+        +String getRefreshToken()
+        +long getExpiresIn()
+        +User getUser()
+        +String getMessage()
+        +boolean isSuccess()
+        +void setToken(String token)
+        +void setRefreshToken(String token)
+        +void setExpiresIn(long seconds)
+        +void setUser(User user)
+    }
+    
+    %% ============================================
+    %% 数据访问层 (Data Access Layer)
+    %% ============================================
+    
+    class UserRepository {
+        <<interface>>
+        +User findById(int id)
+        +User findByUsername(String username)
+        +User findByEmail(String email)
+        +List~User~ findAll()
+        +User save(User user)
+        +void delete(int id)
+        +boolean existsByUsername(String username)
+        +boolean existsByEmail(String email)
+        +List~User~ findByRole(String role)
+    }
+    
+    class UserRepositoryImpl {
+        -DataSource dataSource
+        -UserMapper userMapper
+        +User findById(int id)
+        +User findByUsername(String username)
+        +User findByEmail(String email)
+        +List~User~ findAll()
+        +User save(User user)
+        +void delete(int id)
+        +boolean existsByUsername(String username)
+        +boolean existsByEmail(String email)
+        +List~User~ findByRole(String role)
+    }
+    
+    %% ============================================
+    %% 辅助类 (Helper Classes)
+    %% ============================================
+    
+    class Claims {
+        -String subject
+        -String role
+        -long issuedAt
+        -long expiration
+        -Map~String, Object~ additionalClaims
+        +String getSubject()
+        +String getRole()
+        +long getIssuedAt()
+        +long getExpiration()
+        +Object getClaim(String key)
+        +boolean isExpired()
+    }
+    
+    class AuthenticationException {
+        -String errorCode
+        -String errorMessage
+        +String getErrorCode()
+        +String getErrorMessage()
+    }
+    
+    %% ============================================
+    %% 关系定义 (Relationships)
+    %% ============================================
+    
+    %% 实现关系 (Implementation)
+    UserRepositoryImpl ..|> UserRepository : implements
+    
+    %% 继承关系 (Inheritance)
+    AuthenticationException --|> Exception : extends
+    
+    %% 认证服务依赖关系
+    AuthenticationService --> UserRepository : uses
+    AuthenticationService --> PasswordEncoder : uses
+    AuthenticationService --> TokenManager : uses
+    AuthenticationService --> LoginRequest : processes
+    AuthenticationService --> RegisterRequest : processes
+    AuthenticationService --> AuthResponse : returns
+    
+    %% Token管理器关系
+    TokenManager --> Claims : creates
+    TokenManager --> User : generates token for
+    
+    %% 仓储关系
+    UserRepositoryImpl --> User : manages
+    
+    %% DTO关系
+    AuthenticationService ..> User : depends on
+    AuthenticationService ..> AuthResponse : depends on
+    LoginRequest ..> User : validates against
+    RegisterRequest ..> User : creates
+    AuthResponse --> User : contains

@@ -1,10 +1,10 @@
 <!-- AGENTS.md metadata
-version: 0.7.0
-last_updated: 2026-06-30
+version: 0.8.0
+last_updated: 2026-07-01
 maintainer: 架构师 Agent
 status: active
 depends_on: .trae/rules/constitution.md
-current_phase: 二期完整版（专注 Web 端，不含小程序/运营后台）
+current_phase: 二期完整版（用户门户基本完成，启动运营管理后台）
 -->
 
 # AGENTS.md - AI 智能体团队全局协作指南
@@ -224,11 +224,12 @@ AI模拟面试官与职业规划系统/
 
 | 文档 | 路径 | 用途 | 维护者 | 依从关系 |
 |------|------|------|--------|---------|
-| Agent 宪法 | `.trae/rules/constitution.md` | 所有 Agent 最高行为准则（7 原则 + 11 禁止 + 7 类验收 + 13 操作规则）v1.1 | 架构师 Agent | 本文件依从宪法 |
+| Agent 宪法 | `.trae/rules/constitution.md` | 所有 Agent 最高行为准则（7 原则 + 11 禁止 + 8 类验收 + 14 操作规则）v1.2 | 架构师 Agent | 本文件依从宪法 |
 | AGENTS.md | `AGENTS.md`（本文件） | 全局协作指南与角色职责 | 架构师 Agent | 依从宪法 |
 | OpenAPI 契约 | `docs/openapi.yaml` | 前后端唯一事实来源 | 架构师 Agent | 依从宪法 P-10 |
 | 后端设计真源 | `.trae/specs/init-project-planning/backend-design.md` | 后端技术设计详细规范 | 后端开发 Agent | 依从宪法 |
 | UI/UX 设计规范 | `.trae/specs/ui-ux-complete-design-system/spec.md` | 完整界面模型设计规范 | UI/UX Agent | 依从宪法 |
 | AI 原生界面协议 | `.trae/specs/ui-ux-complete-design-system/ai-native-ui-protocol.md` | AI 读取 UI 的语义层规范 | UI/UX Agent | 依从 spec.md |
 | 面试体验优化方案 | `.trae/specs/interview-experience-optimization/spec.md` | 5 项问题改进方案（Opt-1~5） | 资深设计师 | 依从宪法 |
-| 项目规划 | `立项规划与功能清单.md` | 12 项原始需求与数据模型 | 架构师 Agent | - |
+| 项目规划 | `立项规划与功能清单.md` | 20 项原始需求与数据模型 | 架构师 Agent | - |
+| 任务进度报告 | `7-1项目进度.md` | 阶段性项目进度与任务完成情况 | 架构师 Agent | - |
