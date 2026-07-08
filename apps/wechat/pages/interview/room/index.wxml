@@ -1,0 +1,93 @@
+<view class="interview-room">
+  <view wx:if="{{pageStatus === 'loading'}}" class="fullscreen-center">
+    <view class="spinner"></view><text class="loading-text">准备面试中...</text>
+  </view>
+
+  <block wx:elif="{{pageStatus === 'interviewing'}}">
+    <view class="top-bar">
+      <view class="progress-info">
+        <text class="question-count">第 {{currentQuestionIndex}} 题 / 共 {{totalQuestions}} 题</text>
+        <view class="progress-bar"><view class="progress-fill" style="width: {{progressPercent}}%"></view></view>
+      </view>
+      <text class="timer">⏱ {{timeDisplay}}</text>
+    </view>
+    <view class="digital-human-section">
+      <digital-human status="{{interviewStatus}}" volume="{{currentVolume}}" bind:tap="onAvatarTap" />
+    </view>
+    <scroll-view scroll-y class="chat-area" scroll-into-view="{{scrollToId}}" enhanced show-scrollbar="{{false}}">
+      <view class="chat-messages">
+        <block wx:for="{{messages}}" wx:key="id">
+          <view wx:if="{{item.role === 'interviewer'}}" class="message-row interviewer" id="msg-{{item.id}}">
+            <view class="message-avatar">🤖</view>
+            <view class="message-bubble">
+              <view wx:if="{{item.type === 'question'}}" class="message-label">面试官说</view>
+              <view wx:if="{{item.is_follow_up}}" class="follow-up-tag">追问</view>
+              <block wx:if="{{item.parsedContent}}"><rich-text nodes="{{item.parsedContent}}" class="message-content"></rich-text></block>
+              <block wx:else><text class="message-content">{{item.content}}</text></block>
+              <view wx:if="{{item.score !== undefined}}" class="message-score"><text class="score-text">当前得分：{{item.score}}分</text></view>
+            </view>
+          </view>
+          <view wx:elif="{{item.role === 'candidate'}}" class="message-row candidate" id="msg-{{item.id}}">
+            <view class="message-avatar candidate-avatar">👤</view>
+            <view class="message-bubble candidate-bubble"><text class="message-content">{{item.content}}</text></view>
+          </view>
+        </block>
+        <view wx:if="{{interviewStatus === 'thinking'}}" class="message-row interviewer thinking-row">
+          <view class="message-avatar">🤖</view>
+          <view class="message-bubble thinking-bubble">
+            <view class="thinking-dots"><view class="dot"></view><view class="dot"></view><view class="dot"></view></view>
+            <text class="thinking-text">AI 正在思考...</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="input-section">
+      <view class="quick-actions">
+        <view class="action-btn" bindtap="showCandidateQuestion">🙋 反问</view>
+        <view class="action-btn hint-btn" bindtap="showHint">💡 提示</view>
+        <view class="action-btn end-btn" bindtap="confirmEnd">结束面试</view>
+      </view>
+      <voice-input bind:send="onSendMessage" bind:recognized="onVoiceRecognized" bind:modechange="onModeChange" />
+    </view>
+  </block>
+
+  <view wx:elif="{{pageStatus === 'result'}}" class="result-page">
+    <scroll-view scroll-y class="result-scroll">
+      <view class="result-header">
+        <text class="result-title">面试结束</text>
+        <view class="score-ring"><text class="score-number">{{finalScore || 0}}</text><text class="score-unit">分</text></view>
+        <view wx:if="{{scoreLevel}}" class="level-badge {{scoreLevel.variant}}" style="background: {{scoreLevel.bg}}; color: {{scoreLevel.color}};">{{scoreLevel.label}}</view>
+        <text wx:if="{{feedback}}" class="result-feedback">{{feedback}}</text>
+      </view>
+      <view wx:if="{{dimensionScores}}" class="dimension-section">
+        <text class="section-title">维度评分</text>
+        <view class="dimension-card">
+          <view class="dimension-item">
+            <view class="dimension-head"><text class="dimension-label">专业能力</text><text class="dimension-score-text">{{dimensionScores.professional || 0}}</text></view>
+            <view class="dimension-track"><view class="dimension-fill pro" style="width: {{dimensionScores.professional || 0}}%"></view></view>
+          </view>
+          <view class="dimension-item">
+            <view class="dimension-head"><text class="dimension-label">逻辑思维</text><text class="dimension-score-text">{{dimensionScores.logical || 0}}</text></view>
+            <view class="dimension-track"><view class="dimension-fill log" style="width: {{dimensionScores.logical || 0}}%"></view></view>
+          </view>
+          <view class="dimension-item">
+            <view class="dimension-head"><text class="dimension-label">沟通表达</text><text class="dimension-score-text">{{dimensionScores.communication || 0}}</text></view>
+            <view class="dimension-track"><view class="dimension-fill com" style="width: {{dimensionScores.communication || 0}}%"></view></view>
+          </view>
+          <view class="dimension-item">
+            <view class="dimension-head"><text class="dimension-label">抗压能力</text><text class="dimension-score-text">{{dimensionScores.resilience || 0}}</text></view>
+            <view class="dimension-track"><view class="dimension-fill res" style="width: {{dimensionScores.resilience || 0}}%"></view></view>
+          </view>
+          <view class="dimension-item">
+            <view class="dimension-head"><text class="dimension-label">岗位匹配度</text><text class="dimension-score-text">{{dimensionScores.fit || 0}}</text></view>
+            <view class="dimension-track"><view class="dimension-fill fit" style="width: {{dimensionScores.fit || 0}}%"></view></view>
+          </view>
+        </view>
+      </view>
+      <view class="result-actions">
+        <button class="btn btn-primary btn-block" bindtap="viewReport">查看评估报告</button>
+        <button class="btn btn-outline btn-block" bindtap="goBack">返回首页</button>
+      </view>
+    </scroll-view>
+  </view>
+</view>

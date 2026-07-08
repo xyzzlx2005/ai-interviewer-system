@@ -1,0 +1,75 @@
+<view class="detail-page">
+  <!-- Loading -->
+  <view wx:if="{{isLoading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- Article Detail -->
+  <view wx:else class="detail-content">
+    <view wx:if="{{article}}" class="article-wrap">
+      <!-- Header -->
+      <view class="article-header">
+        <text class="article-title">{{article.title}}</text>
+        <view class="article-meta-row">
+          <text wx:if="{{article.category_name}}" class="meta-cat">{{article.category_name}}</text>
+          <text class="meta-date">{{formatDate(article.published_at || article.created_at)}}</text>
+        </view>
+        <view class="article-stats-row">
+          <text class="stat-item">📖 {{article.read_time_minutes || 5}} 分钟</text>
+          <text class="stat-item">👁 {{article.view_count || 0}} 阅读</text>
+        </view>
+        <view wx:if="{{article._tagNames && article._tagNames.length > 0}}" class="article-tags">
+          <text wx:for="{{article._tagNames}}" wx:key="*this" class="tag-pill">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- TOC -->
+      <view wx:if="{{headings.length > 0}}" class="toc-section">
+        <text class="toc-title">📑 目录</text>
+        <view class="toc-list">
+          <view wx:for="{{headings}}" wx:key="anchor" class="toc-item toc-level-{{item.level}}" bindtap="onHeadingTap" data-anchor="{{item.anchor}}">
+            <text class="toc-text">{{item.text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Markdown Body -->
+      <view class="article-body">
+        <rich-text nodes="{{nodes}}" wx:if="{{nodes.length > 0}}"></rich-text>
+        <text wx:else class="no-content">暂无内容</text>
+      </view>
+
+      <!-- Action Bar -->
+      <view class="action-bar">
+        <view class="action-btn {{liked ? 'active' : ''}}" bindtap="onLikeTap">
+          <text>{{liked ? '❤️' : '🤍'}}</text>
+          <text class="action-label">{{liked ? '已赞' : '点赞'}}</text>
+        </view>
+        <view class="action-btn" bindtap="onShareAppMessage">
+          <text>📤</text>
+          <text class="action-label">分享</text>
+        </view>
+      </view>
+
+      <!-- Related Articles -->
+      <view wx:if="{{related.length > 0}}" class="related-section">
+        <text class="related-title">相关文章</text>
+        <view wx:for="{{related}}" wx:key="id" class="related-card" bindtap="onRelatedTap" data-id="{{item.id}}">
+          <text class="related-card-title">{{item.title}}</text>
+          <text class="related-card-summary">{{item.summary || ''}}</text>
+          <view class="related-meta">
+            <text class="related-read">{{item.read_time_minutes || 5}}分钟</text>
+            <text class="related-views">{{item.view_count || 0}}阅读</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Not Found -->
+    <view wx:elif="{{!isLoading && !article}}" class="not-found">
+      <text class="nf-icon">📄</text>
+      <text class="nf-text">文章不存在</text>
+    </view>
+  </view>
+</view>

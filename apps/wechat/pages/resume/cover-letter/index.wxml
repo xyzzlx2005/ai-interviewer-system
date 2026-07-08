@@ -1,0 +1,71 @@
+<view class="cl-page">
+  <view class="tabs">
+    <view wx:for="{{tabs}}" wx:key="key" class="tab {{activeTab === item.key ? 'active' : ''}}" bindtap="switchTab" data-key="{{item.key}}">{{item.label}}</view>
+  </view>
+
+  <block wx:if="{{activeTab === 'generate'}}">
+    <block wx:if="{{!result}}">
+      <view class="form-section">
+        <view class="form-item">
+          <text class="form-label">目标岗位（可选）</text>
+          <view wx:if="{{positions.length}}" class="option-group">
+            <view wx:for="{{positions}}" wx:key="id" class="option {{selectedPositionId === item.id ? 'active' : ''}}" bindtap="selectPosition" data-id="{{item.id}}">{{item.title}}</view>
+          </view>
+          <text wx:else class="form-tip">暂无可选岗位，可直接填写JD</text>
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">岗位描述（可选）</text>
+          <textarea class="form-textarea" placeholder="粘贴目标岗位的 JD，让 AI 更有针对性地生成求职信..." value="{{jdText}}" bindinput="onJdInput" maxlength="5000" />
+        </view>
+
+        <view class="form-item">
+          <text class="form-label">写作风格</text>
+          <view class="card-option-group">
+            <view wx:for="{{styles}}" wx:key="key" class="card-option {{selectedStyle === item.key ? 'active' : ''}}" bindtap="selectStyle" data-key="{{item.key}}">
+              <text class="card-option-title">{{item.label}}</text>
+              <text class="card-option-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <button class="btn btn-primary btn-block" bindtap="generate" wx:if="{{!generating}}">生成求职信</button>
+        <view wx:else class="flex-center" style="padding:40rpx 0;"><view class="loading-spinner"></view><text class="text-muted mt-sm">AI 生成中，请稍候...</text></view>
+      </view>
+    </block>
+
+    <view wx:if="{{result}}" class="result-section">
+      <view class="section-card result-card">
+        <view class="result-header-bar">
+          <view class="result-badges">
+            <text wx:if="{{result.is_ai_generated}}" class="result-badge ai-badge">AI 生成</text>
+            <text class="result-badge style-badge">{{getStyleLabel(selectedStyle)}}</text>
+          </view>
+          <button class="copy-btn" bindtap="copyContent">复制</button>
+        </view>
+        <view class="result-content"><text class="cl-content">{{result.content || JSON.stringify(result)}}</text></view>
+      </view>
+      <view class="result-actions-bar">
+        <button class="btn btn-outline btn-block" bindtap="resetResult">重新生成</button>
+      </view>
+    </view>
+  </block>
+
+  <block wx:elif="{{activeTab === 'history'}}">
+    <view wx:if="{{historyLoading}}" class="flex-center" style="padding:80rpx 0;"><view class="loading-spinner"></view></view>
+    <view wx:elif="{{history.length === 0}}" class="empty-state"><text class="empty-icon">📄</text><text class="text-muted">暂无求职信历史记录</text></view>
+    <view wx:else class="history-list">
+      <view wx:for="{{history}}" wx:key="id" class="history-item">
+        <view class="history-icon"><text>📝</text></view>
+        <view class="history-body">
+          <view class="history-top">
+            <text class="history-position">{{item.position_title || '未指定岗位'}}</text>
+            <text class="history-style">{{item.style}}</text>
+          </view>
+          <text class="history-sub">{{item.is_ai_generated ? 'AI 生成' : '模板生成'}}</text>
+        </view>
+        <text class="history-time">{{item.created_at || ''}}</text>
+      </view>
+    </view>
+  </block>
+</view>

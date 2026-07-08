@@ -1,0 +1,35 @@
+<view class="select-page">
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索岗位..." value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    </view>
+  </view>
+
+  <view class="pressure-selector">
+    <text class="pressure-label">压力等级：</text>
+    <view class="pressure-options">
+      <view wx:for="{{pressureOptions}}" wx:key="key" class="pressure-btn {{selectedPressure === item.key ? 'active' : ''}}" bindtap="selectPressure" data-key="{{item.key}}" style="{{selectedPressure === item.key ? 'background:' + item.color + ';border-color:' + item.color + ';color:#fff;' : ''}}">{{item.label}}</view>
+    </view>
+  </view>
+
+  <scroll-view scroll-x class="category-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="category-list">
+      <view wx:for="{{categories}}" wx:key="id" class="category-item {{selectedCategory === 'all' ? 'active' : ''}}" bindtap="selectCategory" data-id="{{item.id}}">{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{isLoading}}" class="loading-state"><view class="loading-spinner"></view><text>加载中...</text></view>
+  <view wx:elif="{{positions.length === 0}}" class="empty-state"><text class="empty-icon">💼</text><text class="empty-text">暂无相关岗位</text></view>
+  <view wx:else class="position-list">
+    <view wx:for="{{positions}}" wx:key="id" class="position-card" bindtap="selectPosition" data-id="{{item.id}}">
+      <view class="position-icon">{{item.icon || '💻'}}</view>
+      <view class="position-info">
+        <text class="position-title">{{item.title}}</text>
+        <text class="position-level">{{item.level || '初中高级'}}</text>
+        <view class="position-tags"><text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text></view>
+      </view>
+      <view class="position-action"><text class="action-text">开始 →</text></view>
+    </view>
+  </view>
+</view>

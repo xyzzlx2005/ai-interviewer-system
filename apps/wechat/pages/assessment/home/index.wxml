@@ -1,0 +1,24 @@
+<view class="ah-page">
+  <view class="entry-cards">
+    <view class="entry-card holland" bindtap="startAssessment" data-type="holland">
+      <text class="entry-icon">🧠</text>
+      <text class="entry-title">霍兰德职业测评</text>
+      <text class="entry-desc">探索你的职业兴趣类型</text>
+      <text class="entry-meta">60 题 · 约 5-10 分钟</text>
+    </view>
+    <view class="entry-card mbti" bindtap="startAssessment" data-type="mbti">
+      <text class="entry-icon">🎭</text>
+      <text class="entry-title">MBTI 性格测试</text>
+      <text class="entry-desc">了解你的性格特质与职业倾向</text>
+      <text class="entry-meta">93 题 · 约 10-15 分钟</text>
+    </view>
+  </view>
+  <view wx:if="{{assessments.length > 0}}" class="history-section">
+    <text class="section-title">测评记录</text>
+    <view wx:for="{{assessments}}" wx:key="id" class="history-card" bindtap="goResult" data-id="{{item.id}}">
+      <text class="hc-title">{{item.type === 'holland' ? '霍兰德' : 'MBTI'}}测评</text>
+      <text class="hc-status {{item.status}}">{{item.status === 'completed' ? '已完成' : '进行中'}}</text>
+      <text class="hc-date">{{item.created_at || ''}}</text>
+    </view>
+  </view>
+</view>

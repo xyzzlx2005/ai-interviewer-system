@@ -1,0 +1,237 @@
+<view class="ic-page">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Error -->
+  <view wx:elif="{{error}}" class="error-wrap">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">数据加载失败</text>
+    <button class="btn btn-primary btn-sm" bindtap="_loadPositions">重新加载</button>
+  </view>
+
+  <view wx:else class="ic-content">
+    <!-- ===== Page Header ===== -->
+    <view class="page-header">
+      <view class="back-row" bindtap="goIndustryHome">
+        <text class="back-arrow">←</text>
+        <text class="back-text">返回行业洞察</text>
+      </view>
+      <text class="page-badge">岗位对比</text>
+      <text class="page-title">多维度岗位对比分析</text>
+      <text class="page-desc">从薪资、需求、门槛、发展、压力五个维度全面对比不同岗位</text>
+    </view>
+
+    <!-- ===== Position Selection ===== -->
+    <view class="section-card">
+      <view class="section-header-row">
+        <text class="section-card-title">选择对比岗位</text>
+        <text class="section-selected-count">已选 {{selectedIds.length}} / 3</text>
+      </view>
+
+      <view wx:if="{{positions.length > 0}}" class="position-grid">
+        <view
+          wx:for="{{positions}}"
+          wx:key="position_id"
+          class="pos-card {{item._selected ? 'pos-selected' : ''}}"
+          bindtap="onTogglePosition"
+          data-id="{{item.position_id}}"
+        >
+          <view class="pos-check">
+            <view class="pos-checkbox {{item._selected ? 'checkbox-checked' : ''}}">
+              <text wx:if="{{item._selected}}" class="check-icon">✓</text>
+            </view>
+          </view>
+          <view class="pos-info">
+            <text class="pos-title">{{item.position_name}}</text>
+            <text class="pos-meta">{{item._salary_display}} · {{item.category}}</text>
+          </view>
+          <view wx:if="{{item._selected}}" class="pos-badge-wrap">
+            <text class="pos-checked-badge">已选</text>
+          </view>
+        </view>
+      </view>
+      <view wx:else class="empty-state">暂无可用岗位</view>
+    </view>
+
+    <!-- ===== Compare Button ===== -->
+    <button
+      class="btn btn-primary btn-block compare-btn {{selectedIds.length < 2 ? 'btn-disabled' : ''}}"
+      disabled="{{selectedIds.length < 2}}"
+      bindtap="doCompare"
+      wx:if="{{!compareDone}}"
+    >
+      <text wx:if="{{comparing}}">对比中...</text>
+      <text wx:else>开始对比（{{selectedIds.length}}个职位）</text>
+    </button>
+
+    <!-- ===== Comparison Results ===== -->
+    <view wx:if="{{compareData && compareData.length >= 2}}" class="compare-results">
+      <!-- Summary -->
+      <view wx:if="{{compareSummary}}" class="summary-card">
+        <text class="summary-text">{{compareSummary}}</text>
+      </view>
+
+      <!-- 5-Dimension Comparison (hardcoded rows for WXML compatibility) -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">五维能力对比</text>
+        </view>
+        <text class="section-desc">数据基于薪资水平、市场需求、岗位门槛、成长空间、工作强度综合评估</text>
+
+        <!-- Salary Level -->
+        <view class="dimen-row">
+          <text class="dimen-label">薪资水平</text>
+          <view class="dimen-bars">
+            <view wx:for="{{compareData}}" wx:key="position_name" class="dimen-bar-item" wx:for-item="pos">
+              <view class="dimen-bar-head">
+                <text class="dimen-pos-name">{{pos.position_name}}</text>
+                <text class="dimen-pos-value">{{pos._salary_level}}</text>
+              </view>
+              <view class="dimen-bar-track">
+                <view class="dimen-bar-fill" style="width: {{pos._salary_level}}%; background: {{pos._color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Demand Heat -->
+        <view class="dimen-row">
+          <text class="dimen-label">需求热度</text>
+          <view class="dimen-bars">
+            <view wx:for="{{compareData}}" wx:key="position_name" class="dimen-bar-item" wx:for-item="pos">
+              <view class="dimen-bar-head">
+                <text class="dimen-pos-name">{{pos.position_name}}</text>
+                <text class="dimen-pos-value">{{pos._demand_heat}}</text>
+              </view>
+              <view class="dimen-bar-track">
+                <view class="dimen-bar-fill" style="width: {{pos._demand_heat}}%; background: {{pos._color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Entry Barrier -->
+        <view class="dimen-row">
+          <text class="dimen-label">入门门槛</text>
+          <view class="dimen-bars">
+            <view wx:for="{{compareData}}" wx:key="position_name" class="dimen-bar-item" wx:for-item="pos">
+              <view class="dimen-bar-head">
+                <text class="dimen-pos-name">{{pos.position_name}}</text>
+                <text class="dimen-pos-value">{{pos._entry_barrier}}</text>
+              </view>
+              <view class="dimen-bar-track">
+                <view class="dimen-bar-fill" style="width: {{pos._entry_barrier}}%; background: {{pos._color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Growth Potential -->
+        <view class="dimen-row">
+          <text class="dimen-label">发展前景</text>
+          <view class="dimen-bars">
+            <view wx:for="{{compareData}}" wx:key="position_name" class="dimen-bar-item" wx:for-item="pos">
+              <view class="dimen-bar-head">
+                <text class="dimen-pos-name">{{pos.position_name}}</text>
+                <text class="dimen-pos-value">{{pos._growth_potential}}</text>
+              </view>
+              <view class="dimen-bar-track">
+                <view class="dimen-bar-fill" style="width: {{pos._growth_potential}}%; background: {{pos._color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Work Pressure -->
+        <view class="dimen-row">
+          <text class="dimen-label">工作压力</text>
+          <view class="dimen-bars">
+            <view wx:for="{{compareData}}" wx:key="position_name" class="dimen-bar-item" wx:for-item="pos">
+              <view class="dimen-bar-head">
+                <text class="dimen-pos-name">{{pos.position_name}}</text>
+                <text class="dimen-pos-value">{{pos._work_pressure}}</text>
+              </view>
+              <view class="dimen-bar-track">
+                <view class="dimen-bar-fill" style="width: {{pos._work_pressure}}%; background: {{pos._color}};"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Detailed Comparison Table -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">详细对比</text>
+        </view>
+
+        <view class="comp-table">
+          <!-- Header -->
+          <view class="comp-tr">
+            <text class="comp-th comp-th-label">对比维度</text>
+            <view wx:for="{{compareData}}" wx:key="position_name" class="comp-th-wrap">
+              <text class="comp-th-value" style="color: {{item._color}};">{{item.position_name}}</text>
+            </view>
+          </view>
+
+          <!-- Avg Salary -->
+          <view class="comp-tr">
+            <text class="comp-td comp-td-label">💰 平均薪资</text>
+            <view wx:for="{{compareData}}" wx:key="position_name" class="comp-td-wrap">
+              <text class="comp-td-value">{{item._avg_salary_display}}</text>
+            </view>
+          </view>
+
+          <!-- Demand -->
+          <view class="comp-tr">
+            <text class="comp-td comp-td-label">📈 需求热度</text>
+            <view wx:for="{{compareData}}" wx:key="position_name" class="comp-td-wrap">
+              <view class="comp-td-value">
+                <text>{{item.demand_count}} 个岗位</text>
+                <text class="comp-yoy {{item.demand_yoy >= 0 ? 'up' : 'down'}}">{{item._demand_yoy_display}}</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- Education -->
+          <view class="comp-tr">
+            <text class="comp-td comp-td-label">🎓 学历要求</text>
+            <view wx:for="{{compareData}}" wx:key="position_name" class="comp-td-wrap">
+              <text class="comp-td-value">{{item.education_requirement}}</text>
+            </view>
+          </view>
+
+          <!-- Core Skills -->
+          <view class="comp-tr">
+            <text class="comp-td comp-td-label">💡 核心技能</text>
+            <view wx:for="{{compareData}}" wx:key="position_name" class="comp-td-wrap">
+              <view class="skill-tag-group">
+                <text wx:for="{{item.core_skills}}" wx:key="*this" class="skill-tag">{{item}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Data Disclaimer -->
+      <view wx:if="{{disclaimer}}" class="data-disclaimer">
+        <text class="disclaimer-text">ℹ️ {{disclaimer}}</text>
+      </view>
+    </view>
+
+    <!-- Placeholder (less than 2 selected, not yet compared) -->
+    <view wx:elif="{{!compareDone || !compareData}}" class="placeholder-card">
+      <text class="placeholder-icon">📊</text>
+      <text class="placeholder-title">选择至少 2 个岗位开始对比</text>
+      <text class="placeholder-desc">从上方岗位列表中点击选择要对比的岗位</text>
+    </view>
+
+    <!-- Footer -->
+    <view class="footer-actions">
+      <button class="btn btn-outline btn-block" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>

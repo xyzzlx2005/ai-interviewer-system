@@ -1,0 +1,34 @@
+<view class="records-page">
+  <view class="filter-bar">
+    <view wx:for="{{statusList}}" wx:key="value" class="filter-item {{filterStatus === item.value ? 'active' : ''}}" bindtap="setFilter" data-value="{{item.value}}">{{item.label}}</view>
+  </view>
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索岗位名称..." value="{{keyword}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+  </view>
+
+  <view wx:if="{{isLoading}}" class="loading-state"><view class="loading-spinner"></view><text>加载中...</text></view>
+  <view wx:elif="{{sessions.length === 0}}" class="empty-state"><text class="empty-icon">📋</text><text class="empty-text">暂无面试记录</text></view>
+  <view wx:else class="session-list">
+    <view wx:for="{{sessions}}" wx:key="id" class="session-card {{item.status === '已结束' && item.final_score != null ? getScoreLevel(item.final_score).cls + '-card' : ''}}" bindtap="goDetail" data-id="{{item.id}}" data-item="{{item}}">
+      <!-- Accent bar: Web-style color based on score -->
+      <view class="sc-accent {{item.status === '已结束' && item.final_score != null ? 'accent-' + getScoreLevel(item.final_score).cls : 'accent-active'}}"></view>
+      <view class="sc-header">
+        <text class="sc-title">{{item.position_title || '模拟面试'}}</text>
+        <text class="sc-status {{item.status === '已结束' ? 'done' : 'pending'}}">{{item.status === '已结束' ? '已结束' : '进行中'}}</text>
+      </view>
+      <view class="sc-body">
+        <view class="sc-score-wrap">
+          <text wx:if="{{item.final_score != null}}" class="sc-score">{{item.final_score}}</text>
+          <text wx:else class="sc-score">--</text>
+          <text class="sc-unit">分</text>
+          <text wx:if="{{item.final_score != null}}" class="sc-level-badge {{getScoreLevel(item.final_score).cls}}">{{getScoreLevel(item.final_score).label}}</text>
+        </view>
+        <text class="sc-time">{{item.start_time ? formatDate(item.start_time) : ''}}</text>
+      </view>
+      <!-- Inline continue button for in-progress sessions (like Web frontend) -->
+      <view wx:if="{{item.status === '进行中'}}" class="sc-footer">
+        <button class="sc-continue-btn" catchtap="continueSession" data-id="{{item.id}}" data-position="{{item.position_id || ''}}">继续面试</button>
+      </view>
+    </view>
+  </view>
+</view>

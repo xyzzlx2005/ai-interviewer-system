@@ -1,0 +1,100 @@
+.ic-page { min-height: 100vh; background: #F9FAFB; }
+.loading-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 16rpx; }
+.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #E5E7EB; border-top-color: #6366F1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.loading-text { font-size: 26rpx; color: #6B7280; }
+.error-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 16rpx; }
+.error-icon { font-size: 64rpx; }
+.error-text { font-size: 28rpx; color: #6B7280; }
+.ic-content { padding: 24rpx; padding-bottom: 48rpx; }
+
+/* ===== Page Header ===== */
+.page-header { margin-bottom: 24rpx; }
+.back-row { display: flex; align-items: center; gap: 8rpx; margin-bottom: 12rpx; padding: 8rpx 0; }
+.back-row:active { opacity: 0.6; }
+.back-arrow { font-size: 28rpx; color: #6366F1; }
+.back-text { font-size: 24rpx; color: #6366F1; }
+.page-badge { display: inline-block; font-size: 22rpx; color: #6366F1; background: #EEF2FF; padding: 4rpx 16rpx; border-radius: 20rpx; margin-bottom: 8rpx; }
+.page-title { font-size: 34rpx; font-weight: 700; color: #111827; display: block; margin-bottom: 8rpx; }
+.page-desc { font-size: 24rpx; color: #6B7280; display: block; line-height: 1.5; }
+
+/* ===== Section Card ===== */
+.section-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.section-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.section-card-title { font-size: 28rpx; font-weight: 600; color: #1F2937; }
+.section-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.section-selected-count { font-size: 24rpx; color: #6366F1; font-weight: 500; }
+.section-desc { font-size: 22rpx; color: #9CA3AF; display: block; margin-bottom: 20rpx; line-height: 1.5; }
+.empty-state { text-align: center; padding: 48rpx 0; font-size: 26rpx; color: #9CA3AF; }
+
+/* ===== Position Cards ===== */
+.position-grid { display: flex; flex-direction: column; gap: 16rpx; }
+.pos-card { display: flex; align-items: center; gap: 16rpx; background: #fff; border-radius: 16rpx; padding: 20rpx; border: 2rpx solid #F3F4F6; position: relative; }
+.pos-card:active { border-color: #C7D2FE; }
+.pos-card.pos-selected { border-color: #6366F1; background: #F5F3FF; }
+.pos-check { flex-shrink: 0; }
+.pos-checkbox { width: 36rpx; height: 36rpx; border-radius: 50%; border: 2rpx solid #D1D5DB; display: flex; align-items: center; justify-content: center; }
+.checkbox-checked { background: #6366F1; border-color: #6366F1; }
+.check-icon { color: #fff; font-size: 20rpx; font-weight: 700; }
+.pos-info { flex: 1; min-width: 0; }
+.pos-title { font-size: 28rpx; font-weight: 600; color: #1F2937; display: block; }
+.pos-meta { font-size: 22rpx; color: #6B7280; margin-top: 4rpx; display: block; }
+.pos-badge-wrap { flex-shrink: 0; }
+.pos-checked-badge { font-size: 20rpx; color: #6366F1; background: #EEF2FF; padding: 4rpx 12rpx; border-radius: 6rpx; }
+
+/* ===== Buttons ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12rpx; font-size: 28rpx; padding: 20rpx 40rpx; border: none; }
+.btn-block { display: flex; width: 100%; }
+.btn-primary { background: #6366F1; color: #fff; }
+.btn-sm { padding: 12rpx 24rpx; font-size: 24rpx; width: auto; }
+.btn-outline { background: #fff; color: #6366F1; border: 2rpx solid #6366F1; }
+.btn-disabled { opacity: 0.5; }
+.compare-btn { margin-bottom: 32rpx; }
+
+/* ===== Summary Card ===== */
+.summary-card { background: #EEF2FF; border-radius: 16rpx; padding: 20rpx 24rpx; margin-bottom: 20rpx; border: 2rpx solid #C7D2FE; }
+.summary-text { font-size: 24rpx; color: #4338CA; line-height: 1.6; }
+
+/* ===== Dimension Comparison Bars ===== */
+.dimen-row { margin-bottom: 24rpx; }
+.dimen-row:last-child { margin-bottom: 0; }
+.dimen-label { font-size: 24rpx; font-weight: 500; color: #374151; display: block; margin-bottom: 12rpx; }
+.dimen-bars { display: flex; flex-direction: column; gap: 12rpx; }
+.dimen-bar-item { }
+.dimen-bar-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4rpx; }
+.dimen-pos-name { font-size: 22rpx; color: #6B7280; }
+.dimen-pos-value { font-size: 22rpx; font-weight: 600; color: #1F2937; }
+.dimen-bar-track { height: 12rpx; background: #F3F4F6; border-radius: 6rpx; overflow: hidden; }
+.dimen-bar-fill { height: 100%; border-radius: 6rpx; transition: width 0.3s; }
+
+/* ===== Comparison Table ===== */
+.comp-table { border: 2rpx solid #F3F4F6; border-radius: 12rpx; overflow: hidden; }
+.comp-tr { display: flex; border-bottom: 2rpx solid #F3F4F6; }
+.comp-tr:last-child { border-bottom: none; }
+.comp-th-label { flex: 0 0 140rpx; background: #F3F4F6; padding: 14rpx 12rpx; font-size: 22rpx; font-weight: 600; color: #374151; }
+.comp-th-wrap { flex: 1; background: #F9FAFB; padding: 14rpx 8rpx; text-align: center; }
+.comp-th-value { font-size: 22rpx; font-weight: 600; }
+.comp-td-label { flex: 0 0 140rpx; background: #F9FAFB; padding: 14rpx 12rpx; font-size: 22rpx; color: #374151; display: flex; align-items: center; }
+.comp-td-wrap { flex: 1; padding: 14rpx 8rpx; text-align: center; display: flex; align-items: center; justify-content: center; }
+.comp-td-value { font-size: 22rpx; color: #4B5563; }
+.comp-yoy { font-size: 20rpx; margin-left: 4rpx; display: block; }
+.comp-yoy.up { color: #059669; }
+.comp-yoy.down { color: #DC2626; }
+
+/* ===== Skills ===== */
+.skill-tag-group { display: flex; flex-wrap: wrap; gap: 6rpx; justify-content: center; }
+.skill-tag { font-size: 20rpx; color: #374151; background: #F3F4F6; padding: 4rpx 12rpx; border-radius: 6rpx; }
+
+/* ===== Data Disclaimer ===== */
+.data-disclaimer { padding: 16rpx 20rpx; background: #F9FAFB; border-radius: 12rpx; border: 2rpx solid #F3F4F6; margin-bottom: 20rpx; }
+.disclaimer-text { font-size: 22rpx; color: #9CA3AF; line-height: 1.5; }
+
+/* ===== Placeholder ===== */
+.placeholder-card { background: #fff; border-radius: 16rpx; padding: 80rpx 40rpx; text-align: center; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.placeholder-icon { font-size: 80rpx; display: block; margin-bottom: 16rpx; }
+.placeholder-title { font-size: 28rpx; font-weight: 600; color: #1F2937; display: block; margin-bottom: 8rpx; }
+.placeholder-desc { font-size: 24rpx; color: #9CA3AF; }
+
+/* ===== Footer ===== */
+.footer-actions { padding: 16rpx 0 48rpx; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

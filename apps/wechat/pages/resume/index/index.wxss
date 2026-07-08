@@ -1,0 +1,42 @@
+.resume-page { min-height: 100vh; background: #F9FAFB; }
+.resume-scroll { height: 100vh; }
+.skeleton-page { padding: 32rpx; }
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 160rpx 40rpx; }
+.empty-icon { font-size: 96rpx; margin-bottom: 16rpx; }
+.empty-title { font-size: 36rpx; font-weight: 600; color: #1F2937; }
+.empty-desc { font-size: 28rpx; color: #6B7280; margin-top: 8rpx; }
+
+/* 建议面板 */
+.suggestions-card { background: #FFFBEB; border: 1rpx solid #FDE68A; border-radius: 16rpx; padding: 24rpx; margin: 24rpx 24rpx 16rpx; }
+.suggestions-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16rpx; }
+.suggestions-title { font-size: 30rpx; font-weight: 600; color: #92400E; display: block; }
+.suggestions-subtitle { font-size: 24rpx; color: #B45309; margin-top: 4rpx; display: block; }
+.suggestions-dismiss { font-size: 26rpx; color: #D97706; }
+.suggestion-item { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.suggestion-num { width: 40rpx; height: 40rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22rpx; font-weight: 600; flex-shrink: 0; margin-top: 2rpx; }
+.suggestion-num.high { background: #FEF2F2; color: #DC2626; }
+.suggestion-num.medium { background: #FFFBEB; color: #D97706; }
+.suggestion-num.low { background: #ECFDF5; color: #059669; }
+.suggestion-body { flex: 1; }
+.suggestion-top { display: flex; align-items: center; gap: 8rpx; margin-bottom: 4rpx; }
+.suggestion-title { font-size: 26rpx; font-weight: 500; color: #1F2937; }
+.suggestion-tag { font-size: 20rpx; padding: 2rpx 12rpx; border-radius: 6rpx; }
+.suggestion-tag.high { background: #FEF2F2; color: #DC2626; }
+.suggestion-tag.medium { background: #FFFBEB; color: #D97706; }
+.suggestion-tag.low { background: #ECFDF5; color: #059669; }
+.suggestion-desc { font-size: 24rpx; color: #6B7280; line-height: 1.6; display: block; }
+
+/* 简历卡片 */
+.section-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin: 0 24rpx 16rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.04); }
+.section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.section-title { font-size: 28rpx; font-weight: 600; color: #1F2937; }
+.section-edit { font-size: 26rpx; color: #6366F1; }
+.field-content { font-size: 26rpx; color: #374151; line-height: 1.8; white-space: pre-wrap; display: block; }
+.empty-hint { font-size: 26rpx; color: #9CA3AF; display: block; }
+
+/* 工具箱 */
+.toolbox { margin: 16rpx 24rpx 48rpx; }
+.toolbox-grid { display: flex; gap: 16rpx; margin-top: 16rpx; }
+.toolbox-item { flex: 1; background: #fff; border-radius: 16rpx; padding: 24rpx; display: flex; flex-direction: column; align-items: center; gap: 8rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.04); }
+.toolbox-icon { font-size: 48rpx; }
+.toolbox-label { font-size: 26rpx; color: #374151; font-weight: 500; }

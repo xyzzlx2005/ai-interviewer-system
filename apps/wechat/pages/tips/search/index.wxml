@@ -1,0 +1,58 @@
+<view class="search-page">
+  <!-- Search Input -->
+  <view class="search-header">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索文章标题或内容..." value="{{keyword}}" bindinput="onKeywordInput" focus="{{true}}" />
+      <text wx:if="{{showClear}}" class="search-clear" bindtap="onClear">✕</text>
+    </view>
+  </view>
+
+  <!-- Result count -->
+  <view wx:if="{{hasSearched && !isLoading}}" class="result-stats">
+    <text wx:if="{{total > 0}}">共找到 <text class="stat-num">{{total}}</text> 篇相关文章</text>
+    <text wx:else>未找到相关文章</text>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{isLoading && results.length === 0}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>搜索中...</text>
+  </view>
+
+  <!-- Empty -->
+  <view wx:elif="{{hasSearched && !isLoading && keyword && results.length === 0}}" class="empty-state">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-text">未找到相关文章</text>
+    <text class="empty-hint">试试其他关键词</text>
+  </view>
+
+  <!-- Results -->
+  <view wx:else class="results-list">
+    <view wx:for="{{results}}" wx:key="id" class="result-card" bindtap="onResultTap" data-id="{{item.id}}">
+      <text class="result-title">{{item.title}}</text>
+      <text wx:if="{{item.highlight}}" class="result-highlight">{{item.highlight}}</text>
+      <text wx:elif="{{item.summary}}" class="result-summary">{{item.summary}}</text>
+      <view class="result-meta">
+        <text wx:if="{{item.category_name}}" class="meta-cat-tag">{{item.category_name}}</text>
+        <text class="result-date">{{formatDate(item.published_at || item.created_at)}}</text>
+      </view>
+      <view wx:if="{{item._tagNames.length > 0}}" class="result-tags-row">
+        <text wx:for="{{item._tagNames}}" wx:key="*this" class="result-tag-mini">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- Load More -->
+    <view wx:if="{{isLoading && results.length > 0}}" class="load-more">
+      <view class="loading-spinner"></view>
+      <text>加载更多...</text>
+    </view>
+    <view wx:elif="{{!hasMore && results.length > 0}}" class="no-more">没有更多了</view>
+  </view>
+
+  <!-- Initial hint -->
+  <view wx:if="{{!hasSearched && results.length === 0 && !isLoading}}" class="initial-hint">
+    <text class="hint-icon">💡</text>
+    <text class="hint-text">输入关键词搜索面试技巧与经验文章</text>
+  </view>
+</view>

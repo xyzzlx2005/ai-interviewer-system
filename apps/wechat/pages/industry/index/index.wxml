@@ -1,0 +1,384 @@
+<view class="ii-page">
+  <!-- Loading -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- Error -->
+  <view wx:elif="{{error}}" class="error-wrap">
+    <text class="error-icon">⚠️</text>
+    <text class="error-text">数据加载失败</text>
+    <button class="btn btn-primary btn-sm" bindtap="_loadAll">重新加载</button>
+  </view>
+
+  <view wx:else class="ii-content">
+    <!-- ===== Page Header ===== -->
+    <view class="page-header">
+      <view class="page-header-left">
+        <text class="page-badge">行业洞察</text>
+        <text class="page-title">行业数据与发展趋势</text>
+      </view>
+      <button class="btn btn-text btn-sm" bindtap="goCompare">岗位对比</button>
+    </view>
+
+    <!-- ===== Filter Bar (Collapsible) ===== -->
+    <view class="filter-section">
+      <view class="filter-bar {{showFilter ? 'expanded' : ''}}">
+        <view class="filter-main" bindtap="toggleFilter">
+          <text class="filter-summary">{{filterSummary}}</text>
+          <text class="filter-arrow {{showFilter ? 'up' : ''}}">▾</text>
+        </view>
+
+        <view wx:if="{{showFilter}}" class="filter-options">
+          <!-- Industry -->
+          <view class="filter-group">
+            <text class="filter-label">行业</text>
+            <view class="filter-chips">
+              <view wx:for="{{industries}}" wx:key="code" class="filter-chip {{item.code === industryCode ? 'active' : ''}}" bindtap="onSelectIndustry" data-code="{{item.code}}">{{item.name}}</view>
+            </view>
+          </view>
+          <!-- City -->
+          <view class="filter-group">
+            <text class="filter-label">城市</text>
+            <view class="filter-chips">
+              <view wx:for="{{cities}}" wx:key="code" class="filter-chip {{item.code === cityCode ? 'active' : ''}}" bindtap="onSelectCity" data-code="{{item.code}}">{{item.name}}</view>
+            </view>
+          </view>
+          <!-- Experience -->
+          <view class="filter-group">
+            <text class="filter-label">经验</text>
+            <view class="filter-chips">
+              <view wx:for="{{experienceLevels}}" wx:key="code" class="filter-chip {{item.code === experienceLevel ? 'active' : ''}}" bindtap="onSelectExperience" data-code="{{item.code}}">{{item.name}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ===== Tab Bar ===== -->
+    <scroll-view scroll-x class="tab-bar-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="tab-bar">
+        <view wx:for="{{tabs}}" wx:key="key" class="tab-item {{activeTab === item.key ? 'tab-active' : ''}}" bindtap="onSwitchTab" data-key="{{item.key}}">
+          <text>{{item.label}}</text>
+          <view class="tab-indicator" wx:if="{{activeTab === item.key}}"></view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- ================================================================== -->
+    <!-- OVERVIEW TAB -->
+    <!-- ================================================================== -->
+    <view wx:if="{{activeTab === 'overview' && overview}}" class="tab-content">
+      <!-- Stat Cards -->
+      <view class="stat-grid">
+        <view class="stat-card">
+          <text class="stat-card-icon stat-icon-blue">💰</text>
+          <text class="stat-card-label">平均薪资</text>
+          <text class="stat-card-value">{{overview.stats._avg_salary}}</text>
+          <text class="stat-card-change {{overview.stats.salary_yoy >= 0 ? 'up' : 'down'}}">
+            {{overview.stats._salary_yoy}} 同比
+          </text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-card-icon stat-icon-green">👥</text>
+          <text class="stat-card-label">年度需求</text>
+          <text class="stat-card-value">{{overview.stats._total_demand}}</text>
+          <text class="stat-card-change {{overview.stats.demand_yoy >= 0 ? 'up' : 'down'}}">
+            {{overview.stats._demand_yoy}} 同比
+          </text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-card-icon stat-icon-amber">📊</text>
+          <text class="stat-card-label">供需比</text>
+          <text class="stat-card-value">{{overview.stats._demand_ratio}}</text>
+          <text class="stat-card-hint">{{overview.stats.demand_ratio > 1 ? '人才紧缺' : '供大于求'}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-card-icon stat-icon-purple">⚡</text>
+          <text class="stat-card-label">最热门岗位</text>
+          <text class="stat-card-value stat-value-sm">{{overview.stats.hot_position}}</text>
+          <text class="stat-card-hint">最热技能：{{overview.stats.hot_skill}}</text>
+        </view>
+      </view>
+
+      <!-- Salary Trend Mini -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">薪资趋势</text>
+          <text class="section-card-hint">P25/P50(中位数)/P75/P90</text>
+        </view>
+        <view wx:if="{{overview.salary_trend.length > 0}}" class="salary-mini-list">
+          <view wx:for="{{overview.salary_trend}}" wx:key="year" class="salary-mini-row">
+            <text class="salary-mini-year">{{item.year}}</text>
+            <view class="salary-mini-bars">
+              <view class="salary-mini-track">
+                <view class="salary-mini-fill p90" style="width: {{(item.p90 / 100) * 100}}%"></view>
+              </view>
+              <view class="salary-mini-values">
+                <text class="min-val">P50 {{item.p50}}K</text>
+                <text class="max-val">P90 {{item.p90}}K</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Demand Trend Mini -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">需求趋势</text>
+        </view>
+        <view wx:if="{{overview.demand_trend.length > 0}}" class="demand-mini-list">
+          <view wx:for="{{overview.demand_trend}}" wx:key="period" class="demand-mini-row">
+            <text class="demand-mini-period">{{item.period}}</text>
+            <view class="demand-mini-info">
+              <text class="demand-mini-demand">需求 {{item.demand_count}}</text>
+              <text class="demand-mini-supply">供给 {{item.supply_count}}</text>
+              <text class="demand-mini-ratio {{item.demand_ratio > 1 ? 'hot' : 'cold'}}">供需比 {{item._ratio_display}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Hot Positions TOP 5 -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">热门岗位 TOP 5</text>
+          <button class="btn btn-text btn-xs" bindtap="goCompare">查看对比</button>
+        </view>
+        <view wx:if="{{overview.hot_positions.length > 0}}" class="hot-pos-list">
+          <view wx:for="{{overview.hot_positions}}" wx:key="position_code" class="hot-pos-item">
+            <view class="hot-pos-rank {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+            <view class="hot-pos-info">
+              <text class="hot-pos-name">{{item.position_name}}</text>
+              <text class="hot-pos-demand">需求量 {{item._demand_display}}</text>
+            </view>
+            <text class="hot-pos-growth {{item.yoy_growth >= 5 ? 'up' : item.yoy_growth <= -5 ? 'down' : 'flat'}}">
+              {{item._yoy_display}}
+            </text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Hot Skills TOP 10 -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">热门技能 TOP 10</text>
+        </view>
+        <view wx:if="{{overview.top_skills.length > 0}}" class="hot-skill-list">
+          <view wx:for="{{overview.top_skills}}" wx:key="skill_name" class="hot-skill-item">
+            <text class="hot-skill-rank">{{item.rank}}</text>
+            <view class="hot-skill-info">
+              <text class="hot-skill-name">{{item.skill_name}}</text>
+              <view class="hot-skill-bar-track">
+                <view class="hot-skill-bar-fill" style="width: {{item.heat_score}}%"></view>
+              </view>
+            </view>
+            <text class="hot-skill-score">{{item._heat_display}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Data Disclaimer -->
+      <view wx:if="{{overview.data_disclaimer}}" class="data-disclaimer">
+        <text class="disclaimer-text">ℹ️ {{overview.data_disclaimer}}</text>
+      </view>
+    </view>
+
+    <!-- ================================================================== -->
+    <!-- SALARY TREND TAB -->
+    <!-- ================================================================== -->
+    <view wx:elif="{{activeTab === 'salary'}}" class="tab-content">
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">薪资分位趋势</text>
+          <view class="period-selector">
+            <view wx:for="{{experienceLevels}}" wx:key="code" class="period-opt {{item.code === experienceLevel ? 'active' : ''}}" bindtap="onSelectExperience" data-code="{{item.code}}">{{item.name}}</view>
+          </view>
+        </view>
+        <text class="section-desc">展示不同分位的薪资水平变化，P50 为中位数薪资</text>
+
+        <view wx:if="{{salaryTrend && salaryTrend.data}}" class="salary-full-list">
+          <view wx:for="{{salaryTrend.data}}" wx:key="year" class="salary-full-row">
+            <text class="salary-full-year">{{item.year}}</text>
+            <view class="salary-full-bars">
+              <view class="salary-full-track">
+                <view class="sf-bar p25-bar" style="width: {{(item.p25 / 100) * 100}}%"></view>
+                <view class="sf-bar p50-bar" style="width: {{((item.p50 - item.p25) / 100) * 100}}%"></view>
+                <view class="sf-bar p75-bar" style="width: {{((item.p75 - item.p50) / 100) * 100}}%"></view>
+                <view class="sf-bar p90-bar" style="width: {{((item.p90 - item.p75) / 100) * 100}}%"></view>
+              </view>
+              <view class="salary-full-values">
+                <text class="sfv-item">P25 {{item._p25}}</text>
+                <text class="sfv-item sfv-p50">P50 {{item._p50}}</text>
+                <text class="sfv-item">P75 {{item._p75}}</text>
+                <text class="sfv-item">P90 {{item._p90}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">暂无薪资数据</view>
+      </view>
+    </view>
+
+    <!-- ================================================================== -->
+    <!-- DEMAND TREND TAB -->
+    <!-- ================================================================== -->
+    <view wx:elif="{{activeTab === 'demand'}}" class="tab-content">
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">人才供需趋势</text>
+          <view class="period-selector">
+            <view wx:for="{{periodTypes}}" wx:key="code" class="period-opt {{item.code === periodType ? 'active' : ''}}" bindtap="onSelectPeriod" data-code="{{item.code}}">{{item.name}}</view>
+          </view>
+        </view>
+        <text class="section-desc">展示岗位需求量、供给量及供需比变化</text>
+
+        <view wx:if="{{demandTrend && demandTrend.data}}" class="demand-full-list">
+          <view wx:for="{{demandTrend.data}}" wx:key="period" class="demand-full-row">
+            <text class="demand-full-period">{{item.period}}</text>
+            <view class="demand-full-chart">
+              <view class="df-bar-group">
+                <view class="df-bar demand-bar" style="height: {{item._demand_bar_pct}}%">
+                  <text class="df-bar-label" wx:if="{{item.demand_count > 5000}}">{{item.demand_count}}</text>
+                </view>
+                <view class="df-bar supply-bar" style="height: {{item._supply_bar_pct}}%">
+                  <text class="df-bar-label" wx:if="{{item.supply_count > 5000}}">{{item.supply_count}}</text>
+                </view>
+              </view>
+              <view class="demand-full-meta">
+                <text class="df-meta-demand">需求 {{item.demand_count}}</text>
+                <text class="df-meta-supply">供给 {{item.supply_count}}</text>
+                <text class="df-meta-ratio {{item.demand_ratio > 1 ? 'hot' : 'cold'}}">供需比 {{item._ratio_display}}</text>
+                <text class="df-meta-yoy {{item.yoy_growth >= 0 ? 'up' : 'down'}}">同比 {{item._yoy_display}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">暂无需求数据</view>
+      </view>
+    </view>
+
+    <!-- ================================================================== -->
+    <!-- SKILL RANKING TAB -->
+    <!-- ================================================================== -->
+    <view wx:elif="{{activeTab === 'skills'}}" class="tab-content">
+      <!-- Technical Skills -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">技术技能 TOP {{skillRanking ? skillRanking.top_technical_count : 15}}</text>
+        </view>
+        <text class="section-desc">基于岗位需求数据统计的技能热度指数</text>
+        <view wx:if="{{skillRanking && skillRanking.technical_skills}}" class="skill-full-list">
+          <view wx:for="{{skillRanking.technical_skills}}" wx:key="rank" class="skill-full-item">
+            <text class="skill-full-rank {{index < 3 ? 'top' : ''}}">{{item.rank}}</text>
+            <view class="skill-full-info">
+              <text class="skill-full-name">{{item.skill_name}}</text>
+              <view class="skill-full-bar-track">
+                <view class="skill-full-bar-fill" style="width: {{item.heat_score}}%"></view>
+              </view>
+            </view>
+            <view class="skill-full-stats">
+              <text class="skill-full-heat">{{item._heat_display}}</text>
+              <text class="skill-full-yoy {{item.yoy_growth >= 0 ? 'up' : 'down'}}">{{item._yoy_display}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:else class="empty-state">暂无技能排名数据</view>
+      </view>
+
+      <!-- Soft Skills -->
+      <view class="section-card">
+        <view class="section-card-header">
+          <text class="section-card-title">软技能 TOP {{skillRanking ? skillRanking.top_soft_count : 10}}</text>
+        </view>
+        <view wx:if="{{skillRanking && skillRanking.soft_skills}}" class="soft-skill-list">
+          <view wx:for="{{skillRanking.soft_skills}}" wx:key="rank" class="soft-skill-item">
+            <text class="soft-skill-rank">{{item.rank}}</text>
+            <text class="soft-skill-name">{{item.skill_name}}</text>
+            <view class="soft-skill-bar-track">
+              <view class="soft-skill-bar-fill" style="width: {{item.heat_score}}%"></view>
+            </view>
+            <text class="soft-skill-score">{{item._heat_display}}</text>
+          </view>
+        </view>
+        <view wx:else class="empty-state">暂无软技能数据</view>
+      </view>
+    </view>
+
+    <!-- ================================================================== -->
+    <!-- AI ANALYSIS TAB -->
+    <!-- ================================================================== -->
+    <view wx:elif="{{activeTab === 'analysis'}}" class="tab-content">
+      <view class="section-card analysis-card">
+        <view class="analysis-header">
+          <view class="analysis-header-left">
+            <text class="analysis-icon">✨</text>
+            <text class="section-card-title">AI 行业深度分析</text>
+          </view>
+          <button class="btn btn-outline btn-xs" bindtap="onRefreshAnalysis" disabled="{{analysisLoading}}">
+            <text wx:if="{{analysisLoading}}" class="btn-loading-spinner"></text>
+            <text wx:else>重新生成</text>
+          </button>
+        </view>
+
+        <!-- Degraded Banner -->
+        <view wx:if="{{analysis && analysis.is_degraded}}" class="degraded-banner">
+          <text class="degraded-icon">⚠️</text>
+          <view class="degraded-text">
+            <text class="degraded-title">AI 深度分析暂不可用</text>
+            <text class="degraded-desc">当前展示基础行业概览，AI 服务恢复后将自动生成深度分析</text>
+          </view>
+        </view>
+
+        <!-- Loading -->
+        <view wx:if="{{analysisLoading}}" class="analysis-loading">
+          <view class="loading-skeleton" style="width: 40%; height: 32rpx;"></view>
+          <view class="loading-skeleton" style="width: 100%; height: 80rpx;"></view>
+          <view class="loading-skeleton" style="width: 40%; height: 32rpx;"></view>
+          <view class="loading-skeleton" style="width: 100%; height: 96rpx;"></view>
+          <view class="loading-skeleton" style="width: 40%; height: 32rpx;"></view>
+          <view class="loading-skeleton" style="width: 100%; height: 80rpx;"></view>
+          <view class="loading-skeleton" style="width: 40%; height: 32rpx;"></view>
+          <view class="loading-skeleton" style="width: 100%; height: 64rpx;"></view>
+        </view>
+
+        <!-- Analysis Content -->
+        <view wx:elif="{{analysis && analysis.content}}" class="analysis-body">
+          <view class="analysis-section-item">
+            <text class="analysis-section-title analysis-section-blue">📊 一、行业现状</text>
+            <text class="analysis-section-content">{{analysis.content.current_situation}}</text>
+          </view>
+          <view class="analysis-section-item">
+            <text class="analysis-section-title analysis-section-green">📈 二、驱动因素</text>
+            <text class="analysis-section-content">{{analysis.content.driving_factors}}</text>
+          </view>
+          <view class="analysis-section-item">
+            <text class="analysis-section-title analysis-section-purple">✨ 三、未来展望</text>
+            <text class="analysis-section-content">{{analysis.content.future_outlook}}</text>
+          </view>
+          <view class="analysis-section-item">
+            <text class="analysis-section-title analysis-section-amber">⚠️ 四、风险提示</text>
+            <text class="analysis-section-content">{{analysis.content.risk_warning}}</text>
+          </view>
+
+          <!-- Footer -->
+          <view class="analysis-footer">
+            <text class="analysis-time">生成时间：{{analysis.generated_at}}</text>
+            <text class="analysis-source">数据来源：演示数据，仅供参考</text>
+          </view>
+        </view>
+
+        <view wx:elif="{{!analysisLoading && !analysis}}" class="empty-state">
+          加载失败，请点击重新生成
+        </view>
+      </view>
+    </view>
+
+    <!-- Footer -->
+    <view class="footer-actions">
+      <button class="btn btn-outline btn-block" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,28 @@
+.si-page { min-height: 100vh; background: #F9FAFB; }
+.form-section { padding: 24rpx; }
+.form-item { margin-bottom: 24rpx; }
+.form-label { font-size: 28rpx; color: #374151; font-weight: 500; display: block; margin-bottom: 12rpx; }
+.form-tip { font-size: 24rpx; color: #9CA3AF; display: block; margin-top: 4rpx; }
+.option-group { display: flex; gap: 16rpx; flex-wrap: wrap; }
+.option { padding: 12rpx 28rpx; font-size: 26rpx; color: #6B7280; background: #F3F4F6; border-radius: 28rpx; }
+.option.active { color: #6366F1; background: #EEF2FF; font-weight: 500; }
+.card-option-group { display: flex; gap: 16rpx; }
+.card-option { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8rpx; padding: 24rpx 16rpx; background: #fff; border: 2rpx solid #E5E7EB; border-radius: 16rpx; text-align: center; }
+.card-option.active { border-color: #6366F1; background: #EEF2FF; }
+.card-option-title { font-size: 28rpx; font-weight: 600; color: #1F2937; }
+.card-option-desc { font-size: 22rpx; color: #6B7280; }
+.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #E5E7EB; border-top-color: #6366F1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.result-section { padding: 24rpx 24rpx 48rpx; }
+.result-card { overflow: hidden; }
+.result-header-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.result-badges { display: flex; gap: 8rpx; flex-wrap: wrap; }
+.result-badge { font-size: 22rpx; padding: 4rpx 14rpx; border-radius: 8rpx; }
+.ai-badge { background: #EEF2FF; color: #6366F1; }
+.duration-badge { background: #FEF3C7; color: #D97706; }
+.word-badge { background: #F3F4F6; color: #6B7280; }
+.copy-btn { font-size: 26rpx; color: #6366F1; background: #EEF2FF; border: none; border-radius: 8rpx; padding: 8rpx 24rpx; }
+.result-content { background: #F9FAFB; border-radius: 12rpx; padding: 24rpx; }
+.si-content { font-size: 28rpx; color: #374151; line-height: 1.8; white-space: pre-wrap; display: block; }
+.result-actions-bar { margin-top: 16rpx; }
+.section-card { background: #fff; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.04); }

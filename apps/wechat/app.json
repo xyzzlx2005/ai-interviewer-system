@@ -1,0 +1,72 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/interview/select/index",
+    "pages/interview/room/index",
+    "pages/records/interview/index",
+    "pages/records/detail/index",
+    "pages/report/index/index",
+    "pages/resume/index/index",
+    "pages/resume/edit/index",
+    "pages/resume/optimize/index",
+    "pages/resume/cover-letter/index",
+    "pages/resume/self-intro/index",
+    "pages/assessment/home/index",
+    "pages/assessment/play/index",
+    "pages/assessment/result/index",
+    "pages/pathway/index/index",
+    "pages/tips/home/index",
+    "pages/tips/list/index",
+    "pages/tips/search/index",
+    "pages/tips/detail/index",
+    "pages/industry/index/index",
+    "pages/industry/compare/index",
+    "pages/profile/index/index",
+    "pages/profile/settings/index",
+    "pages/login/index/index",
+    "pages/register/index/index",
+    "pages/not-found/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "AI模拟面试",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f9fafb"
+  },
+  "tabBar": {
+    "color": "#6B7280",
+    "selectedColor": "#6366F1",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/interview/select/index",
+        "text": "面试",
+        "iconPath": "assets/icons/interview.png",
+        "selectedIconPath": "assets/icons/interview-active.png"
+      },
+      {
+        "pagePath": "pages/records/interview/index",
+        "text": "记录",
+        "iconPath": "assets/icons/record.png",
+        "selectedIconPath": "assets/icons/record-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index/index",
+        "text": "我的",
+        "iconPath": "assets/icons/profile.png",
+        "selectedIconPath": "assets/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

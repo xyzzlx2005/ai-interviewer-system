@@ -1,0 +1,18 @@
+.digital-human { display: flex; flex-direction: column; align-items: center; padding: 20rpx 0; gap: 16rpx; }
+.avatar-container { position: relative; width: 160rpx; height: 160rpx; display: flex; align-items: center; justify-content: center; }
+.avatar-ring { position: absolute; width: 160rpx; height: 160rpx; border-radius: 50%; border: 4rpx solid #E5E7EB; transition: all 0.3s; }
+.avatar-ring.pulse { border-color: #6366F1; box-shadow: 0 0 40rpx rgba(99,102,241,0.3); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.7; } }
+.avatar-wrapper { width: 120rpx; height: 120rpx; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+.avatar-emoji { font-size: 56rpx; }
+.status-indicator { display: flex; align-items: center; gap: 8rpx; }
+.status-dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #D1D5DB; }
+.status-dot.listening { background: #10B981; animation: blink 1s infinite; }
+.status-dot.thinking { background: #F59E0B; animation: blink 0.5s infinite; }
+.status-dot.speaking { background: #6366F1; animation: blink 0.8s infinite; }
+.status-dot.ended { background: #D1D5DB; }
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.status-text { font-size: 24rpx; color: #6B7280; }
+.wave-container { display: flex; align-items: flex-end; gap: 4rpx; height: 32rpx; }
+.wave-bar { width: 6rpx; background: linear-gradient(to top, #667eea, #764ba2); border-radius: 3rpx; animation: wave 1.2s ease-in-out infinite; }
+@keyframes wave { 0%,100% { height: 8rpx; } 50% { height: 28rpx; } }

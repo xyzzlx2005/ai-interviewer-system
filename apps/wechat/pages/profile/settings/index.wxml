@@ -1,0 +1,28 @@
+<view class="settings-page">
+  <view class="settings-section">
+    <view class="settings-item">
+      <text class="settings-label">语音播报</text>
+      <switch checked="{{ttsEnabled}}" bindchange="toggleTts" color="#6366F1" />
+    </view>
+    <view class="settings-item">
+      <text class="settings-label">震动反馈</text>
+      <switch checked="{{vibrateEnabled}}" bindchange="toggleVibrate" color="#6366F1" />
+    </view>
+  </view>
+  <view class="settings-section">
+    <view class="settings-item" bindtap="clearCache">
+      <text class="settings-label">清除缓存</text>
+      <text class="settings-value">点击清除</text>
+    </view>
+    <view class="settings-item">
+      <text class="settings-label">缓存大小</text>
+      <text class="settings-value">{{cacheSize}}</text>
+    </view>
+  </view>
+  <view class="settings-section">
+    <view class="settings-item" bindtap="about">
+      <text class="settings-label">关于</text>
+      <text class="settings-value">v1.0.0</text>
+    </view>
+  </view>
+</view>

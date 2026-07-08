@@ -1,0 +1,43 @@
+<view class="si-page">
+  <block wx:if="{{!result}}">
+    <view class="form-section">
+      <view class="form-item">
+        <text class="form-label">目标岗位（可选）</text>
+        <view wx:if="{{positions.length}}" class="option-group">
+          <view wx:for="{{positions}}" wx:key="id" class="option {{selectedPositionId === item.id ? 'active' : ''}}" bindtap="selectPosition" data-id="{{item.id}}">{{item.title}}</view>
+        </view>
+        <text wx:else class="form-tip">暂无可选岗位</text>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">时长选择</text>
+        <view class="card-option-group">
+          <view wx:for="{{durations}}" wx:key="key" class="card-option {{selectedDuration === item.key ? 'active' : ''}}" bindtap="selectDuration" data-key="{{item.key}}">
+            <text class="card-option-title">{{item.label}}</text>
+            <text class="card-option-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+
+      <button class="btn btn-primary btn-block" bindtap="generate" wx:if="{{!generating}}">生成自我介绍稿</button>
+      <view wx:else class="flex-center" style="padding:40rpx 0;"><view class="loading-spinner"></view><text class="text-muted mt-sm">AI 生成中，请稍候...</text></view>
+    </view>
+  </block>
+
+  <view wx:if="{{result}}" class="result-section">
+    <view class="section-card result-card">
+      <view class="result-header-bar">
+        <view class="result-badges">
+          <text wx:if="{{result.is_ai_generated}}" class="result-badge ai-badge">AI 生成</text>
+          <text class="result-badge duration-badge">{{getDurationLabel(selectedDuration)}}</text>
+          <text class="result-badge word-badge">约 {{estimatedWords}} 字</text>
+        </view>
+        <button class="copy-btn" bindtap="copyContent">复制</button>
+      </view>
+      <view class="result-content"><text class="si-content">{{result.content || JSON.stringify(result)}}</text></view>
+    </view>
+    <view class="result-actions-bar">
+      <button class="btn btn-outline btn-block" bindtap="resetResult">重新生成</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,302 @@
+<view class="pathway-page">
+
+  <!-- ====== Loading ====== -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- ====== Main ====== -->
+  <view wx:else class="pathway-content">
+
+    <!-- ====== Hero ====== -->
+    <view class="hero-section">
+      <view class="hero-badge"><text class="hero-badge-dot"></text>CAREER PATHWAY SYSTEM</view>
+      <text class="hero-title">职业发展路径图</text>
+      <text class="hero-subtitle">规划你的职业成长路线，系统化提升专业技能</text>
+      <view class="hero-stats">
+        <view class="hero-stat"><text class="hero-stat-num">{{pathways.length}}</text><text class="hero-stat-label">发展路径</text></view>
+        <view class="hero-stat"><text class="hero-stat-num hero-stat-num-accent">{{pathwayProgress ? progressPercent : 0}}%</text><text class="hero-stat-label">整体进度</text></view>
+      </view>
+    </view>
+
+    <!-- ====== Path Selector ====== -->
+    <view class="section">
+      <view class="section-header"><view class="section-bar"></view><text class="section-title">选择发展路径</text></view>
+      <scroll-view scroll-x class="path-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="path-scroll-inner">
+          <view wx:for="{{pathways}}" wx:key="pathway_id" class="path-card {{selectedId === item.position_id ? 'active' : ''}}" bindtap="selectPathway" data-id="{{item.position_id}}">
+            <view class="path-card-header">
+              <text class="path-card-title">{{item.position_title}}</text>
+              <text class="path-card-diff">{{item.difficulty}}</text>
+            </view>
+            <text class="path-card-desc">{{item.description}}</text>
+            <view class="path-card-stats">
+              <text class="path-stat">{{item.total_phases}} 阶段</text>
+              <text class="path-stat-divider">·</text>
+              <text class="path-stat">{{item.total_nodes}} 节点</text>
+              <text class="path-stat-divider">·</text>
+              <text class="path-stat">{{item.total_skills}} 技能</text>
+            </view>
+          </view>
+          <view wx:if="{{pathways.length === 0}}" class="path-empty"><text>暂无可选路径</text></view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- ====== Detail Content (selected) ====== -->
+    <block wx:if="{{selectedId && !pathwayLoading}}">
+
+      <!-- ====== Progress Dashboard ====== -->
+      <view class="section" wx:if="{{skillSummary || pathwayProgress}}">
+        <view class="section-header"><view class="section-bar accent"></view><text class="section-title">学习进度</text></view>
+        <view class="dashboard-grid">
+          <view class="dash-card">
+            <text class="dash-label">路径进度</text>
+            <text class="dash-value">{{progressPercent}}%</text>
+            <view class="dash-track"><view class="dash-fill" style="width:{{progressPercent}}%"></view></view>
+          </view>
+          <view class="dash-card">
+            <text class="dash-label">技能掌握</text>
+            <text class="dash-value dash-value-green">{{skillSummary ? skillSummary.mastered : 0}}<text class="dash-value-sm">/{{skillSummary ? skillSummary.total_skills : 0}}</text></text>
+            <view class="dash-track"><view class="dash-fill green" style="width:{{skillSummary ? skillSummary.overall_progress : 0}}%"></view></view>
+          </view>
+          <view class="dash-card">
+            <text class="dash-label">学习中</text>
+            <text class="dash-value dash-value-amber">{{skillSummary ? skillSummary.learning : 0}}</text>
+            <text class="dash-hint">个技能正在学习</text>
+          </view>
+          <view class="dash-card">
+            <text class="dash-label">当前阶段</text>
+            <text class="dash-value dash-value-lg">PHASE {{pathwayProgress ? (pathwayProgress.current_phase + 1) : 1}}</text>
+            <text class="dash-hint">共 {{pathwayProgress ? pathwayProgress.total_nodes : 0}} 个节点</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- ====== AI Bar ====== -->
+      <view class="ai-bar">
+        <view class="ai-bar-left">
+          <text class="ai-bar-title">{{selectedPathway ? (selectedPathway.position_title || selectedPathway.title) : ''}} 发展路径</text>
+          <text wx:if="{{isDegraded}}" class="degraded-badge">基础模式</text>
+        </view>
+        <button class="ai-btn {{aiGenerating ? 'generating' : ''}}" bindtap="showPersonalize" disabled="{{aiGenerating}}">
+          <text wx:if="{{!aiGenerating}}">✨ AI 个性化建议</text>
+          <text wx:if="{{aiGenerating}}">⏳ 生成中...</text>
+        </button>
+      </view>
+
+      <!-- ====== Tab Switcher ====== -->
+      <view class="tab-bar">
+        <view class="tab-item {{activeTab === 'map' ? 'active' : ''}}" bindtap="switchTab" data-tab="map">职业路径图</view>
+        <view class="tab-item {{activeTab === 'skills' ? 'active' : ''}}" bindtap="switchTab" data-tab="skills">技能路线图</view>
+      </view>
+
+      <!-- ====== Tab: Pathway Map ====== -->
+      <view wx:if="{{activeTab === 'map'}}" class="tab-content">
+        <view wx:if="{{phases.length === 0 && nodes.length === 0}}" class="empty-hint"><text>暂无路径数据</text></view>
+        <scroll-view scroll-x class="map-scroll" enhanced show-scrollbar="{{false}}" wx:else>
+          <view class="map-container">
+            <view wx:for="{{phases}}" wx:key="index" class="phase-column">
+              <view class="phase-col-header">
+                <text class="phase-col-name">{{item.name}}</text>
+                <text class="phase-col-duration">{{item.duration || ''}}</text>
+              </view>
+              <view class="phase-col-body">
+                <view wx:for="{{item.milestones || []}}" wx:for-index="mIdx" wx:key="*this" class="phase-milestone" wx:if="{{mIdx < 3}}">
+                  <text class="milestone-dot"></text>
+                  <text class="milestone-text">{{item}}</text>
+                </view>
+              </view>
+              <!-- Nodes for this phase -->
+              <view class="phase-nodes">
+                <view wx:for="{{item.phaseNodes}}" wx:key="id"
+                  class="map-node {{item.is_completed ? 'completed' : ''}} {{item.is_current ? 'current' : ''}}"
+                  bindtap="onNodeTap" data-id="{{item.id}}">
+                  <text class="map-node-title">{{item.title}}</text>
+                  <text class="map-node-desc">{{item.description}}</text>
+                  <view class="map-node-badges">
+                    <text wx:if="{{item.is_completed}}" class="node-badge done">已掌握</text>
+                    <text wx:if="{{item.is_current}}" class="node-badge active">进行中</text>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- ====== Tab: Skill Tree ====== -->
+      <view wx:elif="{{activeTab === 'skills'}}" class="tab-content">
+        <view wx:if="{{flatSkills.length === 0}}" class="empty-hint"><text>暂无技能数据</text></view>
+        <scroll-view scroll-y class="skill-scroll" wx:else>
+          <view class="skill-tree">
+            <view wx:for="{{flatSkills}}" wx:key="id" class="skill-node" style="padding-left: {{item.depth * 32 + 16}}rpx">
+              <view class="skill-node-inner" bindtap="onSkillTap" data-id="{{item.id}}">
+                <view class="skill-indent-line" wx:if="{{item.depth > 0}}"></view>
+                <view class="skill-status-dot" style="background:{{item.status === 'mastered' ? '#10B981' : item.status === 'learning' ? '#6366F1' : '#D1D5DB'}}"></view>
+                <view class="skill-node-body">
+                  <view class="skill-node-top">
+                    <text class="skill-node-name">{{item.name}}</text>
+                    <text wx:if="{{item.is_priority}}" class="skill-priority">推荐</text>
+                    <text wx:if="{{item.hasChildren}}" class="skill-expand" catchtap="toggleSkillExpand" data-id="{{item.id}}">{{item.collapsed ? '▶' : '▼'}}</text>
+                  </view>
+                  <view class="skill-node-meta">
+                    <text class="skill-node-status" style="color:{{item.status === 'mastered' ? '#10B981' : item.status === 'learning' ? '#6366F1' : '#9CA3AF'}}">
+                      {{STATUS_LABEL[item.status] || '未开始'}}
+                    </text>
+                    <view class="skill-progress-mini"><view class="skill-progress-mini-fill" style="width:{{item.progress}}%"></view></view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <!-- ====== AI Advice Card ====== -->
+      <view class="advice-card" wx:if="{{advice && advice.advice_list && advice.advice_list.length > 0}}">
+        <view class="advice-card-hd">
+          <text class="advice-card-title">💡 AI 职业建议</text>
+          <text wx:if="{{advice._formattedDate}}" class="advice-card-date">{{advice._formattedDate}}</text>
+        </view>
+        <view class="advice-card-body">
+          <view wx:for="{{advice.advice_list}}" wx:for-index="aIdx" wx:key="id" class="advice-item">
+            <view class="advice-item-num">{{aIdx + 1}}</view>
+            <view class="advice-item-body">
+              <text class="advice-item-title">{{item.title}}</text>
+              <text class="advice-item-content">{{item.content}}</text>
+              <text wx:if="{{item.action_plan}}" class="advice-item-action">{{item.action_plan}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- ====== Degraded Banner ====== -->
+      <view class="degraded-banner" wx:if="{{isDegraded}}">
+        <view class="degraded-icon">⚠</view>
+        <view class="degraded-body">
+          <text class="degraded-title">AI 个性化分析暂不可用</text>
+          <text class="degraded-desc">当前展示的是标准路径模板。AI 服务恢复后可获取个性化学习建议。</text>
+        </view>
+      </view>
+
+    </block>
+
+    <!-- ====== Loading Placeholder for detail ====== -->
+    <view wx:elif="{{pathwayLoading}}" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载路径详情...</text>
+    </view>
+
+  </view>
+
+  <!-- ====== Detail Bottom Sheet ====== -->
+  <view class="sheet-mask {{detailItem ? 'sheet-show' : ''}}" bindtap="clearDetail"></view>
+  <view class="detail-sheet {{detailItem ? 'sheet-show' : ''}}">
+    <view class="sheet-handle"></view>
+    <view wx:if="{{!detailItem}}" class="sheet-empty"><text>点击节点查看详情</text></view>
+
+    <!-- Node Detail -->
+    <block wx:elif="{{detailItem.type === 'node'}}">
+      <view class="sheet-header">
+        <text class="sheet-title">{{detailItem.data.title}}</text>
+        <view class="sheet-badges">
+          <text wx:if="{{detailItem.data.is_completed}}" class="node-badge done">已掌握</text>
+          <text wx:if="{{detailItem.data.is_current}}" class="node-badge active">进行中</text>
+        </view>
+      </view>
+      <scroll-view scroll-y class="sheet-body">
+        <text class="sheet-desc">{{detailItem.data.description}}</text>
+        <view wx:if="{{detailItem.data.core_tasks && detailItem.data.core_tasks.length}}" class="sheet-block">
+          <text class="sheet-block-title">核心任务</text>
+          <view wx:for="{{detailItem.data.core_tasks}}" wx:for-index="tIdx" wx:key="*this" class="sheet-list-item">• {{item}}</view>
+        </view>
+        <view wx:if="{{detailItem.data.milestones && detailItem.data.milestones.length}}" class="sheet-block">
+          <text class="sheet-block-title">里程碑</text>
+          <view wx:for="{{detailItem.data.milestones}}" wx:for-index="mIdx" wx:key="*this" class="sheet-list-item sheet-milestone">✓ {{item}}</view>
+        </view>
+        <view wx:if="{{detailItem.data.mastery_criteria}}" class="sheet-block sheet-mastery">
+          <text class="sheet-block-title">掌握标准</text>
+          <text class="sheet-mastery-text">{{detailItem.data.mastery_criteria}}</text>
+        </view>
+        <view wx:if="{{detailItem.data.resources && detailItem.data.resources.length}}" class="sheet-block">
+          <text class="sheet-block-title">推荐资源</text>
+          <view wx:for="{{detailItem.data.resources}}" wx:key="*this" class="resource-item">
+            <text class="resource-name">{{item.name || item.title}}</text>
+            <text class="resource-desc">{{item.description || ''}}</text>
+            <text class="resource-type">{{item.type || '文档'}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </block>
+
+    <!-- Skill Detail -->
+    <block wx:elif="{{detailItem.type === 'skill'}}">
+      <view class="sheet-header">
+        <text class="sheet-title">{{detailItem.data.name}}</text>
+        <text class="skill-badge" style="color:{{detailItem.data.status === 'mastered' ? '#10B981' : detailItem.data.status === 'learning' ? '#F59E0B' : '#6366F1'}}">
+          {{STATUS_LABEL[detailItem.data.status] || '未开始'}}
+        </text>
+      </view>
+      <scroll-view scroll-y class="sheet-body">
+        <view class="skill-progress-bar">
+          <view class="skill-progress-fill" style="width:{{detailItem.data.progress}}%"></view>
+        </view>
+        <text class="sheet-desc">{{detailItem.data.description}}</text>
+        <view wx:if="{{detailItem.data.learning_goal}}" class="sheet-block sheet-goal">
+          <text class="sheet-block-title">学习目标</text>
+          <text>{{detailItem.data.learning_goal}}</text>
+        </view>
+        <view wx:if="{{detailItem.data.mastery_criteria}}" class="sheet-block sheet-mastery">
+          <text class="sheet-block-title">掌握标准</text>
+          <text class="sheet-mastery-text">{{detailItem.data.mastery_criteria}}</text>
+        </view>
+        <view wx:if="{{detailItem.data.resources && detailItem.data.resources.length}}" class="sheet-block">
+          <text class="sheet-block-title">学习资源</text>
+          <view wx:for="{{detailItem.data.resources}}" wx:key="*this" class="resource-item">
+            <text class="resource-name">{{item.name || item.title}}</text>
+            <text class="resource-desc">{{item.description || ''}}</text>
+            <text class="resource-type">{{item.type || '文档'}}</text>
+          </view>
+        </view>
+        <!-- Status update buttons (matching Web: 3 direct buttons) -->
+        <view class="status-btn-group">
+          <view class="status-btn {{detailItem.data.status === 'not_started' ? 'active' : ''}}" catchtap="onSkillStatusUpdate" data-id="{{detailItem.data.id}}" data-status="not_started" wx:if="{{!updatingSkill}}">未开始</view>
+          <view class="status-btn learn {{detailItem.data.status === 'learning' ? 'active' : ''}}" catchtap="onSkillStatusUpdate" data-id="{{detailItem.data.id}}" data-status="learning" wx:if="{{!updatingSkill}}">学习中</view>
+          <view class="status-btn mastered {{detailItem.data.status === 'mastered' ? 'active' : ''}}" catchtap="onSkillStatusUpdate" data-id="{{detailItem.data.id}}" data-status="mastered" wx:if="{{!updatingSkill}}">已掌握</view>
+          <view wx:if="{{updatingSkill}}" class="status-btn disabled">更新中...</view>
+        </view>
+      </scroll-view>
+    </block>
+  </view>
+
+  <!-- ====== Personalize Modal ====== -->
+  <view class="modal-mask {{showPersonalizeForm ? 'modal-show' : ''}}" bindtap="hidePersonalize"></view>
+  <view class="modal-sheet {{showPersonalizeForm ? 'modal-show' : ''}}">
+    <view class="modal-header">
+      <text class="modal-title">个性化设置</text>
+      <text class="modal-close" bindtap="hidePersonalize">✕</text>
+    </view>
+    <view class="modal-body">
+      <view class="form-group">
+        <text class="form-label">目标职位 <text class="required">*</text></text>
+        <input class="form-input" placeholder="例如：高级前端工程师" value="{{formData.targetPosition}}" bindinput="onFormInput" data-field="targetPosition" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">当前经验</text>
+        <input class="form-input" placeholder="例如：3年前端开发经验" value="{{formData.experience}}" bindinput="onFormInput" data-field="experience" />
+      </view>
+      <view class="form-group">
+        <text class="form-label">学习目标</text>
+        <textarea class="form-textarea" placeholder="描述你的学习目标和期望..." value="{{formData.goals}}" bindinput="onFormInput" data-field="goals"></textarea>
+      </view>
+    </view>
+    <view class="modal-footer">
+      <button class="submit-btn {{personalizing ? 'disabled' : ''}}" bindtap="submitPersonalize" disabled="{{personalizing}}">
+        {{personalizing ? '提交中...' : '确认提交'}}
+      </button>
+    </view>
+  </view>
+
+</view>

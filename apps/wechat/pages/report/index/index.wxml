@@ -1,0 +1,235 @@
+<view class="rp-page">
+
+  <!-- ============ LOADING ============ -->
+  <view wx:if="{{pageState === 'loading'}}" class="state-wrap">
+    <view class="loading-spinner"></view>
+    <text class="state-text">加载报告中...</text>
+  </view>
+
+  <!-- ============ GENERATING ============ -->
+  <view wx:elif="{{pageState === 'generating'}}" class="state-wrap">
+    <view class="gen-spinner-wrap">
+      <view class="gen-spinner"></view>
+    </view>
+    <text class="state-title">评估报告生成中</text>
+    <text class="state-text">{{generatingMessage}}</text>
+    <text wx:if="{{estimatedTime}}" class="state-sub">预计剩余时间：约 {{estimatedTime}} 秒</text>
+    <button class="btn btn-ghost btn-sm back-top-btn" bindtap="goBack">返回</button>
+  </view>
+
+  <!-- ============ ERROR ============ -->
+  <view wx:elif="{{pageState === 'error'}}" class="state-wrap">
+    <view class="error-icon-wrap">
+      <text class="error-icon">!</text>
+    </view>
+    <text class="state-title">加载报告失败</text>
+    <text class="state-text">{{errorMessage}}</text>
+    <view class="error-actions">
+      <button class="btn btn-outline btn-sm" bindtap="goHistory">返回面试记录</button>
+      <button class="btn btn-primary btn-sm" bindtap="onRetry">重试</button>
+    </view>
+    <button class="btn btn-ghost btn-sm back-top-btn" bindtap="goBack">返回</button>
+  </view>
+
+  <!-- ============ READY ============ -->
+  <view wx:elif="{{pageState === 'ready'}}" class="rp-content">
+
+    <!-- Top Bar -->
+    <view class="top-bar">
+      <view class="top-bar-left" bindtap="goBack">
+        <text class="back-arrow">‹</text>
+        <text class="back-text">返回</text>
+      </view>
+      <button class="btn btn-outline btn-sm regenerate-top-btn" bindtap="onRegenerate" disabled="{{isRegenerating}}">
+        <text wx:if="{{isRegenerating}}" class="regenerating-icon">⟳</text>
+        <text wx:else>⟳</text>
+        <text> 重新生成</text>
+      </button>
+    </view>
+
+    <!-- ====== DEGRADED WARNING ====== -->
+    <view wx:if="{{isDegraded}}" class="degraded-banner">
+      <text class="degraded-icon">⚠</text>
+      <view class="degraded-body">
+        <text class="degraded-title">AI 深度分析暂不可用</text>
+        <text class="degraded-desc">当前展示的是基础评估报告（基于评分公式计算）。AI 服务恢复后可重新生成获取完整深度分析。</text>
+      </view>
+    </view>
+
+    <!-- ====== MAIN CARD ====== -->
+    <view class="main-card">
+      <!-- Color accent bar -->
+      <view class="accent-bar {{scoreLevel.label === '优秀' ? 'accent-success' : scoreLevel.label === '良好' ? 'accent-warning' : 'accent-danger'}}"></view>
+
+      <view class="card-inner">
+
+        <!-- Total Score -->
+        <view class="score-section">
+          <view class="score-ring-outer {{scoreLevel.label === '优秀' ? 'ring-success' : scoreLevel.label === '良好' ? 'ring-warning' : 'ring-danger'}}">
+            <view class="score-ring-inner">
+              <text class="score-number" style="color: {{scoreLevel.textColor}};">{{totalScore}}</text>
+              <text class="score-unit">/100</text>
+            </view>
+          </view>
+          <view class="score-badge" style="background: {{scoreLevel.bg}};">
+            <text class="score-badge-text" style="color: {{scoreLevel.color}};">{{scoreLevel.label}}</text>
+          </view>
+        </view>
+
+        <!-- Overall Summary -->
+        <view wx:if="{{summary}}" class="section">
+          <text class="section-title">总体评价</text>
+          <view class="summary-box">
+            <text class="summary-text">{{summary}}</text>
+          </view>
+        </view>
+
+        <!-- Radar Chart + Strengths/Weaknesses -->
+        <view class="section">
+          <view class="radar-area" wx:if="{{dimensions.length > 0}}">
+            <text class="section-title">五维能力图谱</text>
+            <view class="radar-chart-wrap">
+              <canvas type="2d" id="radarCanvas" class="radar-canvas"></canvas>
+            </view>
+          </view>
+
+          <view class="sw-area">
+            <!-- Strengths -->
+            <view wx:if="{{strengths.length > 0}}" class="sw-card sw-strengths">
+              <view class="sw-header">
+                <text class="sw-icon">↑</text>
+                <text class="sw-header-text">核心优势</text>
+              </view>
+              <view class="sw-list">
+                <view wx:for="{{strengths}}" wx:key="index" class="sw-item">
+                  <text class="sw-num sw-num-green">{{index + 1}}</text>
+                  <text class="sw-text">{{item}}</text>
+                </view>
+              </view>
+            </view>
+
+            <!-- Weaknesses -->
+            <view wx:if="{{weaknesses.length > 0}}" class="sw-card sw-weaknesses">
+              <view class="sw-header">
+                <text class="sw-icon sw-icon-amber">↓</text>
+                <text class="sw-header-text sw-header-amber">待提升方向</text>
+              </view>
+              <view class="sw-list">
+                <view wx:for="{{weaknesses}}" wx:key="index" class="sw-item">
+                  <text class="sw-num sw-num-amber">{{index + 1}}</text>
+                  <text class="sw-text">{{item}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Dimension Score Bars -->
+        <view wx:if="{{dimensions.length > 0}}" class="section">
+          <text class="section-title">维度评分详情</text>
+          <view class="dim-list">
+            <view wx:for="{{dimensions}}" wx:key="key" class="dim-item">
+              <view class="dim-head">
+                <text class="dim-label">{{item.label}}</text>
+                <text class="dim-score" style="color: {{item.color}};">{{item.score}}</text>
+              </view>
+              <view class="dim-bar-track">
+                <view class="dim-bar-fill" style="width: {{item.score}}%; background: linear-gradient(90deg, {{item.gradFrom}}, {{item.gradTo}});"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Question Reviews -->
+        <view wx:if="{{questionReviews.length > 0}}" class="section">
+          <view class="section-title-row">
+            <text class="section-title">逐题点评</text>
+            <text class="section-badge">共 {{questionReviews.length}} 题</text>
+          </view>
+          <view class="q-list">
+            <view wx:for="{{questionReviews}}" wx:key="question_id" class="q-card" data-index="{{index}}">
+              <!-- Header -->
+              <view class="q-header" bindtap="toggleQuestion" data-index="{{index}}">
+                <text class="q-number">{{index + 1}}</text>
+                <view class="q-info">
+                  <text class="q-text">{{item.question_text}}</text>
+                  <view class="q-meta-row">
+                    <text class="q-type-badge">{{item.question_type}}</text>
+                  </view>
+                </view>
+                <view class="q-score-badge {{item.score >= 70 ? 'q-score-green' : item.score >= 60 ? 'q-score-amber' : 'q-score-red'}}">
+                  <text>{{item.score}} 分</text>
+                </view>
+                <text class="q-expand-icon {{expandedQuestions.indexOf(index) > -1 ? 'q-expanded' : ''}}">›</text>
+              </view>
+
+              <!-- Body (expanded) -->
+              <view wx:if="{{expandedQuestions.indexOf(index) > -1}}" class="q-body">
+                <view class="q-body-section">
+                  <text class="q-body-label">你的回答</text>
+                  <text class="q-body-text">{{item.user_answer}}</text>
+                </view>
+                <view wx:if="{{item.highlights.length > 0}}" class="q-body-section">
+                  <text class="q-body-label q-body-label-green">回答亮点</text>
+                  <view class="q-body-list">
+                    <view wx:for="{{item.highlights}}" wx:key="index" class="q-body-li">
+                      <text class="q-bullet q-bullet-green"></text>
+                      <text class="q-li-text">{{item}}</text>
+                    </view>
+                  </view>
+                </view>
+                <view wx:if="{{item.improvements.length > 0}}" class="q-body-section">
+                  <text class="q-body-label q-body-label-amber">改进建议</text>
+                  <view class="q-body-list">
+                    <view wx:for="{{item.improvements}}" wx:key="index" class="q-body-li">
+                      <text class="q-bullet q-bullet-amber"></text>
+                      <text class="q-li-text">{{item}}</text>
+                    </view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Improvement Tips -->
+        <view wx:if="{{improvementTips.length > 0}}" class="section">
+          <text class="section-title">个性化改进建议</text>
+          <view class="tip-list">
+            <view wx:for="{{improvementTips}}" wx:key="index" class="tip-card">
+              <view class="tip-header">
+                <text class="tip-num">{{index + 1}}</text>
+                <text class="tip-title">{{item.title}}</text>
+              </view>
+              <text class="tip-content">{{item.content}}</text>
+              <view wx:if="{{item.practice_method || item.expected_effect}}" class="tip-meta">
+                <view wx:if="{{item.practice_method}}" class="tip-meta-row">
+                  <text class="tip-meta-label">练习方法：</text>
+                  <text class="tip-meta-value">{{item.practice_method}}</text>
+                </view>
+                <view wx:if="{{item.expected_effect}}" class="tip-meta-row">
+                  <text class="tip-meta-label">预期效果：</text>
+                  <text class="tip-meta-value">{{item.expected_effect}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- Footer Timestamp -->
+        <view wx:if="{{formattedDate}}" class="report-footer">
+          <text class="footer-text">报告生成时间：{{formattedDate}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Bottom Actions -->
+    <view class="bottom-actions">
+      <button class="btn btn-outline btn-block" bindtap="onRegenerate" disabled="{{isRegenerating}}">
+        <text wx:if="{{isRegenerating}}">重新生成中...</text>
+        <text wx:else>重新生成报告</text>
+      </button>
+      <button class="btn btn-primary btn-block" bindtap="goBack">返回</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="ap-page">
+  <view wx:if="{{isLoading}}" class="flex-center" style="height:100vh;"><view class="loading-spinner"></view></view>
+  <view wx:else class="ap-content">
+    <view class="ap-header">
+      <text class="ap-progress">{{currentIndex + 1}} / {{questions.length}}</text>
+      <view class="ap-progress-bar"><view class="ap-progress-fill" style="width: {{((currentIndex + 1) / questions.length) * 100}}%"></view></view>
+    </view>
+    <scroll-view scroll-y class="ap-questions">
+      <view wx:for="{{questions}}" wx:key="index" class="q-item {{index === currentIndex ? 'active' : ''}}">
+        <text class="q-text">{{item.question}}</text>
+        <view class="q-options">
+          <view wx:for="{{item.options}}" wx:for-item="opt" wx:key="*this" class="q-option {{selectedAnswers[index] === opt ? 'selected' : ''}}" bindtap="selectOption" data-q="{{index}}" data-opt="{{opt}}">{{opt}}</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="ap-footer">
+      <button class="btn btn-outline btn-sm" bindtap="prevQuestion" wx:if="{{currentIndex > 0}}">上一题</button>
+      <button class="btn btn-primary btn-sm" bindtap="nextQuestion">{{currentIndex < questions.length - 1 ? '下一题' : '提交'}}</button>
+    </view>
+  </view>
+</view>

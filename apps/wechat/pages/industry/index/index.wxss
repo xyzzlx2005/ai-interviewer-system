@@ -1,0 +1,211 @@
+.ii-page { min-height: 100vh; background: #F9FAFB; }
+.loading-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 16rpx; }
+.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #E5E7EB; border-top-color: #6366F1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.loading-text { font-size: 26rpx; color: #6B7280; }
+.error-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 16rpx; }
+.error-icon { font-size: 64rpx; }
+.error-text { font-size: 28rpx; color: #6B7280; }
+.ii-content { padding: 24rpx; padding-bottom: 48rpx; }
+
+/* ===== Page Header ===== */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24rpx; }
+.page-header-left { flex: 1; }
+.page-badge { display: inline-block; font-size: 22rpx; color: #6366F1; background: #EEF2FF; padding: 4rpx 16rpx; border-radius: 20rpx; margin-bottom: 8rpx; }
+.page-title { font-size: 34rpx; font-weight: 700; color: #111827; display: block; line-height: 1.3; }
+
+/* ===== Filter Section ===== */
+.filter-section { margin-bottom: 20rpx; }
+.filter-bar { background: #fff; border-radius: 16rpx; overflow: hidden; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.filter-main { display: flex; justify-content: space-between; align-items: center; padding: 20rpx 24rpx; }
+.filter-summary { font-size: 26rpx; color: #374151; font-weight: 500; }
+.filter-arrow { font-size: 24rpx; color: #9CA3AF; transition: transform 0.2s; }
+.filter-arrow.up { transform: rotate(180deg); }
+.filter-options { padding: 0 24rpx 20rpx; border-top: 2rpx solid #F3F4F6; }
+.filter-group { margin-top: 16rpx; }
+.filter-label { font-size: 24rpx; color: #6B7280; display: block; margin-bottom: 10rpx; }
+.filter-chips { display: flex; gap: 12rpx; flex-wrap: wrap; }
+.filter-chip { font-size: 24rpx; color: #6B7280; background: #F3F4F6; padding: 8rpx 24rpx; border-radius: 24rpx; }
+.filter-chip.active { color: #6366F1; background: #EEF2FF; font-weight: 500; }
+.filter-chip:active { opacity: 0.7; }
+
+/* ===== Tab Bar ===== */
+.tab-bar-scroll { margin-bottom: 20rpx; }
+.tab-bar { display: flex; background: #fff; border-radius: 16rpx; padding: 8rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); white-space: nowrap; }
+.tab-item { display: inline-flex; flex-direction: column; align-items: center; padding: 16rpx 28rpx; font-size: 26rpx; color: #6B7280; position: relative; border-radius: 12rpx; }
+.tab-item.tab-active { color: #6366F1; font-weight: 600; background: #EEF2FF; }
+.tab-indicator { position: absolute; bottom: 4rpx; left: 50%; transform: translateX(-50%); width: 40rpx; height: 4rpx; background: #6366F1; border-radius: 2rpx; }
+
+/* ===== Tab Content ===== */
+.tab-content { margin-bottom: 24rpx; }
+
+/* ===== Stat Cards ===== */
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx; margin-bottom: 20rpx; }
+.stat-card { background: #fff; border-radius: 16rpx; padding: 20rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.stat-card-icon { font-size: 32rpx; display: block; margin-bottom: 8rpx; }
+.stat-card-label { font-size: 22rpx; color: #9CA3AF; display: block; margin-bottom: 4rpx; }
+.stat-card-value { font-size: 40rpx; font-weight: 700; color: #111827; display: block; line-height: 1.2; }
+.stat-value-sm { font-size: 30rpx; }
+.stat-card-change { font-size: 22rpx; margin-top: 6rpx; display: block; }
+.stat-card-change.up { color: #059669; }
+.stat-card-change.down { color: #DC2626; }
+.stat-card-hint { font-size: 22rpx; color: #6B7280; margin-top: 6rpx; display: block; }
+
+/* ===== Section Card ===== */
+.section-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 20rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.section-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12rpx; }
+.section-card-title { font-size: 28rpx; font-weight: 600; color: #1F2937; }
+.section-card-hint { font-size: 20rpx; color: #9CA3AF; }
+.section-desc { font-size: 22rpx; color: #9CA3AF; display: block; margin-bottom: 16rpx; }
+.empty-state { text-align: center; padding: 48rpx 0; font-size: 26rpx; color: #9CA3AF; }
+
+/* ===== Salary Mini List (Overview Tab) ===== */
+.salary-mini-list { display: flex; flex-direction: column; gap: 12rpx; }
+.salary-mini-row { display: flex; align-items: center; gap: 12rpx; }
+.salary-mini-year { font-size: 22rpx; color: #6B7280; width: 64rpx; flex-shrink: 0; }
+.salary-mini-bars { flex: 1; }
+.salary-mini-track { height: 16rpx; background: #F3F4F6; border-radius: 8rpx; overflow: hidden; margin-bottom: 4rpx; }
+.salary-mini-fill { height: 100%; border-radius: 8rpx; background: linear-gradient(90deg, #6366F1, #8B5CF6); }
+.salary-mini-values { display: flex; justify-content: space-between; }
+.salary-mini-values text { font-size: 20rpx; color: #9CA3AF; }
+
+/* ===== Demand Mini List (Overview Tab) ===== */
+.demand-mini-list { display: flex; flex-direction: column; gap: 12rpx; }
+.demand-mini-row { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0; border-bottom: 2rpx solid #F3F4F6; }
+.demand-mini-row:last-child { border-bottom: none; }
+.demand-mini-period { font-size: 22rpx; color: #374151; width: 100rpx; flex-shrink: 0; font-weight: 500; }
+.demand-mini-info { flex: 1; display: flex; gap: 16rpx; flex-wrap: wrap; }
+.demand-mini-info text { font-size: 20rpx; color: #6B7280; }
+.demand-mini-ratio.hot { color: #059669; }
+.demand-mini-ratio.cold { color: #DC2626; }
+
+/* ===== Hot Positions ===== */
+.hot-pos-list { display: flex; flex-direction: column; gap: 4rpx; }
+.hot-pos-item { display: flex; align-items: center; gap: 12rpx; padding: 16rpx 12rpx; border-radius: 12rpx; }
+.hot-pos-item:active { background: #F9FAFB; }
+.hot-pos-rank { width: 36rpx; height: 36rpx; border-radius: 50%; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 22rpx; font-weight: 600; color: #6B7280; flex-shrink: 0; }
+.hot-pos-rank.top { background: #FEF3C7; color: #D97706; }
+.hot-pos-info { flex: 1; min-width: 0; }
+.hot-pos-name { font-size: 26rpx; font-weight: 500; color: #1F2937; display: block; }
+.hot-pos-demand { font-size: 20rpx; color: #9CA3AF; margin-top: 2rpx; display: block; }
+.hot-pos-growth { font-size: 22rpx; font-weight: 500; flex-shrink: 0; }
+.hot-pos-growth.up { color: #059669; }
+.hot-pos-growth.down { color: #DC2626; }
+.hot-pos-growth.flat { color: #6B7280; }
+
+/* ===== Hot Skills ===== */
+.hot-skill-list { display: flex; flex-direction: column; gap: 8rpx; }
+.hot-skill-item { display: flex; align-items: center; gap: 12rpx; }
+.hot-skill-rank { width: 28rpx; font-size: 22rpx; color: #9CA3AF; text-align: center; flex-shrink: 0; }
+.hot-skill-info { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.hot-skill-name { font-size: 24rpx; color: #374151; }
+.hot-skill-bar-track { height: 8rpx; background: #F3F4F6; border-radius: 4rpx; overflow: hidden; }
+.hot-skill-bar-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 4rpx; }
+.hot-skill-score { font-size: 22rpx; font-weight: 600; color: #6366F1; width: 48rpx; text-align: right; }
+
+/* ===== Data Disclaimer ===== */
+.data-disclaimer { padding: 16rpx 20rpx; background: #F9FAFB; border-radius: 12rpx; border: 2rpx solid #F3F4F6; margin-bottom: 20rpx; }
+.disclaimer-text { font-size: 22rpx; color: #9CA3AF; line-height: 1.5; }
+
+/* ===== Salary Full List (Salary Tab) ===== */
+.salary-full-list { display: flex; flex-direction: column; gap: 20rpx; }
+.salary-full-row { display: flex; align-items: flex-start; gap: 16rpx; }
+.salary-full-year { font-size: 24rpx; color: #374151; font-weight: 600; width: 64rpx; padding-top: 4rpx; flex-shrink: 0; }
+.salary-full-bars { flex: 1; }
+.salary-full-track { height: 32rpx; border-radius: 6rpx; overflow: hidden; display: flex; background: #F3F4F6; }
+.sf-bar { height: 100%; }
+.p25-bar { background: #93C5FD; }
+.p50-bar { background: #3B82F6; }
+.p75-bar { background: #8B5CF6; }
+.p90-bar { background: #EC4899; }
+.salary-full-values { display: flex; justify-content: space-between; margin-top: 6rpx; }
+.sfv-item { font-size: 20rpx; color: #6B7280; }
+.sfv-p50 { color: #6366F1; font-weight: 600; }
+
+/* ===== Period Selector ===== */
+.period-selector { display: flex; gap: 8rpx; }
+.period-opt { font-size: 22rpx; color: #6B7280; padding: 4rpx 16rpx; border-radius: 16rpx; background: #F3F4F6; }
+.period-opt.active { color: #6366F1; background: #EEF2FF; font-weight: 500; }
+.period-opt:active { opacity: 0.7; }
+
+/* ===== Demand Full List (Demand Tab) ===== */
+.demand-full-list { display: flex; flex-direction: column; gap: 24rpx; }
+.demand-full-row { display: flex; align-items: flex-start; gap: 16rpx; }
+.demand-full-period { font-size: 24rpx; color: #374151; font-weight: 600; width: 100rpx; padding-top: 4rpx; flex-shrink: 0; }
+.demand-full-chart { flex: 1; }
+.df-bar-group { display: flex; align-items: flex-end; gap: 6rpx; height: 100rpx; padding: 0 8rpx; }
+.df-bar { flex: 1; border-radius: 6rpx 6rpx 0 0; display: flex; align-items: flex-start; justify-content: center; min-height: 8rpx; transition: height 0.3s; position: relative; }
+.demand-bar { background: linear-gradient(180deg, #3B82F6, #60A5FA); }
+.supply-bar { background: linear-gradient(180deg, #9CA3AF, #D1D5DB); }
+.df-bar-label { font-size: 18rpx; color: #fff; position: absolute; top: 4rpx; }
+.demand-full-meta { display: flex; gap: 16rpx; margin-top: 8rpx; flex-wrap: wrap; }
+.demand-full-meta text { font-size: 20rpx; }
+.df-meta-demand { color: #3B82F6; }
+.df-meta-supply { color: #6B7280; }
+.df-meta-ratio.hot { color: #059669; }
+.df-meta-ratio.cold { color: #DC2626; }
+.df-meta-yoy.up { color: #059669; }
+.df-meta-yoy.down { color: #DC2626; }
+
+/* ===== Skill Full List (Skills Tab) ===== */
+.skill-full-list { display: flex; flex-direction: column; gap: 8rpx; }
+.skill-full-item { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 0; }
+.skill-full-rank { width: 32rpx; height: 32rpx; border-radius: 50%; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 20rpx; font-weight: 600; color: #6B7280; flex-shrink: 0; }
+.skill-full-rank.top { background: #EEF2FF; color: #6366F1; }
+.skill-full-info { flex: 1; min-width: 0; }
+.skill-full-name { font-size: 24rpx; color: #374151; display: block; margin-bottom: 4rpx; }
+.skill-full-bar-track { height: 8rpx; background: #F3F4F6; border-radius: 4rpx; overflow: hidden; }
+.skill-full-bar-fill { height: 100%; background: linear-gradient(90deg, #6366F1, #8B5CF6); border-radius: 4rpx; }
+.skill-full-stats { display: flex; flex-direction: column; align-items: flex-end; width: 80rpx; flex-shrink: 0; }
+.skill-full-heat { font-size: 22rpx; font-weight: 600; color: #6366F1; }
+.skill-full-yoy { font-size: 18rpx; }
+.skill-full-yoy.up { color: #059669; }
+.skill-full-yoy.down { color: #DC2626; }
+
+/* ===== Soft Skills ===== */
+.soft-skill-list { display: flex; flex-direction: column; gap: 12rpx; }
+.soft-skill-item { display: flex; align-items: center; gap: 12rpx; }
+.soft-skill-rank { width: 28rpx; font-size: 22rpx; color: #9CA3AF; text-align: center; flex-shrink: 0; }
+.soft-skill-name { font-size: 24rpx; color: #374151; width: 140rpx; flex-shrink: 0; }
+.soft-skill-bar-track { flex: 1; height: 8rpx; background: #F3F4F6; border-radius: 4rpx; overflow: hidden; }
+.soft-skill-bar-fill { height: 100%; background: linear-gradient(90deg, #10B981, #34D399); border-radius: 4rpx; }
+.soft-skill-score { font-size: 22rpx; font-weight: 600; color: #059669; width: 48rpx; text-align: right; }
+
+/* ===== AI Analysis ===== */
+.analysis-card { padding: 28rpx; }
+.analysis-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20rpx; }
+.analysis-header-left { display: flex; align-items: center; gap: 8rpx; }
+.analysis-icon { font-size: 28rpx; }
+.analysis-loading { display: flex; flex-direction: column; gap: 16rpx; }
+.loading-skeleton { background: #F3F4F6; border-radius: 8rpx; }
+.analysis-body { display: flex; flex-direction: column; gap: 24rpx; }
+.analysis-section-item { }
+.analysis-section-title { font-size: 26rpx; font-weight: 600; display: block; margin-bottom: 10rpx; }
+.analysis-section-blue { color: #1D4ED8; }
+.analysis-section-green { color: #047857; }
+.analysis-section-purple { color: #7C3AED; }
+.analysis-section-amber { color: #B45309; }
+.analysis-section-content { font-size: 24rpx; color: #4B5563; line-height: 1.7; display: block; white-space: pre-line; }
+.analysis-footer { padding-top: 20rpx; border-top: 2rpx solid #F3F4F6; display: flex; justify-content: space-between; }
+.analysis-time, .analysis-source { font-size: 20rpx; color: #9CA3AF; }
+
+/* Degraded Banner */
+.degraded-banner { display: flex; gap: 12rpx; padding: 16rpx; background: #FFFBEB; border: 2rpx solid #FDE68A; border-radius: 12rpx; margin-bottom: 20rpx; }
+.degraded-icon { font-size: 28rpx; flex-shrink: 0; }
+.degraded-text { flex: 1; }
+.degraded-title { font-size: 24rpx; font-weight: 600; color: #92400E; display: block; margin-bottom: 4rpx; }
+.degraded-desc { font-size: 22rpx; color: #B45309; display: block; line-height: 1.5; }
+
+/* ===== Footer ===== */
+.footer-actions { padding: 16rpx 0 48rpx; }
+
+/* ===== Shared Buttons ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12rpx; font-size: 28rpx; padding: 20rpx 40rpx; border: none; }
+.btn-block { display: flex; width: 100%; }
+.btn-primary { background: #6366F1; color: #fff; }
+.btn-sm { padding: 12rpx 24rpx; font-size: 24rpx; width: auto; }
+.btn-xs { padding: 8rpx 16rpx; font-size: 22rpx; width: auto; border-radius: 8rpx; }
+.btn-text { background: transparent; color: #6366F1; padding: 8rpx 16rpx; font-size: 24rpx; border: none; }
+.btn-outline { background: #fff; color: #6366F1; border: 2rpx solid #6366F1; }
+.btn-loading-spinner { display: inline-block; width: 24rpx; height: 24rpx; border: 3rpx solid #6366F1; border-top-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

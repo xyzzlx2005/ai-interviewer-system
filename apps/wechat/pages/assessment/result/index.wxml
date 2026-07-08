@@ -1,0 +1,30 @@
+<view class="ar-page">
+  <view wx:if="{{isLoading}}" class="flex-center" style="height:100vh;"><view class="loading-spinner"></view></view>
+  <view wx:else class="ar-content">
+    <view class="ar-header">
+      <text class="ar-title">{{type === 'holland' ? '霍兰德' : 'MBTI'}}测评结果</text>
+    </view>
+
+    <view wx:if="{{type === 'holland'}}" class="holland-result">
+      <view wx:for="{{hollandScores}}" wx:key="dim" class="holland-item">
+        <view class="holland-head"><text class="holland-label">{{item.label}}</text><text class="holland-score">{{item.score}}</text></view>
+        <view class="holland-bar"><view class="holland-fill" style="width: {{item.score}}%"></view></view>
+      </view>
+      <view class="report-section" wx:if="{{report}}"><text class="section-title">AI 分析报告</text><text class="report-text">{{report.summary || report}}</text></view>
+    </view>
+
+    <view wx:else class="mbti-result">
+      <view class="mbti-type"><text class="mbti-code">{{mbtiType || '----'}}</text></view>
+      <view class="mbti-dims">
+        <view wx:for="{{mbtiDimensions}}" wx:key="key" class="mbti-item">
+          <text class="mbti-label">{{item.label}}</text>
+          <view class="mbti-bar"><view class="mbti-fill" style="width: {{item.score}}%"></view></view>
+          <text class="mbti-value">{{item.value}}</text>
+        </view>
+      </view>
+      <view class="report-section" wx:if="{{report}}"><text class="section-title">AI 分析报告</text><text class="report-text">{{report.summary || report}}</text></view>
+    </view>
+
+    <button class="btn btn-outline btn-block mt-lg" bindtap="goBack">返回</button>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="digital-human {{status}}" bindtap="onTap">
+  <view class="avatar-container">
+    <view class="avatar-ring {{isActive ? 'pulse' : ''}}"></view>
+    <view class="avatar-wrapper" style="transform: scale({{scale}});">
+      <view class="avatar-emoji">{{statusEmoji}}</view>
+    </view>
+  </view>
+  <view class="status-indicator">
+    <view class="status-dot {{status}}"></view>
+    <text class="status-text">{{statusText}}</text>
+  </view>
+  <view wx:if="{{showWave}}" class="wave-container">
+    <view class="wave-bar" wx:for="{{waveBars}}" wx:key="index" style="height: {{item}}rpx; animation-delay: {{index * 0.1}}s;"></view>
+  </view>
+</view>

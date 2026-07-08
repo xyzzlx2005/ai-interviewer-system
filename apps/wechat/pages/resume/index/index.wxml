@@ -1,0 +1,62 @@
+<view class="resume-page">
+  <view wx:if="{{pageStatus === 'loading'}}" class="skeleton-page">
+    <view class="skeleton skeleton-block"></view><view class="skeleton skeleton-line w80 mt-sm"></view><view class="skeleton skeleton-line w60"></view>
+  </view>
+
+  <view wx:elif="{{pageStatus === 'empty'}}" class="empty-state">
+    <text class="empty-icon">📄</text><text class="empty-title">还没有简历</text><text class="empty-desc">上传简历文件或手动填写</text>
+    <button class="btn btn-primary mt-lg" bindtap="uploadResume">上传简历文件</button>
+    <button class="btn btn-outline mt-sm" bindtap="createManually">手动填写</button>
+  </view>
+
+  <scroll-view wx:elif="{{pageStatus === 'loaded'}}" class="resume-scroll" scroll-y>
+    <!-- 建议面板 -->
+    <view wx:if="{{showSuggestions && suggestions.length}}" class="suggestions-card">
+      <view class="suggestions-head">
+        <view><text class="suggestions-title">💡 AI 优化建议</text><text class="suggestions-subtitle">共 {{suggestions.length}} 条建议</text></view>
+        <text class="suggestions-dismiss" bindtap="dismissSuggestions">忽略</text>
+      </view>
+      <view wx:for="{{suggestions}}" wx:key="index" class="suggestion-item">
+        <view class="suggestion-num {{item.priority}}">{{index + 1}}</view>
+        <view class="suggestion-body">
+          <view class="suggestion-top"><text class="suggestion-title">{{item.title}}</text><text class="suggestion-tag {{item.priority}}">{{item.category}}</text></view>
+          <text class="suggestion-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 简历内容 -->
+    <view class="section-card">
+      <view class="section-head"><text class="section-title">教育背景</text><text class="section-edit" bindtap="goEdit">编辑</text></view>
+      <text wx:if="{{education}}" class="field-content">{{education}}</text>
+      <text wx:else class="empty-hint">暂无教育背景</text>
+    </view>
+
+    <view class="section-card">
+      <view class="section-head"><text class="section-title">项目经历</text><text class="section-edit" bindtap="goEdit">编辑</text></view>
+      <text wx:if="{{project_exp}}" class="field-content">{{project_exp}}</text>
+      <text wx:else class="empty-hint">暂无项目经历</text>
+    </view>
+
+    <view class="section-card">
+      <view class="section-head"><text class="section-title">技能特长</text><text class="section-edit" bindtap="goEdit">编辑</text></view>
+      <text wx:if="{{skills}}" class="field-content">{{skills}}</text>
+      <text wx:else class="empty-hint">暂无技能</text>
+    </view>
+
+    <view class="section-card">
+      <view class="section-head"><text class="section-title">获奖情况</text><text class="section-edit" bindtap="goEdit">编辑</text></view>
+      <text wx:if="{{awards}}" class="field-content">{{awards}}</text>
+      <text wx:else class="empty-hint">暂无</text>
+    </view>
+
+    <!-- 工具箱 -->
+    <view class="toolbox">
+      <button class="btn btn-primary btn-block" bindtap="goOptimize">AI 优化简历</button>
+      <view class="toolbox-grid">
+        <view class="toolbox-item" bindtap="goCoverLetter"><text class="toolbox-icon">📝</text><text class="toolbox-label">求职信</text></view>
+        <view class="toolbox-item" bindtap="goSelfIntro"><text class="toolbox-icon">🎤</text><text class="toolbox-label">自我介绍</text></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

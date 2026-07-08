@@ -1,0 +1,25 @@
+<view class="login-page">
+  <view wx:if="{{alreadyLoggedIn}}" class="already-logged-in">
+    <text class="login-title">AI模拟面试</text>
+    <text class="text-muted" style="margin-top: 16px; display: block;">已登录，正在跳转...</text>
+  </view>
+  <view wx:else class="login-box">
+    <text class="login-title">AI模拟面试</text>
+    <text class="login-subtitle">登录以使用完整功能</text>
+
+    <view class="form-group">
+      <input class="form-input {{usernameError ? 'input-error' : ''}}" placeholder="用户名" value="{{username}}" bindinput="onUsernameInput" />
+      <text wx:if="{{usernameError}}" class="error-text">{{usernameError}}</text>
+    </view>
+
+    <view class="form-group">
+      <input class="form-input {{passwordError ? 'input-error' : ''}}" password placeholder="密码" value="{{password}}" bindinput="onPasswordInput" />
+      <text wx:if="{{passwordError}}" class="error-text">{{passwordError}}</text>
+    </view>
+
+    <button class="login-btn" bindtap="doLogin" wx:if="{{!submitting}}">登录</button>
+    <button class="login-btn" wx:else disabled style="opacity: 0.7;">登录中...</button>
+
+    <view class="register-link" bindtap="goRegister">还没有账号？去注册</view>
+  </view>
+</view>

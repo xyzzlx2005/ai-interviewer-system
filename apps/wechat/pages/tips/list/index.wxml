@@ -1,0 +1,40 @@
+<view class="al-page">
+  <!-- Loading -->
+  <view wx:if="{{isLoading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <!-- Empty -->
+  <view wx:elif="{{articles.length === 0}}" class="empty-state">
+    <text class="empty-icon">📖</text>
+    <text class="empty-text">暂无文章</text>
+  </view>
+
+  <!-- Article List -->
+  <view wx:else class="article-list">
+    <view wx:for="{{articles}}" wx:key="id" class="al-card" bindtap="onArticleTap" data-id="{{item.id}}">
+      <view class="al-card-top">
+        <text class="al-title">{{item.title}}</text>
+        <text wx:if="{{item.is_featured}}" class="al-feat">精选</text>
+      </view>
+      <text class="al-summary">{{item.summary || ''}}</text>
+      <view class="al-meta">
+        <text wx:if="{{item.category_name}}" class="meta-cat-badge">{{item.category_name}}</text>
+        <text class="al-date">{{formatDate(item.published_at || item.created_at)}}</text>
+        <text class="al-read">{{item.read_time_minutes || 5}}分钟</text>
+        <text class="al-views">{{item.view_count || 0}}阅读</text>
+      </view>
+      <view wx:if="{{item._tagNames.length > 0}}" class="al-tags-row">
+        <text wx:for="{{item._tagNames}}" wx:key="*this" class="al-tag-mini">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- Load More -->
+    <view wx:if="{{isLoadingMore}}" class="load-more">
+      <view class="loading-spinner"></view>
+      <text>加载更多...</text>
+    </view>
+    <view wx:elif="{{!hasMore && articles.length > 0}}" class="no-more">没有更多了</view>
+  </view>
+</view>

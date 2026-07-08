@@ -1,0 +1,66 @@
+<view class="detail-page">
+  <view wx:if="{{isLoading}}" class="loading-wrap">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+  <view wx:elif="{{session}}" class="detail-content">
+    <view class="header-card {{session.status === '已结束' && session.final_score != null ? 'header-' + getScoreLevel(session.final_score).cls : ''}}">
+      <text class="position-title">{{session.position_title}}</text>
+      <text class="status-badge {{session.status === '已结束' ? 'completed' : 'in-progress'}}">
+        {{session.status === '已结束' ? '已结束' : '进行中'}}
+      </text>
+    </view>
+
+    <view wx:if="{{session.final_score != null}}" class="score-section">
+      <view class="score-ring {{'ring-' + getScoreLevel(session.final_score).cls}}">
+        <text class="score-number">{{session.final_score}}</text>
+        <text class="score-label">总分</text>
+      </view>
+      <text class="score-level-badge {{getScoreLevel(session.final_score).cls}}">{{getScoreLevel(session.final_score).label}}</text>
+    </view>
+
+    <view wx:if="{{dimensionScores.length}}" class="dimensions-section">
+      <text class="section-title">维度评分</text>
+      <view class="dimension-list">
+        <view class="dimension-item" wx:for="{{dimensionScores}}" wx:key="name">
+          <view class="dimension-header">
+            <text class="dimension-name">{{item.label}}</text>
+            <text class="dimension-score">{{item.score}}</text>
+          </view>
+          <view class="dimension-bar-bg">
+            <view class="dimension-bar-fill" style="width: {{item.score}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{session.feedback}}" class="feedback-section">
+      <text class="section-title">面试反馈</text>
+      <text class="feedback-text">{{session.feedback}}</text>
+    </view>
+
+    <view class="dialog-section">
+      <text class="section-title">对话记录</text>
+      <view wx:if="{{!session.dialogue_logs || session.dialogue_logs.length === 0}}" class="empty-hint">暂无对话记录</view>
+      <view class="dialog-item" wx:for="{{session.dialogue_logs || []}}" wx:key="question_id">
+        <view class="dialog-q">
+          <text class="dialog-label">问：</text>
+          <text>{{item.question_text}}</text>
+        </view>
+        <view class="dialog-a">
+          <text class="dialog-label">答：</text>
+          <text>{{item.answer}}</text>
+        </view>
+        <view wx:if="{{item.score != null}}" class="dialog-score">得分：{{item.score}}</view>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button wx:if="{{session.status === 'in_progress' || session.status === '进行中'}}" class="continue-btn" bindtap="continueInterview">继续面试</button>
+      <button wx:if="{{session.status === 'completed' || session.status === '已结束'}}" class="report-btn" bindtap="viewReport">查看报告</button>
+    </view>
+  </view>
+  <view wx:else class="empty-wrap">
+    <text>未找到面试记录</text>
+  </view>
+</view>

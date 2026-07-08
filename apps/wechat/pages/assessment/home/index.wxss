@@ -1,0 +1,17 @@
+.ah-page { min-height: 100vh; background: #F9FAFB; padding: 24rpx; }
+.entry-cards { display: flex; flex-direction: column; gap: 20rpx; }
+.entry-card { border-radius: 24rpx; padding: 40rpx 32rpx; color: #fff; }
+.entry-card.holland { background: linear-gradient(135deg, #667eea, #764ba2); }
+.entry-card.mbti { background: linear-gradient(135deg, #f093fb, #f5576c); }
+.entry-icon { font-size: 64rpx; display: block; margin-bottom: 16rpx; }
+.entry-title { font-size: 36rpx; font-weight: 700; display: block; margin-bottom: 8rpx; }
+.entry-desc { font-size: 26rpx; opacity: 0.9; display: block; margin-bottom: 12rpx; }
+.entry-meta { font-size: 22rpx; opacity: 0.7; }
+.history-section { margin-top: 40rpx; padding-bottom: 48rpx; }
+.section-title { font-size: 32rpx; font-weight: 600; color: #1F2937; display: block; margin-bottom: 20rpx; }
+.history-card { background: #fff; border-radius: 16rpx; padding: 24rpx; margin-bottom: 12rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.04); display: flex; align-items: center; gap: 16rpx; }
+.hc-title { flex: 1; font-size: 28rpx; color: #1F2937; }
+.hc-status { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx; }
+.hc-status.completed { background: #ECFDF5; color: #059669; }
+.hc-status.in_progress { background: #FFFBEB; color: #D97706; }
+.hc-date { font-size: 22rpx; color: #9CA3AF; }

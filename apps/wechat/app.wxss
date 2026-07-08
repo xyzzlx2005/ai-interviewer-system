@@ -1,0 +1,35 @@
+.page { min-height: 100vh; background-color: #F9FAFB; }
+.card { background: #fff; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.04); }
+.btn { border: none; border-radius: 12rpx; padding: 20rpx 32rpx; font-size: 28rpx; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8rpx; }
+.btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
+.btn-outline { background: #fff; color: #6366F1; border: 2rpx solid #6366F1; }
+.btn-danger { background: #FEF2F2; color: #DC2626; }
+.btn-sm { padding: 12rpx 24rpx; font-size: 24rpx; }
+.btn-lg { padding: 24rpx 48rpx; font-size: 32rpx; }
+.btn-block { width: 100%; }
+.btn:active { opacity: 0.8; }
+.skeleton { background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8rpx; }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.skeleton-circle { width: 80rpx; height: 80rpx; border-radius: 50%; }
+.skeleton-line { height: 28rpx; margin: 16rpx 0; }
+.skeleton-block { height: 160rpx; margin: 16rpx 0; }
+.w60 { width: 60%; } .w40 { width: 40%; } .w80 { width: 80%; }
+.badge { display: inline-block; font-size: 20rpx; padding: 4rpx 16rpx; border-radius: 20rpx; font-weight: 500; }
+.badge-success { background: #ECFDF5; color: #059669; }
+.badge-warning { background: #FFFBEB; color: #D97706; }
+.badge-danger { background: #FEF2F2; color: #DC2626; }
+.badge-info { background: #EEF2FF; color: #4F46E5; }
+.text-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.gap-sm { gap: 8rpx; } .gap-md { gap: 16rpx; } .gap-lg { gap: 24rpx; }
+.mt-sm { margin-top: 12rpx; } .mt-md { margin-top: 24rpx; } .mt-lg { margin-top: 40rpx; }
+.mb-sm { margin-bottom: 12rpx; } .mb-md { margin-bottom: 24rpx; }
+.p-sm { padding: 12rpx; } .p-md { padding: 24rpx; } .p-lg { padding: 40rpx; }
+.text-center { text-align: center; }
+.text-sm { font-size: 24rpx; } .text-base { font-size: 28rpx; } .text-lg { font-size: 32rpx; } .text-xl { font-size: 36rpx; }
+.text-muted { color: #6B7280; }
+.text-primary { color: #6366F1; }
+.text-danger { color: #DC2626; }
+.text-success { color: #059669; }
+.font-bold { font-weight: 600; }

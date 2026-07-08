@@ -1,0 +1,33 @@
+<view class="register-page">
+  <view class="register-box">
+    <text class="register-title">创建账号</text>
+    <text class="register-subtitle">注册以开始使用 AI 模拟面试</text>
+
+    <view class="form-group">
+      <input class="form-input {{usernameError ? 'input-error' : ''}}" placeholder="用户名" value="{{username}}" bindinput="onUsernameInput" />
+      <text wx:if="{{usernameError}}" class="error-text">{{usernameError}}</text>
+      <text wx:else class="hint-text">3-20 个字符，仅限字母、数字和下划线</text>
+    </view>
+
+    <view class="form-group">
+      <input class="form-input {{nicknameError ? 'input-error' : ''}}" placeholder="昵称（选填）" value="{{nickname}}" bindinput="onNicknameInput" />
+      <text wx:if="{{nicknameError}}" class="error-text">{{nicknameError}}</text>
+    </view>
+
+    <view class="form-group">
+      <input class="form-input {{passwordError ? 'input-error' : ''}}" password placeholder="密码" value="{{password}}" bindinput="onPasswordInput" />
+      <text wx:if="{{passwordError}}" class="error-text">{{passwordError}}</text>
+      <text wx:else class="hint-text">至少 6 个字符</text>
+    </view>
+
+    <view class="form-group">
+      <input class="form-input {{confirmPasswordError ? 'input-error' : ''}}" password placeholder="确认密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
+      <text wx:if="{{confirmPasswordError}}" class="error-text">{{confirmPasswordError}}</text>
+    </view>
+
+    <button class="register-btn" bindtap="doRegister" wx:if="{{!submitting}}">注册</button>
+    <button class="register-btn" wx:else disabled style="opacity: 0.7;">注册中...</button>
+
+    <view class="login-link" bindtap="goLogin">已有账号？去登录</view>
+  </view>
+</view>

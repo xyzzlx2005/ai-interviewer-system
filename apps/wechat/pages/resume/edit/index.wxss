@@ -1,0 +1,13 @@
+.edit-page { min-height: 100vh; background: #F9FAFB; }
+.fullscreen-center { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 12px; }
+.spinner { width: 32px; height: 32px; border: 3px solid #E5E7EB; border-top-color: #6366F1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.edit-scroll { height: 100vh; padding: 16px 16px 48px; box-sizing: border-box; }
+.form-section { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.section-title { font-size: 15px; font-weight: 600; color: #111827; display: block; margin-bottom: 10px; }
+.required { color: #EF4444; }
+.form-textarea { padding: 12px 14px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; font-size: 14px; width: 100%; min-height: 120px; box-sizing: border-box; line-height: 1.6; }
+.field-footer { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 6px; gap: 8px; }
+.hint-text { font-size: 12px; color: #9CA3AF; flex: 1; }
+.count-text { font-size: 12px; color: #9CA3AF; white-space: nowrap; flex-shrink: 0; }
+.form-actions { padding: 16px 0 32px; }

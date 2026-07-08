@@ -1,0 +1,39 @@
+<view class="home-page">
+  <view class="hero-section">
+    <text class="hero-title">AI 模拟面试官</text>
+    <text class="hero-subtitle">智能面试练习 · 职业规划指导</text>
+  </view>
+
+  <view class="quick-actions">
+    <view class="qa-card" bindtap="startInterview">
+      <text class="qa-icon">🎯</text>
+      <text class="qa-title">模拟面试</text>
+      <text class="qa-desc">选择岗位，开始AI模拟面试</text>
+    </view>
+    <view class="qa-card" bindtap="goResume">
+      <text class="qa-icon">📄</text>
+      <text class="qa-title">简历管理</text>
+      <text class="qa-desc">上传简历，AI优化提升</text>
+    </view>
+    <view class="qa-card" bindtap="goAssessment">
+      <text class="qa-icon">📋</text>
+      <text class="qa-title">职业测评</text>
+      <text class="qa-desc">Holland/MBTI 职业性格测试</text>
+    </view>
+    <view class="qa-card" bindtap="goPathway">
+      <text class="qa-icon">🗺️</text>
+      <text class="qa-title">职业路径</text>
+      <text class="qa-desc">规划职业发展路线</text>
+    </view>
+    <view class="qa-card" bindtap="goTips">
+      <text class="qa-icon">💡</text>
+      <text class="qa-title">面试技巧</text>
+      <text class="qa-desc">阅读面试经验与技巧</text>
+    </view>
+    <view class="qa-card" bindtap="goIndustry">
+      <text class="qa-icon">📊</text>
+      <text class="qa-title">行业数据</text>
+      <text class="qa-desc">查看行业薪资与需求趋势</text>
+    </view>
+  </view>
+</view>

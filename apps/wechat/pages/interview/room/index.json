@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "模拟面试",
+  "usingComponents": {
+    "digital-human": "/components/digital-human/index",
+    "voice-input": "/components/voice-input/index"
+  }
+}

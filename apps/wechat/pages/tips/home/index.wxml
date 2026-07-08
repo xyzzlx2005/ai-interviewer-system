@@ -1,0 +1,98 @@
+<view class="tips-home">
+  <!-- Search Bar -->
+  <view class="search-bar" bindtap="onSearchTap">
+    <text class="search-icon">🔍</text>
+    <text class="search-placeholder">搜索面试技巧文章...</text>
+  </view>
+
+  <!-- Loading -->
+  <view wx:if="{{isLoading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+
+  <view wx:else class="content">
+    <!-- Featured Section -->
+    <view wx:if="{{featured.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">精选推荐</text>
+        <text class="section-more" bindtap="onSearchTap">更多</text>
+      </view>
+      <scroll-view scroll-x class="featured-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="featured-inner">
+          <view
+            wx:for="{{featured}}"
+            wx:key="id"
+            class="featured-card"
+            bindtap="onArticleTap"
+            data-id="{{item.id}}"
+          >
+            <view class="featured-badge">精选</view>
+            <text class="featured-title">{{item.title}}</text>
+            <text class="featured-summary">{{item.summary || ''}}</text>
+            <view class="featured-meta">
+              <text class="meta-read">{{item.read_time_minutes || 5}} 分钟</text>
+              <text class="meta-views">{{item.view_count || 0}} 阅读</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Category Tree -->
+    <view wx:if="{{categories.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">文章分类</text>
+      </view>
+      <view class="category-grid">
+        <view wx:for="{{categories}}" wx:key="id" class="category-card" bindtap="onCategoryTap" data-id="{{item.id}}">
+          <text class="category-icon">{{item.icon || '📂'}}</text>
+          <text class="category-name">{{item.name}}</text>
+          <view wx:if="{{item.children && item.children.length > 0}}" class="category-children">
+            <text wx:for="{{item.children.slice(0, 4)}}" wx:for-item="sub" wx:key="id" class="child-chip" bindtap="onSubCategoryTap" data-id="{{sub.id}}" catchtap>{{sub.name}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tag Cloud -->
+    <view wx:if="{{tags.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">热门标签</text>
+      </view>
+      <view class="tag-cloud">
+        <text wx:for="{{tags}}" wx:key="id" class="tag-pill" bindtap="onTagTap" data-tag="{{item.name}}">{{item.name}}</text>
+      </view>
+    </view>
+
+    <!-- Recent Articles -->
+    <view wx:if="{{articles.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">最近文章</text>
+        <text class="section-more" bindtap="onSearchTap">更多</text>
+      </view>
+      <view wx:for="{{articles}}" wx:key="id" class="article-card" bindtap="onArticleTap" data-id="{{item.id}}">
+        <view class="article-card-top">
+          <text class="article-title">{{item.title}}</text>
+          <text wx:if="{{item.is_featured}}" class="feat-badge">精选</text>
+        </view>
+        <text class="article-summary">{{item.summary || ''}}</text>
+        <view class="article-meta">
+          <text wx:if="{{item.category_name}}" class="meta-category">{{item.category_name}}</text>
+          <text class="meta-date">{{formatDate(item.published_at || item.created_at)}}</text>
+          <text class="meta-read-sm">{{item.read_time_minutes || 5}}分钟</text>
+          <text class="meta-views-sm">{{item.view_count || 0}}阅读</text>
+        </view>
+        <view wx:if="{{item._tagNames.length > 0}}" class="article-tags-row">
+          <text wx:for="{{item._tagNames}}" wx:key="*this" class="tag-mini">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Empty -->
+    <view wx:if="{{!isLoading && categories.length === 0 && articles.length === 0 && featured.length === 0}}" class="empty-state">
+      <text class="empty-icon">📖</text>
+      <text class="empty-text">暂无内容</text>
+    </view>
+  </view>
+</view>

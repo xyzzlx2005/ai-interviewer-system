@@ -1,0 +1,79 @@
+<view class="voice-input">
+  <!-- 顶部切换标签 -->
+  <view class="input-tabs">
+    <view class="tab-item {{inputMode === 'voice' ? 'active' : ''}} {{asrDisabled ? 'disabled' : ''}}" bindtap="switchToVoice">
+      <text>🎤 语音</text>
+    </view>
+    <view class="tab-item {{inputMode === 'text' ? 'active' : ''}}" bindtap="switchToText">
+      <text>⌨️ 文字</text>
+    </view>
+  </view>
+
+  <!-- 语音输入模式 -->
+  <view wx:if="{{inputMode === 'voice'}}" class="voice-mode">
+    <!-- 音量波形 -->
+    <view class="waveform-container">
+      <view class="waveform-bars" wx:if="{{voiceStatus === 'recording'}}">
+        <view
+          wx:for="{{waveform}}"
+          wx:for-item="bar"
+          wx:key="*this"
+          class="waveform-bar"
+          style="height: {{Math.max(4, bar * 48)}}px; opacity: {{0.3 + bar * 0.7}}"
+        ></view>
+      </view>
+      <view class="waveform-placeholder" wx:else>
+        <text class="waveform-icon">{{voiceStatus === 'recognizing' ? '🔄' : voiceStatus === 'error' ? '❌' : '🎙'}}</text>
+      </view>
+    </view>
+
+    <!-- 状态文字 -->
+    <view class="status-row">
+      <text wx:if="{{voiceStatus === 'idle' && isDevTools}}" class="status-text idle">点击按钮模拟语音输入</text>
+      <text wx:elif="{{voiceStatus === 'idle'}}" class="status-text idle">点击按钮开始录音</text>
+      <text wx:elif="{{voiceStatus === 'recording' && isDevTools}}" class="status-text recording">模拟录音中 {{durationText}}</text>
+      <text wx:elif="{{voiceStatus === 'recording'}}" class="status-text recording">录音中 {{durationText}}</text>
+      <text wx:elif="{{voiceStatus === 'recognizing'}}" class="status-text recognizing">识别中...</text>
+      <text wx:elif="{{voiceStatus === 'error'}}" class="status-text error">{{errorMessage}}</text>
+    </view>
+
+    <!-- 录音按钮 -->
+    <view class="record-area">
+      <view
+        class="record-btn {{voiceStatus === 'recording' ? 'recording' : ''}} {{voiceStatus === 'recognizing' ? 'disabled' : ''}}"
+        bindtouchstart="startRecord"
+        bindtouchend="stopRecord"
+        bindtouchcancel="stopRecord"
+      >
+        <text class="record-icon">
+          {{voiceStatus === 'recording' ? '⏹' : voiceStatus === 'recognizing' ? '⏳' : '🎙'}}
+        </text>
+      </view>
+      <view class="record-hint">
+        <text wx:if="{{voiceStatus === 'idle' && isDevTools}}">点击模拟语音</text>
+        <text wx:elif="{{voiceStatus === 'idle'}}">按住说话</text>
+        <text wx:elif="{{voiceStatus === 'recording' && isDevTools}}">{{durationText}} · 即将弹出输入框</text>
+        <text wx:elif="{{voiceStatus === 'recording'}}">松开结束 · {{durationText}}</text>
+        <text wx:elif="{{voiceStatus === 'recognizing'}}">识别处理中...</text>
+        <text wx:elif="{{voiceStatus === 'error'}}">点击重试</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 文字输入模式 -->
+  <view wx:else class="text-mode">
+    <view class="text-input-area">
+      <textarea
+        class="text-input"
+        placeholder="{{placeholder}}"
+        value="{{textValue}}"
+        bindinput="onTextInput"
+        maxlength="2000"
+        auto-height
+      />
+      <view class="send-btn {{textValue ? 'active' : ''}}" bindtap="sendText">
+        <text>发送</text>
+      </view>
+    </view>
+  </view>
+</view>

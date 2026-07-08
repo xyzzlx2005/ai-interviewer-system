@@ -1,0 +1,21 @@
+.ar-page { min-height: 100vh; background: #F9FAFB; }
+.loading-spinner { width: 48rpx; height: 48rpx; border: 4rpx solid #E5E7EB; border-top-color: #6366F1; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.ar-content { padding: 24rpx; }
+.ar-header { text-align: center; padding: 32rpx 0; }
+.ar-title { font-size: 36rpx; font-weight: 700; color: #1F2937; }
+.holland-item { margin-bottom: 16rpx; }
+.holland-head { display: flex; justify-content: space-between; margin-bottom: 8rpx; }
+.holland-label { font-size: 26rpx; color: #374151; }
+.holland-score { font-size: 26rpx; font-weight: 600; color: #6366F1; }
+.holland-bar { height: 12rpx; background: #F3F4F6; border-radius: 6rpx; overflow: hidden; }
+.holland-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 6rpx; }
+.mbti-type { text-align: center; padding: 40rpx 0; }
+.mbti-code { font-size: 72rpx; font-weight: 700; color: #6366F1; letter-spacing: 12rpx; }
+.mbti-item { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.mbti-label { width: 80rpx; font-size: 24rpx; color: #6B7280; }
+.mbti-bar { flex: 1; height: 16rpx; background: #F3F4F6; border-radius: 8rpx; overflow: hidden; }
+.mbti-fill { height: 100%; background: linear-gradient(90deg, #667eea, #764ba2); border-radius: 8rpx; }
+.mbti-value { width: 60rpx; font-size: 24rpx; color: #6366F1; font-weight: 500; text-align: right; }
+.report-section { margin-top: 32rpx; background: #fff; border-radius: 16rpx; padding: 24rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; color: #1F2937; display: block; margin-bottom: 12rpx; }
+.report-text { font-size: 26rpx; color: #374151; line-height: 1.8; }
