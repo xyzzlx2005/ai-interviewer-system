@@ -14,7 +14,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import async_session
 from app.models.article import Article, ArticleCategory, ArticleTag
 
-
 CATEGORIES = [
     {"name": "面试基础", "slug": "basics", "level": 1, "sort_order": 1, "icon": "book-open",
      "description": "面试礼仪、流程、准备指南"},

@@ -15,7 +15,7 @@
 - 所有端点通过 JWT 认证保护
 """
 
-from fastapi import APIRouter, Depends, File, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Query, Request, UploadFile, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -40,6 +40,7 @@ from app.schemas.interview import (
 from app.services.asr_service import AsrService
 from app.services.interview_service import InterviewService
 from app.services.report_service import ReportService
+from app.services.user_operation_log_service import UserOperationLogService
 
 router = APIRouter(prefix="/api/interview", tags=["interview"])
 
@@ -50,7 +51,8 @@ router = APIRouter(prefix="/api/interview", tags=["interview"])
     status_code=status.HTTP_201_CREATED,
 )
 async def create_session(
-    request: CreateSessionRequest,
+    request: Request,
+    session_request: CreateSessionRequest,
     current_user: CurrentUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> SessionResponse:
@@ -61,11 +63,30 @@ async def create_session(
     - 难度等级 1-5（默认 3）
     - 第一题从题库按难度抽取
     """
-    return await InterviewService.create_session(
+    result = await InterviewService.create_session(
         db=db,
         user_id=current_user.user_id,
-        request=request,
+        request=session_request,
     )
+
+    ip = request.client.host if request.client else None
+    user_agent = request.headers.get("user-agent")
+    await UserOperationLogService.log_operation(
+        db,
+        user_id=current_user.user_id,
+        operation_type="interview_start",
+        target_type="interview",
+        target_id=result.session_id,
+        detail={
+            "position_id": session_request.position_id,
+            "difficulty": session_request.difficulty,
+        },
+        ip_address=ip,
+        user_agent=user_agent,
+    )
+    await db.commit()
+
+    return result
 
 
 @router.get("/sessions", response_model=list[SessionListItem])
@@ -135,6 +156,7 @@ async def next_question(
     response_model=EndSessionResponse,
 )
 async def end_session(
+    request: Request,
     session_id: int,
     current_user: CurrentUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
@@ -146,11 +168,30 @@ async def end_session(
     - 幂等：已结束的会话重复调用返回相同结果
     - 降级策略：DeepSeek 不可用时使用模板反馈
     """
-    return await InterviewService.end_session(
+    result = await InterviewService.end_session(
         db=db,
         user_id=current_user.user_id,
         session_id=session_id,
     )
+
+    ip = request.client.host if request.client else None
+    user_agent = request.headers.get("user-agent")
+    await UserOperationLogService.log_operation(
+        db,
+        user_id=current_user.user_id,
+        operation_type="interview_end",
+        target_type="interview",
+        target_id=session_id,
+        detail={
+            "final_score": result.final_score,
+            "report_id": result.report_id,
+        },
+        ip_address=ip,
+        user_agent=user_agent,
+    )
+    await db.commit()
+
+    return result
 
 
 @router.post(

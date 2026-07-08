@@ -13,9 +13,11 @@ from app.models.career import (
     UserSkillProgress,
 )
 from app.models.interview import InterviewReport, InterviewSession
+from app.models.operation_log import OperationLog
 from app.models.position import Position
-from app.models.question import Question
+from app.models.question import InterviewQuestion, Question, QuestionCategory
 from app.models.resume import Resume
+from app.models.system_setting import SystemSetting
 from app.models.user import User
 
 __all__ = [
@@ -23,6 +25,8 @@ __all__ = [
     "Resume",
     "Position",
     "Question",
+    "QuestionCategory",
+    "InterviewQuestion",
     "InterviewSession",
     "InterviewReport",
     "CareerAssessment",
@@ -33,4 +37,6 @@ __all__ = [
     "Article",
     "ArticleTag",
     "ArticleTagRelation",
+    "OperationLog",
+    "SystemSetting",
 ]

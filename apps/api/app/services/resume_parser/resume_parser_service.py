@@ -272,10 +272,10 @@ class ResumeParserService:
         """
         import re
 
-        pattern = r"1[3-9]\d{9}"
+        pattern = r"1[3-9]\d[\s\-]?\d{4}[\s\-]?\d{4}"
         match = re.search(pattern, text)
         if match:
-            return match.group(0)
+            return re.sub(r"[\s\-]", "", match.group(0))
 
         return None
 

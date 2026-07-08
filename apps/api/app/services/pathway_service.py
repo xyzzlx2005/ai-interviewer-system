@@ -20,6 +20,9 @@ from app.models.career import CareerPathway, UserPathwayProgress, UserSkillProgr
 from app.models.position import Position
 from app.services.ai_service import DeepSeekService
 from app.services.pathway_templates import PATHWAY_TEMPLATES
+from app.services.pathway_templates_extended import EXTENDED_PATHWAY_TEMPLATES
+
+_ALL_PATHWAY_TEMPLATES = PATHWAY_TEMPLATES + EXTENDED_PATHWAY_TEMPLATES
 
 # AI 建议生成预计时间（秒）
 _ESTIMATED_ADVICE_TIME = 8
@@ -484,7 +487,7 @@ class PathwayService:
         """初始化路径模板种子数据"""
         logger.info("初始化职业路径种子数据...")
 
-        for template in PATHWAY_TEMPLATES:
+        for template in _ALL_PATHWAY_TEMPLATES:
             # 检查岗位是否存在
             result = await db.execute(
                 select(Position).where(Position.id == template["position_id"])
@@ -498,7 +501,6 @@ class PathwayService:
                     title=template["position_title"],
                     category="技术",
                     description=template["description"],
-                    requirements=[],
                 )
                 db.add(position)
 
@@ -523,7 +525,7 @@ class PathwayService:
             db.add(pathway)
 
         await db.flush()
-        logger.info(f"职业路径种子数据初始化完成，共 {len(PATHWAY_TEMPLATES)} 条")
+        logger.info(f"职业路径种子数据初始化完成，共 {len(_ALL_PATHWAY_TEMPLATES)} 条")
 
     # ========== 后台生成 AI 建议 ==========
 

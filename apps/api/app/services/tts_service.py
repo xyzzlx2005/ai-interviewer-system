@@ -96,12 +96,12 @@ class TTSService:
 
         # 5. 按配置的 provider 生成，失败自动降级
         providers = []
-        if settings.TTS_PROVIDER == "baidu":
-            providers = ["baidu", "edge"]
-        elif settings.TTS_PROVIDER == "edge":
+        if settings.TTS_PROVIDER == "edge":
             providers = ["edge", "baidu"]
-        else:
+        elif settings.TTS_PROVIDER == "baidu":
             providers = ["baidu", "edge"]
+        else:
+            providers = ["edge", "baidu"]
 
         for provider in providers:
             try:
@@ -209,14 +209,32 @@ class TTSService:
     async def _edge_tts(text: str, file_path: Path) -> bool:
         """Edge TTS 合成（降级备选）
 
+        超时保护：15s（asyncio.wait_for），防止 WebSocket 连接微软服务时无限期挂起。
+        百度 TTS 已有 30s httpx 超时，Edge TTS 作为备选需独立超时控制。
+
         Returns:
             True 表示成功，False 表示失败
         """
-        try:
+        import asyncio
+
+        _edge_tts_timeout = 15.0  # Edge TTS 合成超时（秒）
+
+        async def _do_save() -> None:
             voice = settings.EDGE_TTS_VOICE
             communicate = edge_tts.Communicate(text, voice)
             await communicate.save(str(file_path))
+
+        try:
+            await asyncio.wait_for(_do_save(), timeout=_edge_tts_timeout)
             return True
+        except TimeoutError:
+            logger.warning(f"Edge TTS 超时（>{_edge_tts_timeout}s），清理可能损坏的文件")
+            if file_path.exists():
+                try:
+                    file_path.unlink()
+                except Exception:
+                    pass
+            return False
         except Exception as e:
             logger.warning(f"Edge TTS 失败: error_type={type(e).__name__}")
             return False

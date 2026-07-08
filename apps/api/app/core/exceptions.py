@@ -27,6 +27,7 @@ class ErrorCode(StrEnum):
     AUTH_004 = "AUTH_004"  # 用户名或密码错误
     AUTH_005 = "AUTH_005"  # 权限不足
     AUTH_006 = "AUTH_006"  # 微信登录失败
+    AUTH_007 = "AUTH_007"  # 账号已被禁用
 
     # 资源不存在（404）
     NOT_FOUND_001 = "NOT_FOUND_001"  # 用户不存在
@@ -36,12 +37,16 @@ class ErrorCode(StrEnum):
     NOT_FOUND_005 = "NOT_FOUND_005"  # 优化记录不存在
     NOT_FOUND_006 = "NOT_FOUND_006"  # 文章不存在
     NOT_FOUND_007 = "NOT_FOUND_007"  # 分类不存在
+    NOT_FOUND_008 = "NOT_FOUND_008"  # 标签不存在
+    NOT_FOUND_009 = "NOT_FOUND_009"  # 题目不存在
+    NOT_FOUND_010 = "NOT_FOUND_010"  # 题目分类不存在
 
     # 业务错误（400/409）
     BUSINESS_001 = "BUSINESS_001"  # 会话已结束
     BUSINESS_002 = "BUSINESS_002"  # 回答内容为空
     BUSINESS_003 = "BUSINESS_003"  # 面试题已用完
     BUSINESS_004 = "BUSINESS_004"  # 面试超时
+    BUSINESS_005 = "BUSINESS_005"  # 题目ID不匹配
 
     # 限流错误（429）
     RATE_LIMIT_001 = "RATE_LIMIT_001"  # 接口调用频率超限
@@ -69,6 +74,7 @@ ERROR_HTTP_STATUS = {
     ErrorCode.AUTH_004: 401,
     ErrorCode.AUTH_005: 403,
     ErrorCode.AUTH_006: 400,
+    ErrorCode.AUTH_007: 403,
     ErrorCode.NOT_FOUND_001: 404,
     ErrorCode.NOT_FOUND_002: 404,
     ErrorCode.NOT_FOUND_003: 404,
@@ -76,10 +82,14 @@ ERROR_HTTP_STATUS = {
     ErrorCode.NOT_FOUND_005: 404,
     ErrorCode.NOT_FOUND_006: 404,
     ErrorCode.NOT_FOUND_007: 404,
+    ErrorCode.NOT_FOUND_008: 404,
+    ErrorCode.NOT_FOUND_009: 404,
+    ErrorCode.NOT_FOUND_010: 404,
     ErrorCode.BUSINESS_001: 400,
     ErrorCode.BUSINESS_002: 400,
     ErrorCode.BUSINESS_003: 400,
     ErrorCode.BUSINESS_004: 400,
+    ErrorCode.BUSINESS_005: 400,
     ErrorCode.RATE_LIMIT_001: 429,
     ErrorCode.SERVER_001: 500,
     ErrorCode.SERVER_002: 503,
@@ -101,6 +111,7 @@ ERROR_MESSAGES = {
     ErrorCode.AUTH_004: "用户名或密码错误",
     ErrorCode.AUTH_005: "权限不足",
     ErrorCode.AUTH_006: "微信登录失败",
+    ErrorCode.AUTH_007: "账号已被禁用，请联系管理员",
     ErrorCode.NOT_FOUND_001: "用户不存在",
     ErrorCode.NOT_FOUND_002: "简历不存在",
     ErrorCode.NOT_FOUND_003: "岗位不存在",
@@ -108,10 +119,14 @@ ERROR_MESSAGES = {
     ErrorCode.NOT_FOUND_005: "优化记录不存在",
     ErrorCode.NOT_FOUND_006: "文章不存在",
     ErrorCode.NOT_FOUND_007: "分类不存在",
+    ErrorCode.NOT_FOUND_008: "标签不存在",
+    ErrorCode.NOT_FOUND_009: "题目不存在",
+    ErrorCode.NOT_FOUND_010: "题目分类不存在",
     ErrorCode.BUSINESS_001: "会话已结束",
     ErrorCode.BUSINESS_002: "回答内容为空",
     ErrorCode.BUSINESS_003: "面试题已用完",
     ErrorCode.BUSINESS_004: "面试超时",
+    ErrorCode.BUSINESS_005: "题目ID不匹配",
     ErrorCode.RATE_LIMIT_001: "接口调用频率超限，请稍后再试",
     ErrorCode.SERVER_001: "服务器内部错误",
     ErrorCode.SERVER_002: "数据库连接失败",
@@ -197,6 +212,10 @@ def auth_wx_login_failed(reason: str = "") -> AppException:
     return AppException(ErrorCode.AUTH_006, details={"reason": reason} if reason else None)
 
 
+def auth_user_disabled() -> AppException:
+    return AppException(ErrorCode.AUTH_007)
+
+
 def not_found_user() -> AppException:
     return AppException(ErrorCode.NOT_FOUND_001)
 
@@ -225,6 +244,18 @@ def not_found_category() -> AppException:
     return AppException(ErrorCode.NOT_FOUND_007)
 
 
+def not_found_tag() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_008)
+
+
+def not_found_question() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_009)
+
+
+def not_found_question_category() -> AppException:
+    return AppException(ErrorCode.NOT_FOUND_010)
+
+
 def business_session_ended() -> AppException:
     return AppException(ErrorCode.BUSINESS_001)
 
@@ -239,6 +270,10 @@ def business_questions_exhausted() -> AppException:
 
 def business_interview_timeout() -> AppException:
     return AppException(ErrorCode.BUSINESS_004)
+
+
+def business_invalid_question_id() -> AppException:
+    return AppException(ErrorCode.BUSINESS_005)
 
 
 def rate_limit_exceeded() -> AppException:

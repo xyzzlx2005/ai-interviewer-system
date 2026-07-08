@@ -21,6 +21,7 @@ from app.core.config import settings
 from app.core.exceptions import (
     AppException,
     auth_invalid_credentials,
+    auth_user_disabled,
     auth_wx_login_failed,
     not_found_user,
     param_duplicate,
@@ -35,9 +36,14 @@ WX_CODE2SESSION_URL = "https://api.weixin.qq.com/sns/jscode2session"
 
 @dataclass
 class AuthResult:
-    """认证结果（登录成功后返回，统一处理 user/admin 两种角色）"""
+    """认证结果（登录成功后返回，统一处理 user/admin 两种角色）
 
-    user_id: int  # admin 用 0 表示（不存数据库）
+    说明：
+    - admin 账号现在存储在 users 表中，role="admin"
+    - 保留 .env 虚拟账号作为 fallback（向后兼容）
+    """
+
+    user_id: int  # admin 也有真实的 user_id（存在数据库中）
     role: str  # "user" 或 "admin"
     username: str | None
     nickname: str
@@ -93,16 +99,44 @@ class AuthService:
         return user
 
     @staticmethod
+    async def update_last_login(
+        db: AsyncSession,
+        user_id: int,
+        ip_address: str | None = None,
+    ) -> None:
+        """更新用户最后登录时间和 IP
+
+        Args:
+            db: 数据库会话
+            user_id: 用户 ID
+            ip_address: 登录 IP 地址
+        """
+        if user_id <= 0:
+            return
+
+        from datetime import UTC, datetime
+
+        result = await db.execute(select(User).where(User.id == user_id))
+        user = result.scalar_one_or_none()
+        if user:
+            user.last_login_at = datetime.now(UTC)
+            user.last_login_ip = ip_address
+            await db.flush()
+
+    @staticmethod
     async def authenticate_user(
         db: AsyncSession,
         username: str,
         password: str,
     ) -> AuthResult:
-        """用户名密码登录（含后台固定账号识别）
+        """用户名密码登录（优先数据库 role 方案，.env 虚拟账号为 fallback）
 
         逻辑顺序：
-        1. 如果 username 匹配 ADMIN_USERNAME，走固定账号校验（不查 users 表）
-        2. 否则查 users 表，验证密码
+        1. 查 users 表，根据 username 查找用户
+        2. 如果找到且 role in (admin/super_admin)，返回管理员认证结果
+        3. 如果找到且 role == "user" 且 is_active，返回 user 认证结果
+        4. 如果没找到，检查是否匹配 .env 中的虚拟 admin 账号（向后兼容）
+        5. 都不匹配则返回认证失败
 
         Args:
             db: 数据库会话
@@ -114,47 +148,54 @@ class AuthService:
 
         Raises:
             AppException(AUTH_004): 用户名或密码错误
+            AppException(AUTH_007): 账号已被禁用
         """
-        # 1. 检查是否是后台固定账号
+        # 1. 查 users 表
+        result = await db.execute(select(User).where(User.username == username))
+        user = result.scalar_one_or_none()
+
+        if user is not None and user.hashed_password is not None:
+            # 异步验证密码
+            is_valid = await verify_password(password, user.hashed_password)
+            if not is_valid:
+                logger.warning(f"用户登录失败: 密码错误, username={username}")
+                raise auth_invalid_credentials()
+
+            # 检查账号是否被禁用
+            if not user.is_active:
+                logger.warning(f"用户登录失败: 账号已禁用, user_id={user.id}, username={username}")
+                raise auth_user_disabled()
+
+            role = user.role or "user"
+            logger.info(f"用户登录成功: user_id={user.id}, username={username}, role={role}")
+            return AuthResult(
+                user_id=user.id,
+                role=role,
+                username=user.username,
+                nickname=user.nickname,
+            )
+
+        # 2. Fallback: .env 虚拟 admin 账号（向后兼容，仅当数据库中无 admin 时使用）
         if settings.ADMIN_USERNAME and username == settings.ADMIN_USERNAME:
             if not settings.ADMIN_PASSWORD_HASH:
                 logger.error("ADMIN_PASSWORD_HASH 未配置，无法登录后台账号")
                 raise auth_invalid_credentials()
 
-            # 异步验证密码
             is_valid = await verify_password(password, settings.ADMIN_PASSWORD_HASH)
             if not is_valid:
-                logger.warning(f"后台账号登录失败: 密码错误, username={username}")
+                logger.warning(f"后台虚拟账号登录失败: 密码错误, username={username}")
                 raise auth_invalid_credentials()
 
-            logger.info(f"后台账号登录成功: username={username}")
+            logger.info(f"后台虚拟账号登录成功（fallback）: username={username}")
             return AuthResult(
                 user_id=0,
-                role="admin",
+                role="super_admin",
                 username=username,
-                nickname="管理员",
+                nickname="超级管理员",
             )
 
-        # 2. 查 users 表
-        result = await db.execute(select(User).where(User.username == username))
-        user = result.scalar_one_or_none()
-
-        if user is None or user.hashed_password is None:
-            raise auth_invalid_credentials()
-
-        # 异步验证密码
-        is_valid = await verify_password(password, user.hashed_password)
-        if not is_valid:
-            logger.warning(f"用户登录失败: 密码错误, username={username}")
-            raise auth_invalid_credentials()
-
-        logger.info(f"用户登录成功: user_id={user.id}, username={username}")
-        return AuthResult(
-            user_id=user.id,
-            role="user",
-            username=user.username,
-            nickname=user.nickname,
-        )
+        # 3. 都不匹配
+        raise auth_invalid_credentials()
 
     @staticmethod
     async def wx_login(db: AsyncSession, code: str) -> AuthResult:

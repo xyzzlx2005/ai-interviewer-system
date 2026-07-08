@@ -131,12 +131,13 @@ class DeepSeekService:
         return cls._client
 
     @classmethod
-    async def chat(cls, system_prompt: str, user_prompt: str) -> str | None:
+    async def chat(cls, system_prompt: str, user_prompt: str, max_tokens: int = 500) -> str | None:
         """通用对话接口
 
         Args:
             system_prompt: 系统角色提示词
             user_prompt: 用户消息
+            max_tokens: 最大生成 token 数，默认 500
 
         Returns:
             AI 回复文本，降级时返回 None
@@ -162,7 +163,7 @@ class DeepSeekService:
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": user_prompt},
                     ],
-                    max_tokens=500,
+                    max_tokens=max_tokens,
                     temperature=0.7,
                 ),
                 timeout=settings.DEEPSEEK_TIMEOUT,
@@ -588,15 +589,19 @@ class DeepSeekService:
             f"要求：\n"
             f"1. 建议要具体、可执行\n"
             f"2. 结合岗位特点和学习路径\n"
-            f"3. 输出纯 JSON，不要 markdown 标记"
+            f"3. 输出纯 JSON，不要 markdown 标记\n"
+            f"4. JSON 内容要简洁，每个字段控制在 50 字以内\n"
+            f"5. 必须输出完整的 JSON，不要截断"
         )
 
-        result = await cls.chat(SYSTEM_PROMPT_CAREER_COUNSELOR, prompt)
+        result = await cls.chat(SYSTEM_PROMPT_CAREER_COUNSELOR, prompt, max_tokens=2000)
         if result is None:
+            logger.warning("路径建议生成失败: AI 服务返回 None")
             return None
 
         try:
             cleaned = result.strip()
+            # 移除 markdown 代码块标记
             if cleaned.startswith("```json"):
                 cleaned = cleaned[7:]
             if cleaned.startswith("```"):
@@ -605,6 +610,14 @@ class DeepSeekService:
                 cleaned = cleaned[:-3]
             cleaned = cleaned.strip()
 
+            # 尝试修复不完整的 JSON
+            if not cleaned.endswith("}"):
+                # 找到最后一个完整的对象
+                last_brace = cleaned.rfind("}")
+                if last_brace > 0:
+                    cleaned = cleaned[:last_brace + 1]
+                    logger.info(f"尝试修复不完整的 JSON，截断到位置 {last_brace}")
+
             advice_data = json.loads(cleaned)
 
             # 验证必要字段
@@ -612,13 +625,15 @@ class DeepSeekService:
                 logger.warning("路径建议缺少 advice_list 字段")
                 return None
 
+            logger.info(f"路径建议生成成功: {len(advice_data.get('advice_list', []))} 条建议")
             return advice_data
         except json.JSONDecodeError as e:
             logger.warning(f"路径建议 JSON 解析失败: {e}")
-            logger.debug(f"原始响应: {result[:200]}")
+            logger.warning(f"原始响应长度: {len(result)} 字符")
+            logger.warning(f"原始响应前 500 字符: {result[:500]}")
             return None
         except Exception as e:
-            logger.warning(f"路径建议生成异常: {type(e).__name__}")
+            logger.warning(f"路径建议生成异常: {type(e).__name__}: {e}")
             return None
 
     @staticmethod

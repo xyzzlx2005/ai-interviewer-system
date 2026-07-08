@@ -1,13 +1,13 @@
 """PDF 简历文本提取器
 
-使用 PyPDF2 提取 PDF 文件中的文本内容。
+使用 pypdf 提取 PDF 文件中的文本内容。
 
 注意（P-07）：日志中禁止打印简历文本内容。
 """
 
 from io import BytesIO
 
-from PyPDF2 import PdfReader
+from pypdf import PdfReader
 
 
 class PDFParseError(Exception):

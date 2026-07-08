@@ -14,7 +14,21 @@ from app.core.database import async_session, close_db, init_db
 from app.core.exceptions import ERROR_MESSAGES, AppException, ErrorCode
 from app.core.logging import logger, setup_logger
 from app.core.middleware import add_middlewares
-from app.routers import auth, career, content, interview, resume, tts
+from app.routers import auth, career, content, industry, interview, resume, tts
+from app.routers.admin import (
+    admin_admins_router,
+    admin_auth_router,
+    admin_content_router,
+    admin_dashboard_router,
+    admin_interviews_router,
+    admin_logs_router,
+    admin_profile_router,
+    admin_question_bank_router,
+    admin_settings_router,
+    admin_user_logs_router,
+    admin_users_router,
+)
+from app.seed.admin_seed import seed_admin
 from app.services.content_service import QuestionBankCache
 from app.services.vector_service import VectorService
 
@@ -29,6 +43,12 @@ async def lifespan(app: FastAPI):
     # 1. 初始化数据库（建表）
     await init_db()
     logger.info("数据库初始化完成")
+
+    # 1.5 初始化管理员账号（幂等：已存在则跳过）
+    async with async_session() as db:
+        admin = await seed_admin(db)
+        if admin:
+            logger.info(f"管理员账号就绪: {admin.username}")
 
     # 2. 加载题库到内存（降级兜底缓存）
     async with async_session() as db:
@@ -75,6 +95,20 @@ def create_app() -> FastAPI:
     app.include_router(interview.router)
     app.include_router(tts.router)
     app.include_router(career.router)
+    app.include_router(industry.router)
+
+    # 运营后台路由
+    app.include_router(admin_auth_router)
+    app.include_router(admin_dashboard_router)
+    app.include_router(admin_users_router)
+    app.include_router(admin_logs_router)
+    app.include_router(admin_user_logs_router)
+    app.include_router(admin_content_router)
+    app.include_router(admin_interviews_router)
+    app.include_router(admin_question_bank_router)
+    app.include_router(admin_settings_router)
+    app.include_router(admin_admins_router)
+    app.include_router(admin_profile_router)
 
     # 挂载静态文件目录（TTS 音频文件访问）
     # 路径：/temp/audio/{filename}.mp3

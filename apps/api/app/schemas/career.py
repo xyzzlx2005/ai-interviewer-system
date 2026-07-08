@@ -55,6 +55,8 @@ class StartAssessmentResponse(BaseModel):
     assessment_type: str = Field(..., description="测评类型")
     total_questions: int = Field(..., description="题目总数")
     questions: list[AssessmentQuestion] = Field(default_factory=list, description="题目列表")
+    current_question: int = Field(0, description="当前题目索引（继续测评时使用）")
+    answers: dict = Field(default_factory=dict, description="已答题记录（继续测评时使用）")
 
 
 class SaveProgressResponse(BaseModel):
@@ -311,3 +313,9 @@ class ReportGeneratingResponse(BaseModel):
     status: str = Field(..., description="状态（generating）")
     estimated_time: int = Field(..., description="预计剩余时间（秒）")
     message: str = Field("", description="提示消息")
+
+
+class PathwayListResponse(BaseModel):
+    """路径列表响应"""
+
+    pathways: list[PathwayListItem] = Field(..., description="路径列表")

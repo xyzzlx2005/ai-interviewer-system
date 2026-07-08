@@ -13,6 +13,7 @@
 - 日志中不打印简历内容和优化详情（P-07）
 """
 
+import json
 import re
 import time
 from collections import defaultdict
@@ -25,6 +26,13 @@ from app.core.exceptions import not_found_optimization, rate_limit_exceeded
 from app.core.logging import logger
 from app.models.position import Position
 from app.models.resume import CoverLetterRecord, Resume, ResumeOptimization, SelfIntroRecord
+from app.services.ai_service import DeepSeekService
+from app.services.prompts import (
+    PROMPT_GENERATE_COVER_LETTER,
+    PROMPT_GENERATE_SELF_INTRO,
+    PROMPT_OPTIMIZE_RESUME,
+    SYSTEM_PROMPT_RESUME_OPTIMIZER,
+)
 from app.services.resume_service import ResumeService
 
 # ========== 降级模板 ==========
@@ -228,13 +236,82 @@ class ResumeOptimizeService:
         position_title: str | None,
         optimize_type: str,
     ) -> dict[str, Any] | None:
-        """尝试使用 AI 优化（预留接口，当前返回 None 走降级）
+        """尝试使用 AI 优化简历
 
-        实际 AI 调用需集成 DeepSeek API，此处为占位。
+        Args:
+            resume: 简历对象
+            position_title: 目标岗位名称
+            optimize_type: 优化类型
+
+        Returns:
+            AI 优化结果，失败返回 None 走降级
         """
-        # TODO: 集成 DeepSeek API 实现真实 AI 优化
-        # 暂时返回 None，走降级模板
-        return None
+        try:
+            pos_title = position_title or "目标岗位"
+            job_desc_section = ""
+            if position_title:
+                job_desc_section = f"优化方向：针对{position_title}岗位进行定向优化"
+
+            user_prompt = PROMPT_OPTIMIZE_RESUME.format(
+                position_title=pos_title,
+                education=resume.education or "（未填写）",
+                project_exp=resume.project_exp or "（未填写）",
+                skills=resume.skills or "（未填写）",
+                awards=resume.awards or "（未填写）",
+                optimize_type=optimize_type,
+                job_description_section=job_desc_section,
+            )
+
+            result = await DeepSeekService.chat(
+                system_prompt=SYSTEM_PROMPT_RESUME_OPTIMIZER,
+                user_prompt=user_prompt,
+            )
+
+            if not result:
+                return None
+
+            result = result.strip()
+            if result.startswith("```json"):
+                result = result[7:]
+            if result.startswith("```"):
+                result = result[3:]
+            if result.endswith("```"):
+                result = result[:-3]
+            result = result.strip()
+
+            parsed = json.loads(result)
+
+            improvements = []
+            raw_improvements = parsed.get("improvements", [])
+            if isinstance(raw_improvements, list):
+                for item in raw_improvements:
+                    if isinstance(item, dict):
+                        improvements.append({
+                            "field": item.get("field", "content"),
+                            "original_text": item.get("original_text", ""),
+                            "optimized_text": item.get("optimized_text", ""),
+                            "reason": item.get("reason", ""),
+                        })
+
+            overall_suggestions = parsed.get("overall_suggestions", [])
+            if isinstance(overall_suggestions, str):
+                overall_suggestions = [s.strip() for s in overall_suggestions.split("\n") if s.strip()]
+
+            return {
+                "education": parsed.get("education", resume.education or ""),
+                "project_exp": parsed.get("project_exp", resume.project_exp or ""),
+                "skills": parsed.get("skills", resume.skills or ""),
+                "awards": parsed.get("awards", resume.awards or ""),
+                "improvements": improvements[:8],
+                "overall_suggestions": overall_suggestions[:6],
+            }
+
+        except Exception as e:
+            logger.warning(
+                f"AI 简历优化失败，使用降级模板: "
+                f"user_id={resume.user_id}, error={type(e).__name__}"
+            )
+            return None
 
     @staticmethod
     def _template_optimize(
@@ -747,9 +824,48 @@ class ResumeOptimizeService:
         job_description: str | None,
         style: str,
     ) -> str | None:
-        """尝试使用 AI 生成求职信（预留接口）"""
-        # TODO: 集成 DeepSeek API 实现真实 AI 生成
-        return None
+        """尝试使用 AI 生成求职信
+
+        Args:
+            resume: 简历对象
+            position_title: 目标岗位名称
+            job_description: 岗位描述
+            style: 风格
+
+        Returns:
+            AI 生成的求职信内容，失败返回 None 走降级
+        """
+        try:
+            pos_title = position_title or "贵司相关岗位"
+            job_desc_section = ""
+            if job_description:
+                job_desc_section = f"岗位描述：\n{job_description}"
+
+            user_prompt = PROMPT_GENERATE_COVER_LETTER.format(
+                style=style,
+                position_title=pos_title,
+                education=resume.education or "（未填写）",
+                project_exp=resume.project_exp or "（未填写）",
+                skills=resume.skills or "（未填写）",
+                job_description_section=job_desc_section,
+            )
+
+            result = await DeepSeekService.chat(
+                system_prompt=SYSTEM_PROMPT_RESUME_OPTIMIZER,
+                user_prompt=user_prompt,
+            )
+
+            if not result:
+                return None
+
+            return result.strip()
+
+        except Exception as e:
+            logger.warning(
+                f"AI 求职信生成失败，使用降级模板: "
+                f"user_id={resume.user_id}, error={type(e).__name__}"
+            )
+            return None
 
     @staticmethod
     def _template_cover_letter(
@@ -908,9 +1024,46 @@ class ResumeOptimizeService:
         position_title: str | None,
         duration: str,
     ) -> str | None:
-        """尝试使用 AI 生成自我介绍（预留接口）"""
-        # TODO: 集成 DeepSeek API 实现真实 AI 生成
-        return None
+        """尝试使用 AI 生成自我介绍
+
+        Args:
+            resume: 简历对象
+            position_title: 目标岗位名称
+            duration: 时长版本
+
+        Returns:
+            AI 生成的自我介绍文稿，失败返回 None 走降级
+        """
+        try:
+            pos_title = position_title or "相关岗位"
+            word_count_map = {"1min": "150-200字", "2min": "300-400字", "3min": "500-600字"}
+            word_count = word_count_map.get(duration, "300-400字")
+
+            user_prompt = PROMPT_GENERATE_SELF_INTRO.format(
+                duration=duration,
+                word_count=word_count,
+                position_title=pos_title,
+                education=resume.education or "（未填写）",
+                project_exp=resume.project_exp or "（未填写）",
+                skills=resume.skills or "（未填写）",
+            )
+
+            result = await DeepSeekService.chat(
+                system_prompt=SYSTEM_PROMPT_RESUME_OPTIMIZER,
+                user_prompt=user_prompt,
+            )
+
+            if not result:
+                return None
+
+            return result.strip()
+
+        except Exception as e:
+            logger.warning(
+                f"AI 自我介绍生成失败，使用降级模板: "
+                f"user_id={resume.user_id}, error={type(e).__name__}"
+            )
+            return None
 
     @staticmethod
     def _template_self_intro(

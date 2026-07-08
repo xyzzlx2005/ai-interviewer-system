@@ -43,9 +43,9 @@ class Settings(BaseSettings):
     DEEPSEEK_MOCK_FAILURE: bool = False
 
     # TTS 语音合成配置
-    # 主选：百度智能云 TTS（自然语调、支持情感/风格参数，面试官场景更专业）
-    # 备选：Edge TTS（免费 Neural 语音，百度不可用时自动降级）
-    TTS_PROVIDER: str = "baidu"  # baidu / edge
+    # 主选：Edge TTS（微软神经网络语音，真人效果，免费）
+    # 备选：百度智能云 TTS（Edge不可用时自动降级）
+    TTS_PROVIDER: str = "edge"  # edge / baidu
     TTS_OUTPUT_DIR: str = "./temp/audio"
     # 降级测试开关：设为 true 时模拟 TTS 失败
     TTS_MOCK_FAILURE: bool = False
@@ -62,14 +62,32 @@ class Settings(BaseSettings):
     # 端点：默认 0（标准 mp3）
     BAIDU_TTS_AUE: int = 3  # 3=mp3, 4=pcm-16k, 5=pcm-8k, 6=wav
 
-    # Edge TTS 配置（百度 TTS 不可用时的降级备选）
-    EDGE_TTS_VOICE: str = "zh-CN-XiaoxiaoNeural"
+    # Edge TTS 配置（微软神经网络语音，真人效果）
+    # 推荐中文语音：
+    #   zh-CN-XiaoxiaoNeural  晓晓（女声，自然亲切）
+    #   zh-CN-YunxiNeural     云希（男声，沉稳磁性）
+    #   zh-CN-YunjianNeural   云健（男声，专业稳重，适合面试官）
+    #   zh-CN-XiaoyiNeural    晓伊（女声，活泼灵动）
+    #   zh-CN-YunyangNeural   云扬（男声，新闻播报风格）
+    EDGE_TTS_VOICE: str = "zh-CN-YunjianNeural"
 
     # ASR 配置（spec.md Opt-4：百度智能云免费层 5 万次/日）
     # 音频上传上限（字节，默认 5MB）
     ASR_MAX_AUDIO_SIZE: int = 5 * 1024 * 1024
     # 允许的音频 content_type 白名单
-    ASR_ALLOWED_CONTENT_TYPES: list[str] = ["audio/webm", "audio/wav"]
+    ASR_ALLOWED_CONTENT_TYPES: list[str] = [
+        "audio/webm",
+        "audio/webm;codecs=opus",
+        "audio/wav",
+        "audio/x-wav",
+        "audio/ogg",
+        "audio/ogg;codecs=opus",
+        "video/webm",
+        "video/webm;codecs=opus",
+        "audio/mpeg",
+        "audio/mp4",
+        "audio/aac",
+    ]
     # 百度智能云 ASR 凭据（未配置时降级为 Mock）
     BAIDU_ASR_API_KEY: str | None = None
     BAIDU_ASR_SECRET_KEY: str | None = None
@@ -85,10 +103,14 @@ class Settings(BaseSettings):
     CORS_ORIGINS: list[str] = [
         "http://localhost:5173",  # Web 开发环境
         "http://localhost:5174",  # Admin 开发环境
+        "http://localhost:5175",  # Admin 开发环境（备用端口）
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:5174",
+        "http://127.0.0.1:5175",
     ]
 
     # 限流配置
-    RATE_LIMIT_PER_MINUTE: int = 60
+    RATE_LIMIT_PER_MINUTE: int = 300
 
     class Config:
         env_file = ".env"

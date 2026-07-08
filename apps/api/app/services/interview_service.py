@@ -23,13 +23,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import (
     business_answer_empty,
+    business_invalid_question_id,
     business_session_ended,
     not_found_session,
 )
 from app.core.logging import logger
 from app.models.interview import InterviewSession
 from app.models.position import Position
-from app.models.question import Question
+from app.models.question import InterviewQuestion as Question
 from app.schemas.interview import (
     CreateSessionRequest,
     DialogueLog,
@@ -52,6 +53,7 @@ from app.services.vector_service import VectorService
 _MAX_QUESTIONS = 8  # 默认题目数上限
 _MAX_FOLLOW_UPS = 2  # 每道原题最多追问轮数
 _MAX_DURATION_MINUTES = 30  # 面试时长上限（分钟）
+_MAX_ACTIVE_SESSIONS = 2  # 进行中会话上限（FIFO 淘汰）
 _QUESTION_TYPES = ["技术题", "行为题", "场景题", "压力题"]
 # 压力等级：L1 温和 / L2 普通 / L3 高压
 _PRESSURE_LEVELS = ["L1", "L2", "L3"]
@@ -79,17 +81,21 @@ class InterviewService:
 
         流程：
         1. 验证岗位存在
-        2. 创建会话记录
-        3. 抽第一道题（从题库按难度抽，AI 生成作为可选增强）
-        4. 返回会话信息 + 第一道题
+        2. 检查进行中会话数量，超过上限则 FIFO 淘汰最早的
+        3. 创建会话记录
+        4. 抽第一道题（从题库按难度抽，AI 生成作为可选增强）
+        5. 返回会话信息 + 第一道题
 
         Raises:
             AppException(NOT_FOUND_003): 岗位不存在
         """
-        # 1. 验证岗位存在（校验岗位合法性，结果未使用）
-        await ContentService.get_position_by_id(db, request.position_id)
+        # 1. 验证岗位存在（后续用于生成欢迎语）
+        position = await ContentService.get_position_by_id(db, request.position_id)
 
-        # 2. 创建会话
+        # 2. FIFO 淘汰：进行中会话超过上限时，自动结束最早的
+        await InterviewService._enforce_active_session_limit(db, user_id)
+
+        # 3. 创建会话
         session = InterviewSession(
             user_id=user_id,
             position_id=request.position_id,
@@ -133,10 +139,18 @@ class InterviewService:
             f"position_id={request.position_id}, first_question_id={first_question.id}"
         )
 
-        # 5. 调用 TTS 生成音频（降级时返回空字符串，不影响主流程）
+        # 5. 生成开场欢迎语 TTS（降级时返回空字符串，不影响主流程）
+        # 欢迎语简短，TTS 合成快，不会显著增加首题响应时间
+        greeting_text = (
+            f"你好，欢迎参加{position.title}岗位的模拟面试。"
+            f"我是你的 AI 面试官，面试即将开始，请认真回答每一道题目。"
+        )
+        greeting_audio_url = await TTSService.generate_audio(greeting_text)
+
+        # 6. 调用 TTS 生成第一题音频（降级时返回空字符串，不影响主流程）
         audio_url = await TTSService.generate_audio(first_question.question_text)
 
-        # 6. 构建响应
+        # 7. 构建响应
         question_with_audio = QuestionWithAudio(
             question_id=first_question.id,
             question_text=first_question.question_text,
@@ -147,6 +161,8 @@ class InterviewService:
         return SessionResponse(
             session_id=session.id,
             status="进行中",
+            greeting_audio_url=greeting_audio_url,
+            greeting_text=greeting_text,
             current_question=question_with_audio,
         )
 
@@ -209,6 +225,46 @@ class InterviewService:
             if isinstance(item, dict) and "question_id" in item:
                 dialogue_logs.append(DialogueLog(**item))
 
+        # 计算当前累计得分（进行中会话使用）
+        current_score = 0
+        all_scores = [
+            item["score"]
+            for item in dialogue_logs_raw[1:]
+            if isinstance(item, dict) and "score" in item
+        ]
+        if all_scores:
+            current_score = int(sum(all_scores) / len(all_scores))
+
+        # 进行中会话：返回当前题目信息（用于恢复面试）
+        current_question = None
+        if session.status == "进行中":
+            meta = InterviewService._get_session_meta(session)
+            current_question_id = meta.get("current_question_id", 0)
+
+            # 优先从对话日志中获取当前题目的文本（兼容 question_id=0 的追问场景）
+            current_question_text = ""
+            if dialogue_logs_raw and len(dialogue_logs_raw) > 1:
+                last_item = dialogue_logs_raw[-1]
+                if isinstance(last_item, dict) and "question" in last_item:
+                    current_question_text = last_item.get("question", "")
+
+            question = await InterviewService._get_question_by_id(db, current_question_id)
+
+            # 如果 question_text 为空（question_id=0 的追问场景），使用对话日志中的文本
+            if not question.question_text and current_question_text:
+                question.question_text = current_question_text
+
+            if question.question_text:
+                # TTS 音频（降级时返回空字符串，不影响主流程）
+                audio_url = await TTSService.generate_audio(question.question_text)
+                current_question = QuestionWithAudio(
+                    question_id=question.id,
+                    question_text=question.question_text,
+                    audio_url=audio_url,
+                    avatar_state="说话",
+                    source=question.id == 0 and "ai_generated" or "question_bank",
+                )
+
         return SessionDetail(
             id=session.id,
             position_title=position.title,
@@ -216,6 +272,8 @@ class InterviewService:
             final_score=float(session.final_score) if session.final_score is not None else None,
             feedback=session.feedback,
             dialogue_logs=dialogue_logs,
+            current_question=current_question,
+            current_score=current_score,
             start_time=session.start_time,
             end_time=session.end_time,
         )
@@ -269,6 +327,15 @@ class InterviewService:
         consecutive_high = meta.get("consecutive_high_scores", 0)
         consecutive_low = meta.get("consecutive_low_scores", 0)
 
+        # 4.5 校验 question_id 匹配当前题目（防止并发提交或作弊）
+        expected_question_id = meta.get("current_question_id", 0)
+        if expected_question_id != 0 and question_id != expected_question_id:
+            logger.warning(
+                f"题目ID不匹配: session_id={session_id}, "
+                f"expected={expected_question_id}, got={question_id}"
+            )
+            raise business_invalid_question_id()
+
         # 5. 获取当前题目（用于评分）
         current_question = await InterviewService._get_question_by_id(db, question_id)
 
@@ -282,13 +349,13 @@ class InterviewService:
         ai_quality_score = await DeepSeekService.evaluate_answer(
             position_title=position.title,
             question_text=current_question.question_text,
-            question_type=current_question.question_type,
+            question_type=current_question.interview_type,
             answer=answer,
         )
         score = ScoringService.calculate_question_score(
             answer=answer,
             keywords=current_question.keywords,
-            question_type=current_question.question_type,
+            question_type=current_question.interview_type,
             ai_quality_score=ai_quality_score,
         )
         ai_available = ai_quality_score is not None
@@ -506,46 +573,55 @@ class InterviewService:
         candidate_bonus = int(candidate_question_score * _CANDIDATE_QUESTION_WEIGHT)
         final_score = max(0, min(100, base_score + candidate_bonus))
 
-        # 生成面试反馈
-        dialogue_summary = InterviewService._build_dialogue_summary(dialogue_logs_raw[1:])
-        feedback = await DeepSeekService.generate_feedback(
+        # 先构建模板反馈（降级备用）
+        fallback_feedback = InterviewService._build_fallback_feedback(
             position_title=position.title,
-            dialogue_summary=dialogue_summary,
+            final_score=final_score,
+            question_count=len(all_scores),
         )
-        ai_available = feedback is not None
-        if feedback is None:
-            # 降级：使用模板反馈
-            feedback = InterviewService._build_fallback_feedback(
-                position_title=position.title,
-                final_score=final_score,
-                question_count=len(all_scores),
-            )
 
-        # AI 生成维度评分（更准确）
+        # 第一步：立即保存基础结果，将会话标记为已结束
+        # 这样即使客户端超时断开，数据库中也有完整的结束记录
+        session.status = "已结束"
+        session.end_time = dt.datetime.now(dt.UTC)
+        session.final_score = final_score
+        session.feedback = fallback_feedback
+        await db.flush()
+
+        logger.info(
+            f"面试结束（基础结果已保存）: session_id={session_id}, final_score={final_score}"
+        )
+
+        # 第二步：调用 AI 生成更详细的反馈（带超时降级，不阻塞基础结果返回）
+        dialogue_summary = InterviewService._build_dialogue_summary(dialogue_logs_raw[1:])
+        feedback = fallback_feedback
+        ai_available = False
         ai_dimension_scores = None
-        if ai_available:
-            ai_dimension_scores = await DeepSeekService.generate_dimension_scores(
+
+        try:
+            ai_feedback = await DeepSeekService.generate_feedback(
                 position_title=position.title,
                 dialogue_summary=dialogue_summary,
             )
+            if ai_feedback is not None:
+                feedback = ai_feedback
+                ai_available = True
+                session.feedback = ai_feedback
 
-        # 计算维度得分
+                # AI 可用时，生成维度评分（更准确）
+                ai_dimension_scores = await DeepSeekService.generate_dimension_scores(
+                    position_title=position.title,
+                    dialogue_summary=dialogue_summary,
+                )
+        except Exception as e:
+            logger.warning(f"AI 反馈生成失败，使用模板反馈: {e}")
+
+        # 计算维度得分（公式计算 + AI 可选增强）
         dimension_scores = ScoringService.calculate_dimension_scores(
             final_score=final_score,
             ai_available=ai_available,
             ai_dimension_scores=ai_dimension_scores,
             resilience_scores=resilience_scores,
-        )
-
-        # 更新会话
-        session.status = "已结束"
-        session.end_time = dt.datetime.now(dt.UTC)
-        session.final_score = final_score
-        session.feedback = feedback
-
-        logger.info(
-            f"面试结束: session_id={session_id}, final_score={final_score}, "
-            f"ai_feedback={ai_available}"
         )
 
         # 触发报告生成（异步，不阻塞响应）
@@ -566,6 +642,11 @@ class InterviewService:
                 report_id = report.id
         except Exception as e:
             logger.warning(f"触发报告生成失败: {e}")
+
+        logger.info(
+            f"面试结束完成: session_id={session_id}, final_score={final_score}, "
+            f"ai_feedback={ai_available}"
+        )
 
         return EndSessionResponse(
             session_id=session.id,
@@ -834,8 +915,11 @@ class InterviewService:
                 position_id=position_id,
                 question_text="请介绍一下你的项目经历和技术栈",
                 difficulty=difficulty,
-                question_type="行为题",
+                question_type="short_answer",
+                interview_type="行为题",
                 keywords=["项目", "技术栈"],
+                is_active=True,
+                is_deleted=False,
             )
             return placeholder, "fallback"
         # 随机选一题
@@ -952,6 +1036,61 @@ class InterviewService:
         return session, position
 
     @staticmethod
+    async def _enforce_active_session_limit(db: AsyncSession, user_id: int) -> None:
+        """强制进行中会话数量上限（FIFO 淘汰）
+
+        当进行中会话数量达到上限时，自动结束最早创建的那个。
+        淘汰逻辑：按 start_time 升序排列，结束前 N 个多余的会话。
+        """
+        # 查询当前用户所有进行中的会话（按开始时间升序）
+        stmt = (
+            select(InterviewSession)
+            .where(
+                InterviewSession.user_id == user_id,
+                InterviewSession.status == "进行中",
+            )
+            .order_by(InterviewSession.start_time.asc())
+        )
+        result = await db.execute(stmt)
+        active_sessions = result.scalars().all()
+
+        # 未超过上限，直接返回
+        if len(active_sessions) < _MAX_ACTIVE_SESSIONS:
+            return
+
+        # 计算需要淘汰的数量（保留最新的 _MAX_ACTIVE_SESSIONS - 1 个，给新会话腾位置）
+        need_end_count = len(active_sessions) - (_MAX_ACTIVE_SESSIONS - 1)
+        if need_end_count <= 0:
+            return
+
+        # 结束最早的 N 个会话
+        for session_to_end in active_sessions[:need_end_count]:
+            # 计算已答题目的平均分作为最终得分
+            dialogue_logs_raw = session_to_end.dialogue_logs or []
+            all_scores = [
+                item["score"]
+                for item in dialogue_logs_raw[1:]
+                if isinstance(item, dict) and "score" in item
+            ]
+            if all_scores:
+                final_score = int(sum(all_scores) / len(all_scores))
+            else:
+                final_score = 0
+
+            # 更新会话状态
+            session_to_end.status = "已结束"
+            session_to_end.final_score = final_score
+            session_to_end.feedback = "（面试未完成，因新面试创建而自动结束）"
+            session_to_end.end_time = dt.datetime.now(dt.UTC)
+
+            logger.info(
+                f"FIFO 淘汰进行中会话: session_id={session_to_end.id}, "
+                f"user_id={user_id}, final_score={final_score}"
+            )
+
+        await db.flush()
+
+    @staticmethod
     async def _get_question_by_id(db: AsyncSession, question_id: int) -> Question:
         """根据 ID 获取题目
 
@@ -964,8 +1103,12 @@ class InterviewService:
                 id=0,
                 question_text="",
                 difficulty=3,
-                question_type="行为题",
+                question_type="short_answer",
+                interview_type="行为题",
                 keywords=[],
+                position_id=0,
+                is_active=True,
+                is_deleted=False,
             )
         result = await db.execute(select(Question).where(Question.id == question_id))
         question = result.scalar_one_or_none()
@@ -975,8 +1118,12 @@ class InterviewService:
                 id=question_id,
                 question_text="",
                 difficulty=3,
-                question_type="行为题",
+                question_type="short_answer",
+                interview_type="行为题",
                 keywords=[],
+                position_id=0,
+                is_active=True,
+                is_deleted=False,
             )
         return question
 

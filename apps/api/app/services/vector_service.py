@@ -2,12 +2,14 @@
 
 设计依据（backend-design.md §6.4 / §10.3 / §9.4）：
 - 向量化方案：纯 Python 字符 n-gram 哈希向量（无外部模型依赖，零预算合规）
-  DeepSeek 不提供 embedding API，sentence-transformers 模型体积 80MB+ 可能超 Render 磁盘限制，
-  故采用字符 2-gram 哈希到固定维度（256 维）的简化方案，语义检索能力弱但 MVP 数据量小可接受。
-- 并发安全：asyncio.Lock 互斥锁（读写都加锁，MVP 简化）
+  DeepSeek 官方未提供 embedding API，sentence-transformers 模型体积 80MB+ 超 Render 免费层磁盘限制，
+  故采用字符 2-gram 哈希到固定维度（256 维）的轻量方案。语义检索能力有限，但满足当前 RAG 场景需求。
+  未来若有免费 embedding 方案（如第三方开源 API），可通过 _text_to_vector 方法单点替换。
+- 并发安全：asyncio.Lock 互斥锁（读写都加锁，进程内单实例场景足够）
 - CPU 密集型：FAISS 索引构建/检索用 asyncio.to_thread 丢线程池（backend-design.md §10.5）
 - 日志脱敏：不打印简历文本，仅打印 user_id 和块数（P-07）
 - 降级：索引为空时跳过 RAG 检索，返回空列表，调用方走降级逻辑
+- 可扩展点：_text_to_vector 为唯一向量化入口，替换 embedding 方案时仅需修改此方法
 """
 
 import asyncio

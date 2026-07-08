@@ -31,7 +31,7 @@ from app.core.exceptions import not_found_article, not_found_category, not_found
 from app.core.logging import logger
 from app.models.article import Article, ArticleCategory, ArticleTag, ArticleTagRelation
 from app.models.position import Position
-from app.models.question import Question
+from app.models.question import InterviewQuestion
 
 
 class ContentService:
@@ -77,24 +77,31 @@ class ContentService:
         position_id: int,
         difficulty: int | None = None,
         question_type: str | None = None,
-    ) -> list[Question]:
-        """按岗位获取题目列表
+    ) -> list[InterviewQuestion]:
+        """按岗位获取题目列表（面试引擎用）
 
         Args:
             db: 数据库会话
             position_id: 岗位 ID（必填）
             difficulty: 难度等级（1-5，可选）
-            question_type: 题目类型（可选）
+            question_type: 面试场景类型（技术题/行为题/场景题/压力题，可选）
 
         Returns:
             题目列表（按难度升序）
         """
-        stmt = select(Question).where(Question.position_id == position_id)
+        stmt = (
+            select(InterviewQuestion)
+            .where(
+                InterviewQuestion.position_id == position_id,
+                InterviewQuestion.is_active,
+                ~InterviewQuestion.is_deleted,
+            )
+        )
         if difficulty is not None:
-            stmt = stmt.where(Question.difficulty == difficulty)
+            stmt = stmt.where(InterviewQuestion.difficulty == difficulty)
         if question_type is not None:
-            stmt = stmt.where(Question.question_type == question_type)
-        stmt = stmt.order_by(Question.difficulty.asc())
+            stmt = stmt.where(InterviewQuestion.interview_type == question_type)
+        stmt = stmt.order_by(InterviewQuestion.difficulty.asc())
 
         result = await db.execute(stmt)
         return list(result.scalars().all())
@@ -104,13 +111,13 @@ class QuestionBankCache:
     """内存题库缓存（降级兜底用）
 
     设计说明（backend-design.md §9.5）：
-    - 加载时机：应用启动时从 question_bank 表全量加载
-    - 数据结构：dict[position_id, list[Question]]
-    - 更新时机：MVP 阶段不更新（静态数据）
+    - 加载时机：应用启动时从 interview_questions 表全量加载
+    - 数据结构：dict[position_id, list[InterviewQuestion]]
+    - 更新时机：运营后台编辑题目后可刷新
     - 兜底抽题：random.choice() 随机抽取，去重避免连续重复
     """
 
-    _cache: dict[int, list[Question]] = {}
+    _cache: dict[int, list[InterviewQuestion]] = {}
     _loaded: bool = False
 
     @classmethod
@@ -118,11 +125,16 @@ class QuestionBankCache:
         """从数据库全量加载题库到内存
 
         启动时调用，构建降级缓存。
+        只加载启用且未删除的题目。
         """
-        result = await db.execute(select(Question))
+        stmt = select(InterviewQuestion).where(
+            InterviewQuestion.is_active,
+            ~InterviewQuestion.is_deleted,
+        )
+        result = await db.execute(stmt)
         questions = result.scalars().all()
 
-        cache: dict[int, list[Question]] = {}
+        cache: dict[int, list[InterviewQuestion]] = {}
         for q in questions:
             cache.setdefault(q.position_id, []).append(q)
 
@@ -136,7 +148,7 @@ class QuestionBankCache:
         return cls._loaded
 
     @classmethod
-    def get_questions_by_position(cls, position_id: int) -> list[Question]:
+    def get_questions_by_position(cls, position_id: int) -> list[InterviewQuestion]:
         """获取指定岗位的题目列表（从缓存）"""
         return cls._cache.get(position_id, [])
 
@@ -145,7 +157,7 @@ class QuestionBankCache:
         cls,
         position_id: int,
         exclude_ids: set[int] | None = None,
-    ) -> Question | None:
+    ) -> InterviewQuestion | None:
         """随机抽取一道题（降级兜底用）
 
         Args:
@@ -163,7 +175,6 @@ class QuestionBankCache:
         if exclude_ids:
             candidates = [q for q in questions if q.id not in exclude_ids]
             if not candidates:
-                # 全部已用完，重置候选（允许重复）
                 candidates = questions
 
         return random.choice(candidates)

@@ -111,6 +111,33 @@ class AssessmentService:
         if assessment_type not in VALID_ASSESSMENT_TYPES:
             raise param_invalid("assessment_type", f"不支持的测评类型: {assessment_type}")
 
+        # 检查是否已有同类型的进行中测评（取最新的一个）
+        existing_result = await db.execute(
+            select(CareerAssessment)
+            .where(
+                CareerAssessment.user_id == user_id,
+                CareerAssessment.assessment_type == assessment_type,
+                CareerAssessment.status == "in_progress",
+            )
+            .order_by(desc(CareerAssessment.created_at))
+        )
+        existing_assessment = existing_result.scalars().first()
+        if existing_assessment:
+            # 返回已有的进行中测评，避免重复创建
+            questions_data = get_questions(assessment_type)
+            questions = [AssessmentQuestion(**q) for q in questions_data]
+            logger.info(
+                f"测评已存在，继续使用: user_id={user_id}, type={assessment_type}, id={existing_assessment.id}"
+            )
+            return StartAssessmentResponse(
+                assessment_id=existing_assessment.id,
+                assessment_type=assessment_type,
+                total_questions=len(questions),
+                questions=questions,
+                current_question=existing_assessment.current_question or 0,
+                answers=existing_assessment.answers or {},
+            )
+
         # 创建测评记录
         assessment = CareerAssessment(
             user_id=user_id,

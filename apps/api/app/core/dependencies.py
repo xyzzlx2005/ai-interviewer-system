@@ -2,9 +2,9 @@
 
 设计要点（backend-design.md §8.4 / §8.7）：
 - get_current_user: JWT 认证依赖，返回 CurrentUser 对象
-- get_current_admin: 管理员权限依赖，验证 role == "admin"
+- get_current_admin: 管理员权限依赖，验证 role 为 admin 或 super_admin
 - JWT 滑动续期：剩余 <3 天时在 X-New-Token 响应头返回新 Token
-- admin 账号不存数据库，通过 .env 配置识别
+- admin 账号存储在 users 表中，role="admin"（.env 虚拟账号为 fallback）
 """
 
 from dataclasses import dataclass
@@ -33,22 +33,29 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 @dataclass
 class CurrentUser:
-    """当前用户信息（统一处理 user/admin 两种角色）
+    """当前用户信息（统一处理 user/admin/super_admin 三种角色）
 
-    admin 账号不存数据库，通过 .env 配置填充虚拟信息。
+    说明：
+    - admin/super_admin 账号存储在 users 表中，role 分别为 "admin" / "super_admin"
+    - .env 虚拟账号为向后兼容的 fallback，此时 user_id=0，role="admin"
     """
 
-    user_id: int  # admin 用 0
-    role: str  # "user" 或 "admin"
+    user_id: int  # admin 正常有真实 ID，fallback 虚拟账号用 0
+    role: str  # "user" / "admin" / "super_admin"
     username: str | None = None
     email: str | None = None
     nickname: str | None = None
     avatar_url: str | None = None
+    is_active: bool = True
     created_at: datetime | None = None
 
     @property
     def is_admin(self) -> bool:
-        return self.role == "admin"
+        return self.role in ("admin", "super_admin")
+
+    @property
+    def is_super_admin(self) -> bool:
+        return self.role == "super_admin"
 
 
 async def get_current_user(
@@ -61,8 +68,8 @@ async def get_current_user(
     流程：
     1. 从 Authorization header 提取 Bearer Token
     2. 解码 JWT，获取 user_id 和 role
-    3. 如果 role == "admin"，返回 .env 配置的 admin 信息
-    4. 如果 role == "user"，从数据库查询用户信息
+    3. 从数据库查询用户信息（统一处理 user/admin）
+    4. 如果是 admin 虚拟账号（user_id=0），从 .env 配置返回
     5. 检查 Token 续期：剩余 <3 天时设置 X-New-Token 响应头
 
     Raises:
@@ -105,25 +112,27 @@ async def get_current_user(
         response.headers["X-New-Token"] = new_token
         logger.debug(f"Token 续期: user_id={user_id}, role={role}")
 
-    # 4. 返回用户信息
-    if role == "admin":
-        # admin 账号不查数据库，从 .env 配置返回
+    # 4. Fallback: .env 虚拟 admin 账号（user_id=0）
+    if role in ("admin", "super_admin") and user_id == 0:
         return CurrentUser(
             user_id=0,
-            role="admin",
+            role="super_admin",
             username=settings.ADMIN_USERNAME,
-            nickname="管理员",
+            nickname="超级管理员",
+            is_active=True,
         )
 
-    # 5. 普通用户：从数据库查询
+    # 5. 从数据库查询（统一处理 user 和 admin）
     user: User = await AuthService.get_user_by_id(db, user_id)
+    user_role = user.role or "user"
     return CurrentUser(
         user_id=user.id,
-        role="user",
+        role=user_role,
         username=user.username,
         email=user.email,
         nickname=user.nickname,
         avatar_url=user.avatar_url,
+        is_active=user.is_active,
         created_at=user.created_at,
     )
 

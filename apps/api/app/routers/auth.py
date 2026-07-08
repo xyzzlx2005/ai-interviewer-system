@@ -14,7 +14,7 @@
 
 from datetime import UTC, datetime
 
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -29,12 +29,17 @@ from app.schemas.auth import (
     WxLoginRequest,
 )
 from app.services.auth_service import AuthService
+from app.services.user_operation_log_service import UserOperationLogService
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 
 @router.post("/register", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
-async def register(request: RegisterRequest, db: AsyncSession = Depends(get_db)):
+async def register(
+    request: Request,
+    register_request: RegisterRequest,
+    db: AsyncSession = Depends(get_db),
+):
     """Web 端用户名注册
 
     - 用户名规则：3-20 字符，字母数字下划线
@@ -43,12 +48,22 @@ async def register(request: RegisterRequest, db: AsyncSession = Depends(get_db))
     """
     user = await AuthService.register_user(
         db=db,
-        username=request.username,
-        password=request.password,
-        nickname=request.nickname,
+        username=register_request.username,
+        password=register_request.password,
+        nickname=register_request.nickname,
     )
 
-    # 生成 JWT
+    ip = request.client.host if request.client else None
+    user_agent = request.headers.get("user-agent")
+    await UserOperationLogService.log_operation(
+        db,
+        user_id=user.id,
+        operation_type="register",
+        ip_address=ip,
+        user_agent=user_agent,
+    )
+    await db.commit()
+
     token = create_access_token(user_id=user.id, role="user")
 
     return AuthResponse(
@@ -65,7 +80,11 @@ async def register(request: RegisterRequest, db: AsyncSession = Depends(get_db))
 
 
 @router.post("/login", response_model=AuthResponse)
-async def login(request: LoginRequest, db: AsyncSession = Depends(get_db)):
+async def login(
+    request: Request,
+    login_request: LoginRequest,
+    db: AsyncSession = Depends(get_db),
+):
     """Web 端用户名密码登录
 
     - 普通用户：查 users 表验证密码
@@ -74,11 +93,22 @@ async def login(request: LoginRequest, db: AsyncSession = Depends(get_db)):
     """
     auth_result = await AuthService.authenticate_user(
         db=db,
-        username=request.username,
-        password=request.password,
+        username=login_request.username,
+        password=login_request.password,
     )
 
-    # 生成 JWT（根据角色设置 role）
+    ip = request.client.host if request.client else None
+    user_agent = request.headers.get("user-agent")
+    if auth_result.role == "user":
+        await UserOperationLogService.log_operation(
+            db,
+            user_id=auth_result.user_id,
+            operation_type="login",
+            ip_address=ip,
+            user_agent=user_agent,
+        )
+        await db.commit()
+
     token = create_access_token(user_id=auth_result.user_id, role=auth_result.role)
 
     return AuthResponse(

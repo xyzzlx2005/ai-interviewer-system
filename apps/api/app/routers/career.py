@@ -1,12 +1,8 @@
 """职业规划路由
 
-对应 openapi.yaml 中的 6 个端点：
-- GET /api/career/assessments - 获取列表
-- POST /api/career/assessments/start - 开始测评
-- GET /api/career/assessments/{id} - 获取详情
-- PUT /api/career/assessments/{id}/progress - 保存进度
-- POST /api/career/assessments/{id}/submit - 提交测评
-- POST /api/career/assessments/{id}/report/regenerate - 重新生成报告
+对应 openapi.yaml 中的端点：
+- 测评相关（6 个）
+- 路径相关（7 个，Task 16）
 
 分层规范：
 - Router 层只做参数解析、调用 Service、返回响应
@@ -14,7 +10,7 @@
 - 所有端点通过 JWT 认证保护
 """
 
-from fastapi import APIRouter, Depends, Query, status
+from fastapi import APIRouter, Depends, Query, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
@@ -22,15 +18,27 @@ from app.core.dependencies import CurrentUser, get_current_user
 from app.schemas.career import (
     AssessmentDetailResponse,
     AssessmentListItem,
+    PathwayDetailResponse,
+    PathwayListResponse,
+    PathwayProgressResponse,
+    PersonalizeRequest,
+    ReportGeneratingResponse,
     SaveProgressRequest,
     SaveProgressResponse,
+    SkillProgressRequest,
+    SkillProgressResponse,
+    SkillTreeResponse,
     StartAssessmentRequest,
     StartAssessmentResponse,
     SubmitAssessmentResponse,
 )
 from app.services.assessment_service import AssessmentService
+from app.services.pathway_service import PathwayService
 
 router = APIRouter(prefix="/api/career", tags=["career"])
+
+
+# ========== 测评相关端点 ==========
 
 
 @router.get("/assessments", response_model=list[AssessmentListItem])
@@ -151,4 +159,159 @@ async def regenerate_report(
         db=db,
         user_id=current_user.user_id,
         assessment_id=assessment_id,
+    )
+
+
+# ========== 路径相关端点（Task 16）==========
+
+
+@router.get("/pathways", response_model=PathwayListResponse)
+async def get_pathway_list(
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> PathwayListResponse:
+    """获取职业路径列表
+
+    获取所有可用的职业路径模板（按岗位分类）。
+    首次访问时自动初始化种子数据。
+    """
+    pathways = await PathwayService.get_pathway_list(db=db)
+    return PathwayListResponse(pathways=pathways)
+
+
+@router.get("/pathways/{position_id}", response_model=PathwayDetailResponse)
+async def get_pathway_detail(
+    position_id: int,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> PathwayDetailResponse:
+    """获取职业路径详情
+
+    获取指定岗位的职业路径详情，包括阶段定义和路径节点数据，
+    以及用户的学习进度信息。
+    - 归属校验：Service 层已处理
+    """
+    return await PathwayService.get_pathway_detail(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
+    )
+
+
+@router.get("/pathways/{position_id}/skills", response_model=SkillTreeResponse)
+async def get_skill_tree(
+    position_id: int,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> SkillTreeResponse:
+    """获取技能树数据
+
+    获取指定岗位的技能树数据及用户学习进度。
+    - 递归合并用户进度信息
+    - 返回进度汇总统计
+    """
+    return await PathwayService.get_skill_tree(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
+    )
+
+
+@router.post(
+    "/pathways/{position_id}/personalize",
+    response_model=ReportGeneratingResponse,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+async def trigger_personalize(
+    position_id: int,
+    request: PersonalizeRequest | None = None,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> ReportGeneratingResponse:
+    """生成个性化路径建议
+
+    异步触发生成个性化路径建议。收集用户画像+面试评估+测评结果，
+    生成个性化发展建议。
+    - 正在生成中时不可重复触发
+    - 降级策略：AI 不可用时自动降级为标准路径
+    """
+    preferences = request.model_dump() if request else {}
+    result = await PathwayService.trigger_personalize(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
+        preferences=preferences,
+    )
+    return ReportGeneratingResponse(**result)
+
+
+@router.get("/pathways/{position_id}/advice")
+async def get_pathway_advice(
+    position_id: int,
+    response: Response,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+):
+    """获取 AI 建议状态与内容
+
+    获取个性化建议的生成状态与内容。
+    - 未触发过时自动触发第一次生成（返回 202）
+    - 生成中返回 202 状态码
+    - 生成完成返回 200 状态码及建议内容
+    """
+    result = await PathwayService.get_advice(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
+    )
+    if result.get("status") == "generating":
+        response.status_code = status.HTTP_202_ACCEPTED
+    return result
+
+
+@router.put(
+    "/pathways/{position_id}/skill-progress",
+    response_model=SkillProgressResponse,
+)
+async def update_skill_progress(
+    position_id: int,
+    request: SkillProgressRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> SkillProgressResponse:
+    """保存技能学习进度
+
+    更新单个技能的学习状态和进度。
+    - 自动更新进度汇总统计
+    - 状态 mastered 时记录完成时间
+    """
+    return await PathwayService.update_skill_progress(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
+        skill_id=request.skill_id,
+        status=request.status,
+        progress=request.progress,
+    )
+
+
+@router.get(
+    "/pathways/{position_id}/progress",
+    response_model=PathwayProgressResponse,
+)
+async def get_overall_progress(
+    position_id: int,
+    current_user: CurrentUser = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> PathwayProgressResponse:
+    """获取整体路径进度
+
+    获取用户在该路径上的整体学习进度统计。
+    - 路径进度：当前阶段、已完成节点、完成率
+    - 技能进度：已掌握/学习中/未开始数量、整体进度
+    """
+    return await PathwayService.get_overall_progress(
+        db=db,
+        user_id=current_user.user_id,
+        position_id=position_id,
     )

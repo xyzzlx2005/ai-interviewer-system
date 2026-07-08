@@ -183,7 +183,7 @@ class ProjectsExtractor:
             entry.description = "\n".join(desc_lines).strip()
 
         if not entry.description and entry.name and len(block) == 1:
-            pass
+            entry.description = entry.name
 
         return entry
 

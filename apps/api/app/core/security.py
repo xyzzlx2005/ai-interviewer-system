@@ -2,7 +2,7 @@
 
 设计要点（backend-design.md §8.3 / §8.4）：
 - bcrypt 是 CPU 密集型操作，用 asyncio.to_thread() 包装，避免阻塞事件循环
-- JWT 有效期 7 天，payload 含 sub(user_id) + role(user/admin)
+- JWT 有效期 7 天，payload 含 sub(user_id) + role(user/admin/super_admin)
 - 滑动窗口续期：剩余有效期 < 3 天时，自动生成新 Token
 - salt rounds=12（passlib 默认值，显式声明）
 """
@@ -38,7 +38,7 @@ def create_access_token(
 
     Args:
         user_id: 用户 ID
-        role: 角色（user/admin）
+        role: 角色（user/admin/super_admin）
         expires_delta: 自定义过期时间（可选，默认 7 天）
 
     Returns:

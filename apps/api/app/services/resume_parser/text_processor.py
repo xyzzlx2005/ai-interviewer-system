@@ -45,6 +45,7 @@ class TextProcessor:
         "skills",
         "technical skills",
         "skills & expertise",
+        "skills & technologies",
         "projects",
         "project experience",
         "work experience",
@@ -74,6 +75,9 @@ class TextProcessor:
             清洗后的文本
         """
         text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
+
+        text = text.replace("\u00a0", " ").replace("\u2002", " ").replace("\u3000", " ")
+        text = text.replace("\u200b", "").replace("\ufeff", "")
 
         text = re.sub(r"[ \t]+", " ", text)
 
@@ -122,17 +126,34 @@ class TextProcessor:
         """
         line_lower = line.lower().strip()
 
+        if not line_lower:
+            return None
+
+        if line_lower.startswith("•") or line_lower.startswith("-") or line_lower.startswith("*"):
+            return None
+
         line_clean = re.sub(r"[^\w\u4e00-\u9fa5]", "", line_lower)
+
+        if len(line_clean) > 20:
+            return None
 
         for header in TextProcessor.SECTION_HEADERS:
             header_clean = re.sub(r"[^\w\u4e00-\u9fa5]", "", header)
-            if line_clean == header_clean or line_clean.startswith(header_clean):
+            if line_clean == header_clean:
                 return TextProcessor._normalize_section_name(header)
+            if line_clean.startswith(header_clean):
+                rest = line_clean[len(header_clean):]
+                if len(rest) <= 2:
+                    return TextProcessor._normalize_section_name(header)
 
         for header in TextProcessor.ENGLISH_HEADERS:
             header_clean = re.sub(r"[^\w]", "", header)
-            if line_clean == header_clean or line_clean.startswith(header_clean):
+            if line_clean == header_clean:
                 return TextProcessor._normalize_section_name(header)
+            if line_clean.startswith(header_clean):
+                rest = line_clean[len(header_clean):]
+                if len(rest) <= 2:
+                    return TextProcessor._normalize_section_name(header)
 
         return None
 
@@ -156,7 +177,7 @@ class TextProcessor:
         ]
         skills_keywords = [
             "技能", "技能特长", "专业技能", "技术栈", "掌握技能",
-            "skills", "technical skills", "skills & expertise",
+            "skills", "technical skills", "skills & expertise", "skills & technologies",
         ]
         projects_keywords = [
             "项目经历", "项目经验", "项目",

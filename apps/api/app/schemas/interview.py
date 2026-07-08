@@ -70,10 +70,18 @@ class QuestionWithAudio(BaseModel):
 
 
 class SessionResponse(BaseModel):
-    """创建会话响应（含第一道题）"""
+    """创建会话响应（含开场欢迎语 + 第一道题）"""
 
     session_id: int = Field(..., description="会话 ID")
     status: str = Field("进行中", description="会话状态（进行中/已结束）")
+    greeting_audio_url: str = Field(
+        "",
+        description="开场欢迎语 TTS 音频 URL（降级时为空字符串，前端直接播放题目）",
+    )
+    greeting_text: str = Field(
+        "",
+        description="开场欢迎语文本（TTS 降级时前端可展示文字）",
+    )
     current_question: QuestionWithAudio = Field(..., description="第一道题目")
 
 
@@ -108,6 +116,10 @@ class SessionDetail(BaseModel):
     final_score: float | None = Field(None, description="最终得分（未结束时为 null）")
     feedback: str | None = Field(None, description="面试反馈")
     dialogue_logs: list[DialogueLog] = Field(default_factory=list, description="对话日志")
+    current_question: QuestionWithAudio | None = Field(
+        None, description="当前题目（进行中会话返回，已结束时为 null）"
+    )
+    current_score: int = Field(0, description="当前累计得分（进行中会话使用）")
     start_time: datetime = Field(..., description="开始时间")
     end_time: datetime | None = Field(None, description="结束时间")
 
