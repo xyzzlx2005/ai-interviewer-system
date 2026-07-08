@@ -64,8 +64,8 @@ export function AssessmentPlayPage() {
 
       setAssessmentId(result.assessment_id)
       setQuestions(result.questions)
-      setCurrentIndex(result.current_index)
-      setAnswers(result.answers)
+      setCurrentIndex(result.current_question || 0)
+      setAnswers(result.answers || {})
       setPageState('ready')
     } catch (err) {
       if (axios.isCancel(err)) {
@@ -93,7 +93,7 @@ export function AssessmentPlayPage() {
       await saveProgress(
         assessmentId,
         {
-          current_index: currentIndex,
+          current_question: currentIndex,
           answers,
         },
         controller.signal,

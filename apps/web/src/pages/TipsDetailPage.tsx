@@ -16,6 +16,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { getArticle, getRelatedArticles, recordArticleView } from '@/services/articleService'
+import { formatDateTime } from '@/lib/format'
 import type { ArticleDetail as ArticleDetailType, ArticleListItem } from '@/types/article'
 
 /**
@@ -164,9 +165,7 @@ export function TipsDetailPage() {
                 <ClockIcon className="size-4" />
                 {article.read_time_minutes} 分钟阅读
               </span>
-              {article.published_at && (
-                <span>{new Date(article.published_at).toLocaleDateString('zh-CN')}</span>
-              )}
+              {article.published_at && <span>{formatDateTime(article.published_at)}</span>}
             </div>
             {article.tags.length > 0 && (
               <div className="flex flex-wrap gap-2 mt-4">

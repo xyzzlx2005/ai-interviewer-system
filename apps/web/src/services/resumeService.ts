@@ -5,7 +5,9 @@
  *  - GET /api/resume → ResumeResponse（404 NOT_FOUND_002 表示未录入）
  *  - PUT /api/resume → ResumeResponse（upsert，更新或新建）
  *
- * 设计约束（宪法 P-06）：MVP 手动录入，不做文件解析。
+ * 功能说明：
+ *  - 手动录入简历（基础录入方式）
+ *  - 文件解析录入（二期功能，见 resumeParserService）
  */
 import { api } from './api'
 import type { ResumeResponse, ResumeUpdateRequest } from '@/types/resume'

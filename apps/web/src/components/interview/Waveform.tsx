@@ -57,8 +57,8 @@ const STATE_WAVE_MAP_JSON =
   '{"idle":"idle-wave","listening":"recording-wave","speaking":"playing-wave"}'
 
 /**
- * 绘制 idle 波形:低频平缓正弦波(2-3 个波峰,青色,缓慢移动)。
- * 呼吸感:amplitude 随时间轻微起伏。
+ * 绘制 idle 波形:低频平缓正弦波(青色霓虹发光,缓慢移动)。
+ * 呼吸感:amplitude 随时间轻微起伏 + 渐变发光效果。
  */
 function drawIdleWave(
   ctx: CanvasRenderingContext2D,
@@ -67,24 +67,55 @@ function drawIdleWave(
   phase: number,
   color: string,
 ): void {
-  const amplitude = height * 0.15
-  const frequency = 2.5 // 波峰数
+  const amplitude = height * 0.15 + Math.sin(phase * 0.5) * height * 0.03
+  const frequency = 2.5
+
+  // 外层发光(模糊大,强度低)
   ctx.beginPath()
   ctx.strokeStyle = color
-  ctx.lineWidth = 2
+  ctx.lineWidth = 4
   ctx.shadowColor = color
-  ctx.shadowBlur = 4
+  ctx.shadowBlur = 12
+  ctx.globalAlpha = 0.4
   for (let x = 0; x <= width; x += 1) {
     const y = height / 2 + Math.sin((x / width) * Math.PI * 2 * frequency + phase) * amplitude
     if (x === 0) ctx.moveTo(x, y)
     else ctx.lineTo(x, y)
   }
   ctx.stroke()
+
+  // 中层发光
+  ctx.beginPath()
+  ctx.lineWidth = 2
+  ctx.shadowBlur = 8
+  ctx.globalAlpha = 0.7
+  for (let x = 0; x <= width; x += 1) {
+    const y = height / 2 + Math.sin((x / width) * Math.PI * 2 * frequency + phase) * amplitude
+    if (x === 0) ctx.moveTo(x, y)
+    else ctx.lineTo(x, y)
+  }
+  ctx.stroke()
+
+  // 核心亮线
+  ctx.beginPath()
+  ctx.lineWidth = 1.5
+  ctx.shadowBlur = 4
+  ctx.globalAlpha = 1
+  ctx.strokeStyle = '#ffffff'
+  for (let x = 0; x <= width; x += 1) {
+    const y = height / 2 + Math.sin((x / width) * Math.PI * 2 * frequency + phase) * amplitude
+    if (x === 0) ctx.moveTo(x, y)
+    else ctx.lineTo(x, y)
+  }
+  ctx.stroke()
+
+  ctx.globalAlpha = 1
+  ctx.shadowBlur = 0
 }
 
 /**
- * 绘制 recording 波形:高幅度随机柱状图(绿色,快速跳动)。
- * 使用多频正弦叠加生成伪随机但平滑的高度,模拟真实收音电平。
+ * 绘制 recording 波形:高幅度随机柱状图(绿色霓虹发光,快速跳动)。
+ * 使用多频正弦叠加生成伪随机但平滑的高度,模拟真实收音电平 + 渐变发光。
  */
 function drawRecordingWave(
   ctx: CanvasRenderingContext2D,
@@ -96,9 +127,25 @@ function drawRecordingWave(
   const barCount = 32
   const barWidth = width / barCount
   const barGap = 2
+
+  // 外层发光层
   ctx.fillStyle = color
   ctx.shadowColor = color
-  ctx.shadowBlur = 4
+  ctx.shadowBlur = 10
+  ctx.globalAlpha = 0.3
+  for (let i = 0; i < barCount; i++) {
+    const seed = i * 0.3 + phase
+    const noise = (Math.sin(seed) + Math.sin(seed * 2.7) + Math.sin(seed * 5.3)) / 3
+    const amplitude = height * 0.4 * (0.4 + Math.abs(noise) * 0.6)
+    const barH = Math.max(3, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x - 1, y - 1, Math.max(1, barWidth - barGap) + 2, barH + 2)
+  }
+
+  // 中层发光
+  ctx.shadowBlur = 6
+  ctx.globalAlpha = 0.6
   for (let i = 0; i < barCount; i++) {
     const seed = i * 0.3 + phase
     const noise = (Math.sin(seed) + Math.sin(seed * 2.7) + Math.sin(seed * 5.3)) / 3
@@ -108,11 +155,32 @@ function drawRecordingWave(
     const y = (height - barH) / 2
     ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
   }
+
+  // 核心高亮层(白色渐变顶部)
+  ctx.shadowBlur = 2
+  ctx.globalAlpha = 1
+  const gradient = ctx.createLinearGradient(0, 0, 0, height)
+  gradient.addColorStop(0, '#ffffff')
+  gradient.addColorStop(0.3, color)
+  gradient.addColorStop(1, color)
+  ctx.fillStyle = gradient
+  for (let i = 0; i < barCount; i++) {
+    const seed = i * 0.3 + phase
+    const noise = (Math.sin(seed) + Math.sin(seed * 2.7) + Math.sin(seed * 5.3)) / 3
+    const amplitude = height * 0.4 * (0.4 + Math.abs(noise) * 0.6)
+    const barH = Math.max(2, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
+  }
+
+  ctx.globalAlpha = 1
+  ctx.shadowBlur = 0
 }
 
 /**
- * 绘制 playing 波形:中等幅度规律波动(粉色,频谱柱状图)。
- * 中间高两边低的频谱形状 + 正弦调制,模拟 TTS 播报规律性。
+ * 绘制 playing 波形:中等幅度规律波动(粉色霓虹发光,频谱柱状图)。
+ * 中间高两边低的频谱形状 + 正弦调制 + 渐变发光效果。
  */
 function drawPlayingWave(
   ctx: CanvasRenderingContext2D,
@@ -124,11 +192,26 @@ function drawPlayingWave(
   const barCount = 40
   const barWidth = width / barCount
   const barGap = 1.5
+
+  // 外层发光层
   ctx.fillStyle = color
   ctx.shadowColor = color
-  ctx.shadowBlur = 4
+  ctx.shadowBlur = 12
+  ctx.globalAlpha = 0.25
   for (let i = 0; i < barCount; i++) {
-    // 频谱形状:中间高两边低(模拟人声能量集中)
+    const centerWeight = 1 - Math.abs((i / barCount - 0.5) * 2)
+    const wave = Math.sin(i * 0.5 + phase * 2) * 0.5 + 0.5
+    const amplitude = height * 0.35 * centerWeight * (0.5 + wave * 0.5)
+    const barH = Math.max(3, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x - 1, y - 1, Math.max(1, barWidth - barGap) + 2, barH + 2)
+  }
+
+  // 中层发光
+  ctx.shadowBlur = 6
+  ctx.globalAlpha = 0.5
+  for (let i = 0; i < barCount; i++) {
     const centerWeight = 1 - Math.abs((i / barCount - 0.5) * 2)
     const wave = Math.sin(i * 0.5 + phase * 2) * 0.5 + 0.5
     const amplitude = height * 0.35 * centerWeight * (0.5 + wave * 0.5)
@@ -137,6 +220,27 @@ function drawPlayingWave(
     const y = (height - barH) / 2
     ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
   }
+
+  // 核心高亮层(渐变)
+  ctx.shadowBlur = 2
+  ctx.globalAlpha = 1
+  const gradient = ctx.createLinearGradient(0, 0, 0, height)
+  gradient.addColorStop(0, '#ffffff')
+  gradient.addColorStop(0.25, color)
+  gradient.addColorStop(1, color)
+  ctx.fillStyle = gradient
+  for (let i = 0; i < barCount; i++) {
+    const centerWeight = 1 - Math.abs((i / barCount - 0.5) * 2)
+    const wave = Math.sin(i * 0.5 + phase * 2) * 0.5 + 0.5
+    const amplitude = height * 0.35 * centerWeight * (0.5 + wave * 0.5)
+    const barH = Math.max(2, amplitude)
+    const x = i * barWidth + barGap / 2
+    const y = (height - barH) / 2
+    ctx.fillRect(x, y, Math.max(1, barWidth - barGap), barH)
+  }
+
+  ctx.globalAlpha = 1
+  ctx.shadowBlur = 0
 }
 
 export function Waveform({ type, width = '100%', height = 40, className }: WaveformProps) {

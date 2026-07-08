@@ -88,6 +88,10 @@ export function StatusIndicator({
   const sizeClass = SIZE_CLASSES[size]
   const { Icon } = config
 
+  const isThinking = state === 'thinking'
+  const isListening = state === 'listening'
+  const isSpeaking = state === 'speaking'
+
   return (
     <div
       data-subrole="status-indicator"
@@ -98,32 +102,70 @@ export function StatusIndicator({
       role="status"
       aria-live="polite"
       aria-label={`面试官状态:${config.text}`}
-      className={cn('inline-flex items-center gap-2 transition-all duration-200', className)}
+      className={cn(
+        'inline-flex items-center gap-2.5 rounded-full px-3 py-1.5 transition-all duration-300',
+        className,
+      )}
+      style={{
+        backgroundColor: `${config.color}12`,
+        border: `1px solid ${config.color}33`,
+        boxShadow: `0 0 15px ${config.color}15, inset 0 1px 0 rgba(255,255,255,0.04)`,
+      }}
     >
-      {/* 状态点:颜色标识 + 动画(speaking/listening 脉冲,thinking 由图标旋转) */}
-      <span
-        data-role="status-dot"
-        className={cn(
-          'inline-block rounded-full',
-          sizeClass.dot,
-          config.animate === 'pulse' && 'animate-pulse',
-        )}
-        style={{ backgroundColor: config.color, boxShadow: `0 0 8px ${config.color}` }}
-        aria-hidden="true"
-      />
-      {/* 状态图标:图标标识(thinking 态旋转) */}
+      {/* 状态点:颜色标识 + 增强发光脉冲动画(thinking 加速) */}
+      <span data-role="status-dot" className="relative inline-flex" aria-hidden="true">
+        {/* 外层扩散光晕 */}
+        <span
+          className={cn(
+            'absolute inline-flex rounded-full opacity-60',
+            sizeClass.dot,
+            isListening && 'animate-ping',
+            isSpeaking && 'animate-ping',
+            isThinking && 'animate-thinking-ping',
+          )}
+          style={{ backgroundColor: config.color }}
+        />
+        {/* 内层发光核心 */}
+        <span
+          className={cn(
+            'relative inline-flex rounded-full',
+            sizeClass.dot,
+            config.animate === 'pulse' && 'animate-pulse',
+            isThinking && 'animate-thinking-pulse',
+          )}
+          style={{
+            backgroundColor: config.color,
+            boxShadow: `
+              0 0 6px ${config.color},
+              0 0 12px ${config.color}aa,
+              0 0 20px ${config.color}55
+            `,
+          }}
+        />
+      </span>
+
+      {/* 状态图标:图标标识 + 发光效果(thinking 态旋转) */}
       <Icon
         data-role="status-icon"
         className={cn(sizeClass.icon, config.animate === 'spin' && 'animate-spin')}
-        style={{ color: config.color }}
+        style={{
+          color: config.color,
+          filter: `drop-shadow(0 0 4px ${config.color}cc) drop-shadow(0 0 8px ${config.color}66)`,
+        }}
         aria-hidden="true"
       />
-      {/* 状态文字:文字标识 */}
+
+      {/* 状态文字:科技感字体 + 发光效果 */}
       {showText && (
         <span
           data-role="status-text"
-          className={cn('font-medium', sizeClass.text)}
-          style={{ color: config.color }}
+          className={cn('font-semibold uppercase tracking-wider', sizeClass.text)}
+          style={{
+            color: config.color,
+            fontFamily: 'var(--font-mono)',
+            textShadow: `0 0 8px ${config.color}80, 0 0 16px ${config.color}40`,
+            letterSpacing: '0.05em',
+          }}
         >
           {config.text}
         </span>

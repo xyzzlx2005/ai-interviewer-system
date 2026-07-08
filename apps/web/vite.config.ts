@@ -27,16 +27,31 @@ export default defineConfig({
     },
   },
   build: {
-    // 构建优化：分包策略，将 vendor 依赖单独打包（Rollup 4 使用函数形式）
+    // 构建优化：分包策略，按功能模块拆分 vendor 依赖
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (
-            id.includes('node_modules/react') ||
-            id.includes('node_modules/react-dom') ||
-            id.includes('node_modules/react-router')
-          ) {
+          if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
             return 'react-vendor'
+          }
+          if (id.includes('node_modules/react-router')) {
+            return 'router-vendor'
+          }
+          if (id.includes('node_modules/lucide-react')) {
+            return 'icon-vendor'
+          }
+          if (id.includes('node_modules/axios')) {
+            return 'http-vendor'
+          }
+          if (
+            id.includes('node_modules/recharts') ||
+            id.includes('node_modules/d3') ||
+            id.includes('node_modules/victory')
+          ) {
+            return 'chart-vendor'
+          }
+          if (id.includes('node_modules/dayjs') || id.includes('node_modules/date-fns')) {
+            return 'date-vendor'
           }
         },
       },

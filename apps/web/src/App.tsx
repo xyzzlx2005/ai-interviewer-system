@@ -22,7 +22,12 @@ function App() {
   return (
     <AuthProvider>
       <ErrorBoundary>
-        <BrowserRouter>
+        <BrowserRouter
+          future={{
+            v7_startTransition: true,
+            v7_relativeSplatPath: true,
+          }}
+        >
           <AuthEventListener />
           <AppRoutes />
           <Toaster />

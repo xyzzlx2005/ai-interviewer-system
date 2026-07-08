@@ -20,7 +20,7 @@
  * 不含数据获取与错误处理逻辑，便于复用与测试。
  */
 import { useNavigate } from 'react-router-dom'
-import { Award, BarChart3, Clock, MessageSquare } from 'lucide-react'
+import { Award, BarChart3, Clock, MessageSquare, Play } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -59,7 +59,7 @@ export function SessionDetail({ session }: SessionDetailProps) {
             <Badge variant={statusBadge.variant}>{statusBadge.label}</Badge>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex flex-col gap-4">
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex items-center gap-2">
               <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -69,9 +69,21 @@ export function SessionDetail({ session }: SessionDetailProps) {
             <div className="flex items-center gap-2">
               <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <dt className="text-sm text-muted-foreground">结束时间</dt>
-              <dd className="text-sm font-medium">{formatDateTime(session.end_time)}</dd>
+              <dd className="text-sm font-medium">
+                {session.end_time ? formatDateTime(session.end_time) : '进行中'}
+              </dd>
             </div>
           </dl>
+          {!isFinished ? (
+            <Button
+              onClick={() => navigate(`/interview/${session.id}`)}
+              className="w-fit gap-2 bg-brand-gradient hover:opacity-90 transition-opacity"
+              data-role="continue-interview-btn"
+            >
+              <Play className="size-4" aria-hidden="true" />
+              继续面试
+            </Button>
+          ) : null}
         </CardContent>
       </Card>
 
@@ -134,7 +146,7 @@ export function SessionDetail({ session }: SessionDetailProps) {
             <p className="text-sm text-muted-foreground">暂无对话记录</p>
           ) : (
             session.dialogue_logs.map((log, index) => (
-              <div key={log.question_id}>
+              <div key={`${log.question_id}-${index}`}>
                 {index > 0 ? <Separator className="my-4" /> : null}
                 <DialogueLogItem log={log} index={index + 1} />
               </div>

@@ -28,20 +28,15 @@
  *  - tablet (768-1023px): 上下堆叠,数字人在上,控制面板在下
  *  - mobile (<768px): 简化单栏,隐藏压力滑块(spec.md §七)
  */
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
-import {
-  ArrowLeftIcon,
-  Loader2Icon,
-  MessageCircleQuestionIcon,
-  MicIcon,
-  SendIcon,
-} from 'lucide-react'
+import { ArrowLeftIcon, Loader2Icon, MessageCircleQuestionIcon, SendIcon } from 'lucide-react'
 
 import { DigitalHuman } from '@/components/interview/DigitalHuman'
 import type { DigitalHumanStatus } from '@/components/interview/digital-human-config'
 import { PressureController, type PressureLevel } from '@/components/interview/PressureController'
 import { QuestionDisplay } from '@/components/interview/QuestionDisplay'
+import { RealtimeVoiceInput } from '@/components/interview/RealtimeVoiceInput'
 import { RoleSelector } from '@/components/interview/RoleSelector'
 import { StatusFooter } from '@/components/interview/StatusFooter'
 import { StatusIndicator, type PanelAvatarState } from '@/components/interview/StatusIndicator'
@@ -60,14 +55,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Textarea } from '@/components/ui/textarea'
-import { useAudioRecorder } from '@/hooks/use-audio-recorder'
-import { useMicrophone } from '@/hooks/use-microphone'
-import { useVad } from '@/hooks/use-vad'
-import { TIMEOUT_ERROR_MESSAGE } from '@/lib/errorCodes'
 import { cn } from '@/lib/utils'
-import { ApiError } from '@/services/api'
 import { candidateQuestion } from '@/services/interviewService'
-import { transcribeAudio } from '@/services/asrService'
 import type { CandidateAnswerResponse, QuestionWithAudio } from '@/types/interview'
 
 export interface InterviewRoomProps {
@@ -110,20 +99,18 @@ export interface InterviewRoomProps {
 
 /**
  * 将 DigitalHumanStatus(5 态)映射为 PanelAvatarState(5 态)。
- * - ended 态由内部 ended 标志驱动(确认结束面试后置 true)
- * - idle/listening/speaking/thinking 直接映射
+ * - idle/listening/speaking/thinking/ended 直接映射
  *
  * 状态映射表(与 spec.md §1.1 状态语义色一致):
- * | avatarStatus | ended   | PanelAvatarState |
- * |--------------|---------|------------------|
- * | idle         | false   | idle             |
- * | listening    | false   | listening        |
- * | speaking     | false   | speaking         |
- * | thinking     | false   | thinking         |
- * | *            | true    | ended            |
+ * | avatarStatus | PanelAvatarState |
+ * |--------------|------------------|
+ * | idle         | idle             |
+ * | listening    | listening        |
+ * | speaking     | speaking         |
+ * | thinking     | thinking         |
+ * | ended        | ended            |
  */
-function mapToPanelState(status: DigitalHumanStatus, ended: boolean): PanelAvatarState {
-  if (ended) return 'ended'
+function mapToPanelState(status: DigitalHumanStatus): PanelAvatarState {
   switch (status) {
     case 'speaking':
       return 'speaking'
@@ -131,29 +118,12 @@ function mapToPanelState(status: DigitalHumanStatus, ended: boolean): PanelAvata
       return 'thinking'
     case 'listening':
       return 'listening'
+    case 'ended':
+      return 'ended'
     case 'idle':
     default:
       return 'idle'
   }
-}
-
-/**
- * ASR 失败提示文案归类（Req-2 子任务 2.4 loading 态与错误处理）。
- *
- * 归类规则（与 api.ts normalizeError 产出的 ApiError 字段对齐）：
- *  - status=0 且 message=TIMEOUT_ERROR_MESSAGE → 识别超时
- *  - status=0（其他）/ 5xx（500/503）→ 语音识别服务暂时不可用
- *  - 其他（4xx 等）→ 通用语音识别失败
- * 注：401 由全局拦截器处理跳转登录，调用方在 toast 前单独判定 isUnauthorized。
- */
-function getAsrErrorMessage(err: ApiError): string {
-  if (err.status === 0 && err.message === TIMEOUT_ERROR_MESSAGE) {
-    return '识别超时，请使用文字输入'
-  }
-  if (err.status === 0 || err.status >= 500) {
-    return '语音识别服务暂时不可用，请使用文字输入'
-  }
-  return '语音识别失败，请使用文字输入'
 }
 
 export function InterviewRoom({
@@ -174,7 +144,6 @@ export function InterviewRoom({
 }: InterviewRoomProps) {
   const [answer, setAnswer] = useState('')
   const [endOpen, setEndOpen] = useState(false)
-  const [ended, setEnded] = useState(false)
   const [pressureLevel, setPressureLevel] = useState<PressureLevel>('mid')
 
   const [candidateQuestionOpen, setCandidateQuestionOpen] = useState(false)
@@ -182,118 +151,12 @@ export function InterviewRoom({
   const [candidateAnswer, setCandidateAnswer] = useState<CandidateAnswerResponse | null>(null)
   const [isCandidateQuestionLoading, setIsCandidateQuestionLoading] = useState(false)
 
-  // 麦克风采集(Req-1 子任务 1.1):为后续 ASR 与全双工打断提供输入源
-  // VAD 语音活动检测(Req-1 子任务 1.2):双阈值 + 持续时间判定语音起止
-  const microphone = useMicrophone()
-  // 音频片段录制(Req-2 子任务 2.2):VAD 检测到说话时录制,结束后产出 Blob 供 ASR 上传
-  const recorder = useAudioRecorder()
-  // ASR 识别中标记:驱动麦克风按钮 loading 态与禁用(Req-2 子任务 2.4)
-  const [isAsrLoading, setIsAsrLoading] = useState(false)
-
-  // Req-4: ASR 连续失败计数器
-  //  - 单次失败(text 为空或 confidence < 0.5):计数 +1,提示改用文字输入
-  //  - 连续 3 次失败:提示建议关闭麦克风
-  //  - 成功识别 / 用户手动关闭麦克风:重置为 0
-  const asrFailureCountRef = useRef(0)
-
-  /**
-   * ASR 上传与结果回填(Req-2 子任务 2.3/2.4 + Req-4 失败提示):
-   *  - toast.loading 跟随识别过程,成功/失败时替换为对应 toast
-   *  - 成功:识别文本追加至回答输入区(支持多次说话累加),重置失败计数
-   *  - Req-4:低置信度(confidence < 0.5)或空文本视为未识别到有效语音,
-   *           不回填文本,计数 +1,连续 3 次后建议关闭麦克风
-   *  - 异常失败:按错误类型(超时/网络/5xx/其他)给出差异化中文提示
-   *  - 401 由全局拦截器处理(跳转登录),此处仅 dismiss loading toast
-   */
-  async function handleAsrTranscribe(blob: Blob) {
-    setIsAsrLoading(true)
-    const toastId = toast.loading('识别中...')
-    try {
-      const result = await transcribeAudio(blob)
-
-      // Req-4: 低置信度/空文本识别失败判断
-      // - confidence < 0.5 或 text 为空 → 视为未识别到有效语音,不回填
-      // - 连续 3 次失败 → 提示建议关闭麦克风改用文字输入
-      if (!result.text || result.confidence < 0.5) {
-        asrFailureCountRef.current += 1
-        if (asrFailureCountRef.current >= 3) {
-          toast.warning('语音识别多次失败，建议关闭麦克风使用文字输入', {
-            id: toastId,
-            duration: 6000,
-          })
-        } else {
-          toast.warning('未识别到有效语音，请尝试文字输入', {
-            id: toastId,
-            duration: 4000,
-          })
-        }
-        return // 不回填文本
-      }
-
-      // 成功:重置失败计数器
-      asrFailureCountRef.current = 0
-      toast.success('识别完成', { id: toastId })
-      setAnswer((prev) => prev + result.text)
-    } catch (err) {
-      if (err instanceof ApiError && err.isUnauthorized) {
-        // 401 由全局拦截器处理(跳转登录),不重复提示
-        toast.dismiss(toastId)
-      } else if (err instanceof ApiError) {
-        toast.error(getAsrErrorMessage(err), { id: toastId })
-      } else {
-        toast.error('语音识别失败，请使用文字输入', { id: toastId })
-      }
-    } finally {
-      setIsAsrLoading(false)
-    }
-  }
-
-  /** VAD 语音结束回调:停止录制,有 Blob 则触发 ASR 上传 */
-  async function handleSpeechEnd() {
-    const blob = await recorder.stopRecording()
-    if (blob) {
-      await handleAsrTranscribe(blob)
-    }
-  }
-
-  // 解构 start/stop 使其作为稳定依赖(useCallback),避免 effect 引用整个 vad 对象导致重跑
-  // onSpeechStart/onSpeechEnd 由 useVad 内部以 ref 持有最新值(advanced-event-handler-refs),
-  // 回调闭包每次渲染刷新,可安全引用 microphone.stream/recorder/handleSpeechEnd/avatarStatus/onUserInterrupt
-  const { start: startVad, stop: stopVad } = useVad({
-    onSpeechStart: () => {
-      if (microphone.stream) {
-        recorder.startRecording(microphone.stream)
-      }
-      // 全双工打断(Req-3 子任务 3.2):speaking 态时用户说话 → 通知 InterviewPage 切 listening + 停止 TTS
-      if (avatarStatus === 'speaking' && onUserInterrupt) {
-        onUserInterrupt()
-      }
-    },
-    onSpeechEnd: () => {
-      void handleSpeechEnd()
-    },
-  })
-
-  // 麦克风流就绪后自动启动 VAD(stream 为 null 时不触发,停止时由 toggle 显式调用 stopVad)
-  useEffect(() => {
-    if (microphone.stream) {
-      startVad(microphone.stream)
-    }
-  }, [microphone.stream, startVad])
-
-  // 麦克风错误统一 toast 提示(权限拒绝/无设备/被占用)
-  useEffect(() => {
-    if (microphone.error) {
-      toast.error(microphone.error)
-    }
-  }, [microphone.error])
-
-  // 题目切换时清空回答框(next_question 成功后 question_id 变化触发)
+  // 题目切换时清空回答框（question_id + question_text 组合标识，兼容追问场景）
   useEffect(() => {
     setAnswer('')
-  }, [question.question_id])
+  }, [question.question_id, question.question_text])
 
-  const panelState = mapToPanelState(avatarStatus, ended)
+  const panelState = mapToPanelState(avatarStatus)
   // 状态联动:speaking/thinking 态右侧控制面板灰度 -30%(spec.md §三 状态-UI 联动矩阵)
   const isControlPanelDimmed = panelState === 'speaking' || panelState === 'thinking'
   // ended 态右侧控制面板禁用(spec.md §三 状态-UI 联动矩阵)
@@ -342,7 +205,6 @@ export function InterviewRoom({
 
   function handleConfirmEnd() {
     setEndOpen(false)
-    setEnded(true)
     onEnd()
   }
 
@@ -361,21 +223,11 @@ export function InterviewRoom({
   }
 
   /**
-   * 麦克风开关切换(Req-1 子任务 1.3):
-   *  - 未激活 → 启动采集,VAD 由 stream 变化的 useEffect 自动启动
-   *  - 已激活 → 停止采集 + 停止 VAD
-   *  - 错误由 microphone.error 变化的 useEffect 统一 toast
+   * 实时语音识别结果回调
+   * 将识别到的文本直接设置到回答框
    */
-  function handleToggleMic() {
-    if (microphone.isActive) {
-      microphone.stop()
-      stopVad()
-      // 停止麦克风时同步停止录制,丢弃未完成的片段(用户主动中断,不上传)
-      void recorder.stopRecording()
-      asrFailureCountRef.current = 0 // Req-4: 重置失败计数器
-    } else {
-      void microphone.start()
-    }
+  function handleVoiceTranscript(text: string) {
+    setAnswer(text)
   }
 
   return (
@@ -394,11 +246,20 @@ export function InterviewRoom({
     >
       {/* ====================================================================
        * 顶层控制区 — 生命周期控制(AI 原生界面协议 §2.4)
+       * 玻璃拟态 + 科技感边框
        * ==================================================================== */}
       <nav
         data-role="top-nav"
         data-lifecycle="session-control"
-        className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b border-border bg-card/80 px-4 backdrop-blur-sm"
+        className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b px-4"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(18, 24, 41, 0.9) 0%, rgba(26, 34, 56, 0.85) 100%)',
+          backdropFilter: 'blur(12px)',
+          WebkitBackdropFilter: 'blur(12px)',
+          borderColor: 'rgba(42, 52, 82, 0.8)',
+          boxShadow: '0 2px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+        }}
       >
         <Button
           type="button"
@@ -408,14 +269,21 @@ export function InterviewRoom({
           aria-label="返回上一页"
           onClick={handleBack}
           disabled={isSubmitting}
-          className="gap-1.5 text-muted-foreground hover:text-foreground"
+          className="gap-1.5 text-muted-foreground hover:text-foreground hover:bg-white/5"
         >
           <ArrowLeftIcon className="size-4" aria-hidden="true" />
           <span className="hidden sm:inline">返回</span>
         </Button>
 
-        <h1 data-role="page-title" className="text-base font-semibold text-foreground">
-          面试舱
+        <h1
+          data-role="page-title"
+          className="text-base font-bold tracking-wider text-foreground"
+          style={{
+            fontFamily: 'var(--font-heading)',
+            textShadow: '0 0 10px rgba(0, 229, 255, 0.3)',
+          }}
+        >
+          <span className="text-primary">▮</span> 面试舱
         </h1>
 
         <div className="ml-auto flex items-center gap-2">
@@ -426,7 +294,10 @@ export function InterviewRoom({
             data-role="secondary-cta"
             onClick={() => setEndOpen(true)}
             disabled={isSubmitting || isControlPanelDisabled}
-            className="border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive"
+            style={{
+              boxShadow: '0 0 10px rgba(255, 82, 82, 0.1)',
+            }}
           >
             结束面试
           </Button>
@@ -439,27 +310,90 @@ export function InterviewRoom({
       <div className="grid flex-1 grid-cols-1 lg:grid-cols-[37.5fr_62.5fr]">
         {/* ----------------------------------------------------------------
          * 左侧主视觉区 — 9:16 半身数字人 + 状态指示器
-         * data-density="low" 提示该区域组件密度低
+         * 玻璃拟态背景 + 科技感边框
          * ---------------------------------------------------------------- */}
         <aside
           data-zone="avatar"
           data-aspect="9:16"
           data-density="low"
           data-sticky="true"
-          className="relative flex flex-col items-center justify-center gap-6 border-b border-border bg-card/50 p-6 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:border-b-0 lg:border-r"
+          className="relative flex flex-col items-center justify-center gap-6 border-b p-6 lg:sticky lg:top-14 lg:max-h-[calc(100vh-3.5rem)] lg:self-start lg:border-b-0 lg:border-r"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(26, 34, 56, 0.6) 0%, rgba(18, 24, 41, 0.8) 100%)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            borderColor: 'rgba(42, 52, 82, 0.6)',
+          }}
         >
-          {/* 装饰性径向光晕(科技舱体氛围,spec.md §二 品牌视觉规范) */}
+          {/* 装饰性径向光晕(科技舱体氛围) */}
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)]"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse at 50% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 60%)',
+            }}
             aria-hidden="true"
           />
 
-          {/* 数字人容器:9:16 半身头像(桌面端 sticky 保持可见) */}
+          {/* 网格纹理背景 */}
+          <div
+            className="pointer-events-none absolute inset-0 opacity-20"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(42, 52, 82, 0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(42, 52, 82, 0.4) 1px, transparent 1px)',
+              backgroundSize: '32px 32px',
+              maskImage: 'radial-gradient(ellipse 70% 50% at 50% 40%, black 20%, transparent 70%)',
+              WebkitMaskImage:
+                'radial-gradient(ellipse 70% 50% at 50% 40%, black 20%, transparent 70%)',
+            }}
+            aria-hidden="true"
+          />
+
+          {/* 数字人容器:科技感玻璃拟态边框 */}
           <div data-role="avatar-container" className="relative z-10 w-full max-w-xs">
-            <div className="relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-b from-card to-background p-4 shadow-[0_0_24px_rgba(56,189,248,0.08)]">
+            <div
+              className="relative rounded-2xl p-5"
+              style={{
+                background:
+                  'linear-gradient(145deg, rgba(26, 34, 56, 0.7) 0%, rgba(18, 24, 41, 0.5) 100%)',
+                backdropFilter: 'blur(10px)',
+                WebkitBackdropFilter: 'blur(10px)',
+                border: '1px solid rgba(0, 229, 255, 0.2)',
+                boxShadow: `
+                  0 0 40px rgba(0, 229, 255, 0.1),
+                  0 8px 32px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.2)
+                `,
+              }}
+            >
+              {/* 角落装饰 - HUD风格 */}
+              <div
+                className="absolute top-3 left-3 size-3 border-t-2 border-l-2"
+                style={{ borderColor: 'rgba(0, 229, 255, 0.5)' }}
+                aria-hidden="true"
+              />
+              <div
+                className="absolute top-3 right-3 size-3 border-t-2 border-r-2"
+                style={{ borderColor: 'rgba(0, 229, 255, 0.5)' }}
+                aria-hidden="true"
+              />
+              <div
+                className="absolute bottom-3 left-3 size-3 border-b-2 border-l-2"
+                style={{ borderColor: 'rgba(0, 229, 255, 0.5)' }}
+                aria-hidden="true"
+              />
+              <div
+                className="absolute bottom-3 right-3 size-3 border-b-2 border-r-2"
+                style={{ borderColor: 'rgba(0, 229, 255, 0.5)' }}
+                aria-hidden="true"
+              />
+
               {/* 装饰性光晕(数字人区域氛围) */}
               <div
-                className="pointer-events-none absolute -top-16 left-1/2 size-48 -translate-x-1/2 rounded-full bg-brand-gradient opacity-[0.08] blur-3xl"
+                className="pointer-events-none absolute -top-8 left-1/2 size-32 -translate-x-1/2 rounded-full opacity-20 blur-2xl"
+                style={{ background: 'linear-gradient(135deg, #00e5ff, #7c4dff)' }}
                 aria-hidden="true"
               />
               <div className="relative z-10">
@@ -477,11 +411,22 @@ export function InterviewRoom({
           <div className="relative z-10">
             <StatusIndicator state={panelState} size="lg" />
           </div>
+
+          {/* ended 态提示：正在生成评分 */}
+          {panelState === 'ended' && isSubmitting && (
+            <div
+              data-role="ended-loading"
+              className="relative z-10 flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-2 text-sm"
+            >
+              <Loader2Icon className="size-4 animate-spin text-primary" aria-hidden="true" />
+              <span className="text-primary-foreground">正在生成最终评分...</span>
+            </div>
+          )}
         </aside>
 
         {/* ----------------------------------------------------------------
          * 右侧控制面板 — 交互矩阵(data-density="high")
-         * 状态联动:speaking/thinking 灰度 -30%,ended 禁用
+         * 玻璃拟态背景 + 科技感边框
          * ---------------------------------------------------------------- */}
         <main
           data-zone="control-matrix"
@@ -489,10 +434,16 @@ export function InterviewRoom({
           data-components="role-selector,pressure-controller,question-display,answer-input"
           data-state={panelState}
           className={cn(
-            'flex flex-col gap-5 bg-card/30 p-4 transition-all duration-200 lg:p-6',
+            'relative flex flex-col gap-5 p-4 transition-all duration-200 lg:p-6',
             isControlPanelDimmed && 'grayscale-[30%]',
             isControlPanelDisabled && 'pointer-events-none opacity-60',
           )}
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(18, 24, 41, 0.4) 0%, rgba(26, 34, 56, 0.3) 100%)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+          }}
         >
           {/* 岗位切换矩阵(Task 8.1,UI 预留) */}
           <section data-subrole="role-selector" className="flex flex-col gap-2">
@@ -527,7 +478,7 @@ export function InterviewRoom({
 
           {/* 回答输入区(AI 原生界面协议 §2.4) */}
           <div data-role="answer-input" className="flex flex-1 flex-col gap-3">
-            <FieldGroup className="flex-1 gap-3">
+            <FieldGroup className="relative flex-1 gap-3">
               <Field>
                 <FieldLabel htmlFor="answer" className="text-sm font-medium">
                   你的回答
@@ -538,12 +489,21 @@ export function InterviewRoom({
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
                   disabled={isSubmitting || isControlPanelDisabled}
-                  placeholder="请在此输入你的回答..."
+                  placeholder="请在此输入你的回答，或使用下方语音输入功能..."
                   aria-describedby="answer-count"
                   className="resize-none bg-input/60 transition-colors focus-visible:ring-primary/30"
                 />
               </Field>
             </FieldGroup>
+
+            {/* 实时语音输入组件 */}
+            <RealtimeVoiceInput
+              onTranscriptChange={handleVoiceTranscript}
+              disabled={isSubmitting || isControlPanelDisabled}
+              avatarStatus={avatarStatus}
+              onUserInterrupt={onUserInterrupt}
+              resetKey={`${question.question_id}-${question.question_text.slice(0, 30)}`}
+            />
 
             <div className="flex items-center justify-between gap-2">
               <span id="answer-count" className="text-xs text-muted-foreground">
@@ -569,64 +529,24 @@ export function InterviewRoom({
                   disabled={isSubmitting || isControlPanelDisabled}
                   className="gap-1.5 bg-brand-gradient font-medium transition-opacity hover:opacity-90"
                 >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
-                      提交中...
-                    </>
-                  ) : (
-                    <>
-                      <SendIcon className="size-4" aria-hidden="true" />
-                      提交回答
-                    </>
-                  )}
+                  <span>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
+                        提交中...
+                      </>
+                    ) : (
+                      <>
+                        <SendIcon className="size-4" aria-hidden="true" />
+                        提交回答
+                      </>
+                    )}
+                  </span>
                 </Button>
               </div>
             </div>
           </div>
         </main>
-      </div>
-
-      {/* ====================================================================
-       * 麦克风控制条(Req-1 子任务 1.3)— 语音输入入口
-       * 位于 StatusFooter 上方,不干扰现有三层分区布局
-       * 激活态天蓝色高亮(spec.md §二 品牌视觉规范)
-       * ==================================================================== */}
-      <div
-        data-role="mic-control-bar"
-        data-zone="mic-control"
-        className="flex items-center justify-end gap-2 border-t border-border bg-card/60 px-4 py-1.5"
-      >
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          data-role="microphone-toggle"
-          data-state={isAsrLoading ? 'recognizing' : microphone.isActive ? 'active' : 'inactive'}
-          aria-label={
-            isAsrLoading ? '语音识别中' : microphone.isActive ? '关闭麦克风' : '开启麦克风'
-          }
-          aria-pressed={microphone.isActive}
-          onClick={handleToggleMic}
-          disabled={isAsrLoading}
-          className={cn(
-            'gap-1.5',
-            microphone.isActive &&
-              'border-primary bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary',
-          )}
-        >
-          {isAsrLoading ? (
-            <>
-              <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
-              <span className="text-xs">识别中...</span>
-            </>
-          ) : (
-            <>
-              <MicIcon className="size-4" aria-hidden="true" />
-              <span className="text-xs">{microphone.isActive ? '麦克风已开' : '麦克风'}</span>
-            </>
-          )}
-        </Button>
       </div>
 
       {/* ====================================================================
@@ -637,6 +557,7 @@ export function InterviewRoom({
         currentRound={questionIndex}
         totalRounds={8}
         state={panelState}
+        isMicActive={false}
         positionTitle={positionTitle}
         currentQuestion={question.question_text}
         finalScore={currentScore}
@@ -681,17 +602,19 @@ export function InterviewRoom({
                 disabled={isCandidateQuestionLoading || !candidateQuestionText.trim()}
                 className="gap-1.5 bg-brand-gradient font-medium"
               >
-                {isCandidateQuestionLoading ? (
-                  <>
-                    <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
-                    思考中...
-                  </>
-                ) : (
-                  <>
-                    <SendIcon className="size-4" aria-hidden="true" />
-                    提交问题
-                  </>
-                )}
+                <span>
+                  {isCandidateQuestionLoading ? (
+                    <>
+                      <Loader2Icon className="size-4 animate-spin" aria-hidden="true" />
+                      思考中...
+                    </>
+                  ) : (
+                    <>
+                      <SendIcon className="size-4" aria-hidden="true" />
+                      提交问题
+                    </>
+                  )}
+                </span>
               </Button>
             </div>
 

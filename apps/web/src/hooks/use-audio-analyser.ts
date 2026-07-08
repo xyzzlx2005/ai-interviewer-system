@@ -216,22 +216,24 @@ export function useAudioAnalyser({
         }
       }
 
-      // 激活被挂起的 AudioContext（浏览器自动播放策略）
-      if (ctx && ctx.state === 'suspended') {
-        try {
-          await ctx.resume()
-        } catch {
-          // resume 失败继续尝试 play
-        }
-      }
-
+      // 先尝试播放，成功后再设置 AudioContext（播放成功说明已有用户手势授权）
       try {
         await audio.play()
         setIsPlaying(true)
         setNeedsActivation(false)
         smoothRmsRef.current = 0
         phaseRef.current = 0
-        if (useAnalyser && analyserRef.current) {
+
+        // 播放成功后再激活 AudioContext（此时已有用户手势授权，不会触发警告）
+        if (ctx && ctx.state === 'suspended') {
+          try {
+            await ctx.resume()
+          } catch {
+            // resume 失败 → 降级为 fallback 动画（不影响声音播放）
+          }
+        }
+
+        if (useAnalyser && analyserRef.current && ctx && ctx.state === 'running') {
           startAnalyserLoop(analyserRef.current)
         } else {
           startFallbackLoop()

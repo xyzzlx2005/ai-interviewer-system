@@ -141,7 +141,7 @@ function RadarChart({ scores, size = 280 }: { scores: DimensionScores; size?: nu
             key={levelIdx}
             d={levelPath}
             fill="none"
-            stroke="hsl(var(--border))"
+            stroke="var(--border)"
             strokeWidth={1}
             opacity={0.6}
           />
@@ -158,7 +158,7 @@ function RadarChart({ scores, size = 280 }: { scores: DimensionScores; size?: nu
             y1={center}
             x2={outer.x}
             y2={outer.y}
-            stroke="hsl(var(--border))"
+            stroke="var(--border)"
             strokeWidth={1}
             opacity={0.4}
           />
@@ -168,11 +168,21 @@ function RadarChart({ scores, size = 280 }: { scores: DimensionScores; size?: nu
       {/* 数据区域填充 */}
       <defs>
         <linearGradient id="radarFill" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity={0.35} />
-          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.25} />
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.5} />
+          <stop offset="100%" stopColor="var(--secondary)" stopOpacity={0.4} />
         </linearGradient>
+        <filter id="radarGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
       </defs>
-      <path d={dataPath} fill="url(#radarFill)" stroke="hsl(var(--accent))" strokeWidth={2} />
+      <path
+        d={dataPath}
+        fill="url(#radarFill)"
+        stroke="var(--primary)"
+        strokeWidth={2.5}
+        filter="url(#radarGlow)"
+      />
 
       {/* 数据点 */}
       {dataPoints.map((p, i) => (
@@ -180,10 +190,10 @@ function RadarChart({ scores, size = 280 }: { scores: DimensionScores; size?: nu
           key={i}
           cx={p.x}
           cy={p.y}
-          r={4}
-          fill="hsl(var(--accent))"
-          stroke="hsl(var(--card))"
-          strokeWidth={2}
+          r={5}
+          fill="var(--primary)"
+          stroke="var(--background)"
+          strokeWidth={2.5}
         />
       ))}
 
@@ -471,7 +481,7 @@ export function InterviewResult({
                   const isExpanded = expandedQuestions.has(q.question_id)
                   return (
                     <div
-                      key={q.question_id}
+                      key={`${q.question_id}-${idx}`}
                       className="overflow-hidden rounded-xl border border-border/60 bg-card transition-shadow duration-200 hover:shadow-sm"
                       data-role="question-review-item"
                       data-question-id={q.question_id}

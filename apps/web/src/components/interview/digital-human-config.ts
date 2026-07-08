@@ -72,13 +72,13 @@ export const AVATAR_EFFECT_CONFIG = {
   endedOpacity: 0.6,
 } as const
 
-/** 5 态表情头像素材路径（Opt-5：多表情 SVG 切换） */
+/** 数字人面试官静态头像（统一形象，通过 CSS 动效表达状态） */
 export const AVATAR_SOURCES: Record<DigitalHumanStatus, string> = {
-  idle: '/avatar/idle.svg',
-  listening: '/avatar/listening.svg',
-  thinking: '/avatar/thinking.svg',
-  speaking: '/avatar/speaking.svg',
-  ended: '/avatar/ended.svg',
+  idle: '/avatar/interviewer.svg',
+  listening: '/avatar/interviewer.svg',
+  thinking: '/avatar/interviewer.svg',
+  speaking: '/avatar/interviewer.svg',
+  ended: '/avatar/interviewer.svg',
 }
 
 /** 数字人动画参数（设计规范 §5.3） */

@@ -176,16 +176,15 @@ export function useVad(options: UseVadOptions = {}): UseVadReturn {
 
       const tick = () => {
         if (!analyserRef.current) {
-          // 已被 stop 清理,退出循环
           return
         }
-        analyser.getByteFrequencyData(dataArray)
-        // RMS 计算: sqrt(sum(byteData[i]^2) / bufferLength) / 255
+        analyser.getByteTimeDomainData(dataArray)
         let sum = 0
         for (let i = 0; i < dataArray.length; i++) {
-          sum += dataArray[i] * dataArray[i]
+          const v = (dataArray[i] - 128) / 128
+          sum += v * v
         }
-        const rms = Math.sqrt(sum / dataArray.length) / 255
+        const rms = Math.sqrt(sum / dataArray.length)
         setVolume(rms)
 
         const now = performance.now()

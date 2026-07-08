@@ -1,4 +1,4 @@
-/** 职业测评相关类型（与 openapi.yaml assessment 标签下的 schema 对齐）
+/** 职业测评相关类型（与 openapi.yaml career 标签下的 schema 对齐）
  *
  * 契约对齐：
  * - AssessmentType          ↔ openapi AssessmentType（holland/mbti）
@@ -6,9 +6,9 @@
  * - ReportStatus            ↔ openapi ReportStatus
  * - AssessmentListItem      ↔ openapi AssessmentListItem
  * - AssessmentQuestion      ↔ openapi AssessmentQuestion
- * - HollandScores           ↔ openapi HollandScores（R/I/A/S/E/C）
+ * - HollandScores           ↔ openapi HollandScores
  * - MbtiDimension           ↔ openapi MbtiDimension
- * - MbtiScores              ↔ openapi MbtiScores（EI/SN/TF/JP）
+ * - MbtiScores              ↔ openapi MbtiScores
  * - StartAssessmentResponse ↔ openapi StartAssessmentResponse
  * - SaveProgressRequest     ↔ openapi SaveProgressRequest
  * - SaveProgressResponse    ↔ openapi SaveProgressResponse
@@ -28,94 +28,92 @@ export type ReportStatus = 'none' | 'generating' | 'completed' | 'failed'
 /** 题目类型：likert（5级量表）或 forced（二选一迫选） */
 export type QuestionType = 'likert' | 'forced'
 
-/** 测评列表项 */
+/** 题目选项（后端返回纯字符串数组，前端按索引作为 value） */
+export type QuestionOption = string
+
+/** 测评列表项（后端字段名） */
 export interface AssessmentListItem {
   id: number
-  type: AssessmentType
+  assessment_type: AssessmentType
   status: AssessmentStatus
   report_status: ReportStatus
-  result_code: string | null
-  progress: number
+  type_code: string | null
+  total_score: number | null
+  is_degraded: boolean
   created_at: string
-  updated_at: string
   completed_at: string | null
 }
 
-/** 测评题目 */
+/** 测评题目（与后端 AssessmentQuestion 对齐） */
 export interface AssessmentQuestion {
-  id: number
+  question_id: number
   question_text: string
-  question_type: QuestionType
-  dimension: string
-  options: QuestionOption[]
-}
-
-/** 题目选项 */
-export interface QuestionOption {
-  value: number | string
-  label: string
+  question_type: 'likert' | 'forced_choice'
+  dimension: string | null
+  options: string[]
 }
 
 /** 霍兰德六维度得分（RIASEC） */
 export interface HollandScores {
-  R: number
-  I: number
-  A: number
-  S: number
-  E: number
-  C: number
+  realistic: number
+  investigative: number
+  artistic: number
+  social: number
+  enterprising: number
+  conventional: number
 }
 
-/** MBTI 维度两极 */
-export type MbtiDimensionPole = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'
-
-/** MBTI 维度（EI/SN/TF/JP） */
+/** MBTI 单维度 */
 export interface MbtiDimension {
-  left: MbtiDimensionPole
-  right: MbtiDimensionPole
+  left_label: string
+  right_label: string
   left_score: number
   right_score: number
+  dominant: string
+  percentage: number
 }
 
 /** MBTI 四维度得分 */
 export interface MbtiScores {
-  EI: MbtiDimension
-  SN: MbtiDimension
-  TF: MbtiDimension
-  JP: MbtiDimension
+  ei: MbtiDimension
+  sn: MbtiDimension
+  tf: MbtiDimension
+  jp: MbtiDimension
 }
 
 /** 开始测评响应 */
 export interface StartAssessmentResponse {
   assessment_id: number
-  type: AssessmentType
-  status: AssessmentStatus
+  assessment_type: AssessmentType
+  total_questions: number
   questions: AssessmentQuestion[]
-  current_index: number
+  current_question: number
   answers: Record<string, number | string>
 }
 
 /** 保存进度请求 */
 export interface SaveProgressRequest {
-  current_index: number
+  current_question: number
   answers: Record<string, number | string>
 }
 
 /** 保存进度响应 */
 export interface SaveProgressResponse {
-  success: boolean
-  updated_at: string
+  assessment_id: number
+  current_question: number
+  saved: boolean
+  version: number
 }
 
 /** 提交测评响应 */
 export interface SubmitAssessmentResponse {
   assessment_id: number
   status: AssessmentStatus
+  type_code: string
+  scores: Record<string, number>
   report_status: ReportStatus
-  result_code: string
-  holland_scores?: HollandScores
-  mbti_scores?: MbtiScores
-  report_id?: number | null
+  report_content: string | null
+  is_degraded: boolean
   consistency_score: number
   is_reliable: boolean
   warnings: string[]
@@ -124,22 +122,16 @@ export interface SubmitAssessmentResponse {
 /** 测评详情响应 */
 export interface AssessmentDetailResponse {
   id: number
-  type: AssessmentType
+  assessment_type: AssessmentType
   status: AssessmentStatus
-  report_status: ReportStatus
-  result_code: string | null
-  questions: AssessmentQuestion[]
+  current_question: number
   answers: Record<string, number | string>
-  current_index: number
-  holland_scores?: HollandScores
-  mbti_scores?: MbtiScores
-  report_content?: string
-  is_degraded?: boolean
-  consistency_score?: number
-  is_reliable?: boolean
-  warnings?: string[]
+  scores: Record<string, number>
+  type_code: string | null
+  report_content: string | null
+  is_degraded: boolean
+  report_status: ReportStatus
   created_at: string
-  updated_at: string
   completed_at: string | null
 }
 

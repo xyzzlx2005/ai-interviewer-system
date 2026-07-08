@@ -50,6 +50,8 @@ export interface StatusFooterProps {
   answerRate?: number
   /** 当前状态 */
   state: PanelAvatarState
+  /** 麦克风是否真正开启（控制波形是否显示为录音状态） */
+  isMicActive?: boolean
   /** 岗位名称(idle 态显示) */
   positionTitle?: string
   /** 当前题目(speaking 态高亮) */
@@ -64,17 +66,18 @@ export interface StatusFooterProps {
 /**
  * 将面板头像状态映射为波形类型。
  * - idle → idle(平缓正弦波)
- * - listening → recording(随机柱状图)
+ * - listening + 麦克风开启 → recording(随机柱状图)
+ * - listening + 麦克风关闭 → idle(平缓正弦波，提示用户点击麦克风)
  * - speaking → playing(规律柱状图)
  * - thinking → idle(思考时也显示平缓波形，保持视觉活跃)
  * - ended → silent(结束时静默)
  */
-function stateToWaveform(state: PanelAvatarState): WaveformType {
+function stateToWaveform(state: PanelAvatarState, isMicActive: boolean): WaveformType {
   switch (state) {
     case 'idle':
       return 'idle'
     case 'listening':
-      return 'recording'
+      return isMicActive ? 'recording' : 'idle'
     case 'speaking':
       return 'playing'
     case 'thinking':
@@ -84,19 +87,29 @@ function stateToWaveform(state: PanelAvatarState): WaveformType {
   }
 }
 
+const STATE_COLORS: Record<PanelAvatarState, string> = {
+  idle: '#00e5ff',
+  listening: '#00e676',
+  thinking: '#ffd740',
+  speaking: '#ff4081',
+  ended: '#64748b',
+}
+
 export function StatusFooter({
   currentRound,
   totalRounds,
-  dimension,
+  dimension: _dimension,
   answerRate,
   state,
+  isMicActive = false,
   positionTitle,
   currentQuestion,
   finalScore,
   onViewReport,
   className,
 }: StatusFooterProps) {
-  const waveformType = stateToWaveform(state)
+  const waveformType = stateToWaveform(state, isMicActive)
+  const stateColor = STATE_COLORS[state]
 
   return (
     <footer
@@ -107,77 +120,192 @@ export function StatusFooter({
       data-update-frequency="1s"
       data-state={state}
       className={cn(
-        'flex flex-wrap items-center justify-between gap-3 border-t border-border bg-card/80 px-4 py-2.5 backdrop-blur-sm transition-all duration-200',
+        'relative flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 transition-all duration-300',
         className,
       )}
+      style={{
+        background:
+          'linear-gradient(180deg, rgba(18, 24, 41, 0.85) 0%, rgba(26, 34, 56, 0.9) 100%)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        borderTop: `1px solid ${stateColor}44`,
+        boxShadow: `
+          0 -4px 20px ${stateColor}12,
+          inset 0 1px 0 rgba(255,255,255,0.04)
+        `,
+      }}
     >
-      {/* 栏 1:轮次指示器(始终显示) */}
+      {/* 顶部发光线条 */}
+      <div
+        className="absolute top-0 left-0 right-0 h-px -translate-y-px"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${stateColor}88 20%, ${stateColor} 50%, ${stateColor}88 80%, transparent)`,
+          boxShadow: `0 0 10px ${stateColor}, 0 0 20px ${stateColor}66`,
+          opacity: state !== 'ended' ? 0.8 : 0.3,
+        }}
+        aria-hidden="true"
+      />
+
+      {/* 角落装饰 - 左上 */}
+      <div
+        className="absolute top-0 left-0 size-4 border-l-2"
+        style={{
+          borderColor: stateColor,
+          borderTop: `2px solid ${stateColor}`,
+          borderTopLeftRadius: '0.5rem',
+          boxShadow: `-2px -2px 8px ${stateColor}66`,
+        }}
+        aria-hidden="true"
+      />
+      {/* 角落装饰 - 右上 */}
+      <div
+        className="absolute top-0 right-0 size-4 border-r-2"
+        style={{
+          borderColor: stateColor,
+          borderTop: `2px solid ${stateColor}`,
+          borderTopRightRadius: '0.5rem',
+          boxShadow: `2px -2px 8px ${stateColor}66`,
+        }}
+        aria-hidden="true"
+      />
+      {/* 栏 1:轮次指示器(始终显示) - 科技感风格 */}
       <div
         data-role="round-indicator"
-        className="flex shrink-0 items-center gap-1.5 text-sm"
+        className="flex shrink-0 items-center gap-1.5"
         aria-live="polite"
+        style={{ fontFamily: 'var(--font-mono)' }}
       >
-        <Hash className="size-3.5 text-muted-foreground" aria-hidden="true" />
-        <span className="text-muted-foreground">轮次:</span>
-        <span className="font-semibold text-foreground">
-          {currentRound}
-          {totalRounds !== undefined ? `/${totalRounds}` : '/?'}
+        <Hash
+          className="size-3.5"
+          style={{ color: stateColor, filter: `drop-shadow(0 0 4px ${stateColor}88)` }}
+          aria-hidden="true"
+        />
+        <span className="text-xs tracking-wider text-muted-foreground uppercase">Round</span>
+        <span
+          className="text-sm font-bold tracking-wider"
+          style={{
+            color: stateColor,
+            textShadow: `0 0 8px ${stateColor}80`,
+          }}
+        >
+          {String(currentRound).padStart(2, '0')}
+          {totalRounds !== undefined ? `/${String(totalRounds).padStart(2, '0')}` : '/--'}
         </span>
       </div>
 
-      {/* 栏 2:维度/状态文本(根据 state 联动) */}
+      {/* 栏 2:维度/状态文本(根据 state 联动) - 科技感发光效果 */}
       <div
         data-role="dimension-tag"
         className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-sm"
         aria-live="polite"
       >
         {state === 'idle' && (
-          <>
-            <Layers className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span className="truncate text-muted-foreground">
-              {positionTitle ? `岗位:${positionTitle}` : '准备就绪'}
-            </span>
-            {dimension && <span className="shrink-0 text-muted-foreground/70">· {dimension}</span>}
-          </>
+          <span className="flex items-center gap-1.5 text-muted-foreground">
+            <Layers className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate text-sm">{positionTitle ? positionTitle : '系统待机'}</span>
+          </span>
         )}
         {state === 'listening' && (
-          <span data-role="status-stream" className="flex items-center gap-1.5 text-[#34D399]">
-            <Radio className="size-3.5 animate-pulse" aria-hidden="true" />
-            <span className="animate-pulse font-medium">收音中...</span>
+          <span
+            data-role="status-stream"
+            className={cn('flex items-center gap-1.5')}
+            style={{
+              color: isMicActive ? STATE_COLORS.listening : '#94a3b8',
+              fontFamily: 'var(--font-mono)',
+              letterSpacing: '0.05em',
+            }}
+          >
+            {isMicActive ? (
+              <>
+                <Radio
+                  className="size-3.5 animate-pulse"
+                  style={{
+                    filter: `drop-shadow(0 0 4px ${STATE_COLORS.listening})`,
+                  }}
+                  aria-hidden="true"
+                />
+                <span
+                  className="animate-pulse font-semibold uppercase text-xs"
+                  style={{ textShadow: `0 0 8px ${STATE_COLORS.listening}80` }}
+                >
+                  RECORDING
+                </span>
+              </>
+            ) : (
+              <>
+                <Radio className="size-3.5" aria-hidden="true" />
+                <span className="font-medium text-xs">等待输入</span>
+              </>
+            )}
           </span>
         )}
         {state === 'thinking' && (
-          <span data-role="status-stream" className="flex items-center gap-1.5 text-[#FBBF24]">
-            <span className="font-medium">AI 分析中...</span>
+          <span
+            data-role="status-stream"
+            className="flex items-center gap-1.5"
+            style={{
+              color: STATE_COLORS.thinking,
+              fontFamily: 'var(--font-mono)',
+              letterSpacing: '0.05em',
+            }}
+          >
+            <span
+              className="animate-thinking-pulse font-semibold uppercase text-xs"
+              style={{ textShadow: `0 0 8px ${STATE_COLORS.thinking}80` }}
+            >
+              ● PROCESSING
+            </span>
           </span>
         )}
         {state === 'speaking' && (
           <span
             data-role="status-stream"
-            className="flex min-w-0 items-center gap-1.5 text-[#F472B6]"
+            className="flex min-w-0 items-center gap-1.5"
+            style={{
+              color: STATE_COLORS.speaking,
+              fontFamily: 'var(--font-mono)',
+            }}
           >
-            <span className="shrink-0 font-medium">正在追问:</span>
-            <span className="truncate">{currentQuestion ?? '播报中...'}</span>
+            <span
+              className="shrink-0 font-semibold uppercase text-xs"
+              style={{
+                textShadow: `0 0 8px ${STATE_COLORS.speaking}80`,
+                letterSpacing: '0.05em',
+              }}
+            >
+              AI:
+            </span>
+            <span className="truncate text-sm">{currentQuestion ?? '播报中...'}</span>
           </span>
         )}
         {state === 'ended' && (
           <span className="flex items-center gap-1.5 text-muted-foreground">
             <Layers className="size-3.5 shrink-0" aria-hidden="true" />
-            <span>面试已结束</span>
+            <span className="font-medium">面试已结束</span>
           </span>
         )}
       </div>
 
-      {/* 栏 3:速率/总分(根据 state 联动) */}
+      {/* 栏 3:速率/总分(根据 state 联动) - 科技感数字字体 */}
       <div
         data-role="speed-indicator"
         className="flex shrink-0 items-center gap-2 text-sm"
         aria-live="polite"
+        style={{ fontFamily: 'var(--font-mono)' }}
       >
         {state === 'ended' ? (
           <>
-            <span className="text-muted-foreground">总分:</span>
-            <span className="bg-brand-gradient bg-clip-text font-bold text-transparent">
+            <span className="text-xs tracking-wider text-muted-foreground uppercase">Score</span>
+            <span
+              className="text-lg font-bold tracking-wider"
+              style={{
+                background: 'linear-gradient(135deg, #00e5ff 0%, #7c4dff 100%)',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                filter: 'drop-shadow(0 0 8px rgba(0, 229, 255, 0.5))',
+              }}
+            >
               {finalScore ?? '--'}
             </span>
             {onViewReport && (
@@ -186,30 +314,50 @@ export function StatusFooter({
                 variant="outline"
                 size="xs"
                 aria-label="查看面试报告"
-                className="border-primary/40 text-primary hover:bg-primary/10"
+                className="gap-1 border-primary/40 text-primary hover:bg-primary/10"
+                style={{
+                  boxShadow: '0 0 10px rgba(0, 229, 255, 0.2)',
+                }}
                 onClick={onViewReport}
               >
                 <FileText className="size-3" aria-hidden="true" />
-                查看报告
+                报告
               </Button>
             )}
           </>
         ) : (
           answerRate !== undefined && (
             <>
-              <Gauge className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              <span className="text-muted-foreground">
-                速率:
-                <span className="font-medium text-foreground">{answerRate.toFixed(1)}s/题</span>
+              <Gauge
+                className="size-3.5"
+                style={{ color: stateColor, filter: `drop-shadow(0 0 3px ${stateColor}66)` }}
+                aria-hidden="true"
+              />
+              <span className="text-xs tracking-wider text-muted-foreground uppercase">Speed</span>
+              <span
+                className="font-bold tracking-wider"
+                style={{
+                  color: stateColor,
+                  textShadow: `0 0 6px ${stateColor}66`,
+                }}
+              >
+                {answerRate.toFixed(1)}s
               </span>
             </>
           )
         )}
       </div>
 
-      {/* 栏 4:波形区域(嵌入 Waveform 组件) */}
-      <div className="flex shrink-0 items-center">
-        <Waveform type={waveformType} height={32} className="w-24" />
+      {/* 栏 4:波形区域(嵌入 Waveform 组件) - 霓虹发光效果 */}
+      <div
+        className="flex shrink-0 items-center rounded-md px-2 py-1"
+        style={{
+          backgroundColor: `${stateColor}0d`,
+          border: `1px solid ${stateColor}22`,
+          boxShadow: `inset 0 0 8px ${stateColor}0a`,
+        }}
+      >
+        <Waveform type={waveformType} height={28} className="w-24" />
       </div>
     </footer>
   )

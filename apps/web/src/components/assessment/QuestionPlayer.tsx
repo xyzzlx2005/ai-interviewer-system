@@ -47,7 +47,7 @@ export function QuestionPlayer({
   const progress = ((currentIndex + 1) / total) * 100
   const isLast = currentIndex === total - 1
   const isFirst = currentIndex === 0
-  const currentAnswer = answers[currentQuestion?.id]
+  const currentAnswer = answers[currentQuestion?.question_id]
 
   const debouncedSave = useCallback(() => {
     if (saveTimerRef.current) {
@@ -70,7 +70,7 @@ export function QuestionPlayer({
 
   function handleAnswer(value: number | string) {
     if (!currentQuestion) return
-    onAnswerChange(currentQuestion.id, value)
+    onAnswerChange(currentQuestion.question_id, value)
     debouncedSave()
   }
 
@@ -152,13 +152,14 @@ export function QuestionPlayer({
             >
               {currentQuestion.question_type === 'likert' ? (
                 <div className="grid grid-cols-5 gap-2">
-                  {currentQuestion.options.map((option) => {
-                    const isSelected = currentAnswer === option.value
+                  {currentQuestion.options.map((optionLabel, index) => {
+                    const value = index + 1
+                    const isSelected = currentAnswer === value
                     return (
                       <button
-                        key={String(option.value)}
+                        key={value}
                         type="button"
-                        onClick={() => handleAnswer(option.value)}
+                        onClick={() => handleAnswer(value)}
                         className={cn(
                           'flex flex-col items-center gap-1.5 rounded-xl border-2 p-3 transition-all duration-200',
                           'hover:border-accent/50 hover:bg-accent/5',
@@ -167,7 +168,7 @@ export function QuestionPlayer({
                             : 'border-border bg-card text-foreground',
                         )}
                         data-role="likert-option"
-                        data-value={option.value}
+                        data-value={value}
                         aria-pressed={isSelected}
                       >
                         <span
@@ -176,10 +177,10 @@ export function QuestionPlayer({
                             isSelected ? 'bg-accent text-white' : 'bg-muted text-muted-foreground',
                           )}
                         >
-                          {option.value}
+                          {value}
                         </span>
                         <span className="text-[10px] leading-tight text-center sm:text-xs">
-                          {option.label}
+                          {optionLabel}
                         </span>
                       </button>
                     )
@@ -187,13 +188,14 @@ export function QuestionPlayer({
                 </div>
               ) : (
                 <div className="space-y-3">
-                  {currentQuestion.options.map((option) => {
-                    const isSelected = currentAnswer === option.value
+                  {currentQuestion.options.map((optionLabel, index) => {
+                    const value = String.fromCharCode(65 + index)
+                    const isSelected = currentAnswer === value
                     return (
                       <button
-                        key={String(option.value)}
+                        key={value}
                         type="button"
-                        onClick={() => handleAnswer(option.value)}
+                        onClick={() => handleAnswer(value)}
                         className={cn(
                           'flex w-full items-start gap-3 rounded-xl border-2 p-4 text-left transition-all duration-200',
                           'hover:border-accent/50 hover:bg-accent/5',
@@ -202,7 +204,7 @@ export function QuestionPlayer({
                             : 'border-border bg-card',
                         )}
                         data-role="forced-option"
-                        data-value={option.value}
+                        data-value={value}
                         aria-pressed={isSelected}
                       >
                         <span
@@ -211,7 +213,7 @@ export function QuestionPlayer({
                             isSelected ? 'bg-accent text-white' : 'bg-muted text-muted-foreground',
                           )}
                         >
-                          {String(option.value)}
+                          {value}
                         </span>
                         <span
                           className={cn(
@@ -219,7 +221,7 @@ export function QuestionPlayer({
                             isSelected ? 'text-accent-foreground' : 'text-foreground',
                           )}
                         >
-                          {option.label}
+                          {optionLabel}
                         </span>
                       </button>
                     )

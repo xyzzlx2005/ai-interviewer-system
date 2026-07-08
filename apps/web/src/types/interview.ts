@@ -41,10 +41,14 @@ export interface CreateSessionRequest {
   pressure_level?: PressureLevel
 }
 
-/** 创建会话响应（含第一道题目） */
+/** 创建会话响应（含开场欢迎语 + 第一道题目） */
 export interface SessionResponse {
   session_id: number
   status: SessionStatus
+  /** 开场欢迎语 TTS 音频 URL（降级时为空字符串，前端直接播放题目） */
+  greeting_audio_url: string
+  /** 开场欢迎语文本（TTS 降级时前端可展示文字） */
+  greeting_text: string
   current_question: QuestionWithAudio
 }
 
@@ -138,6 +142,10 @@ export interface SessionDetail {
   feedback: string | null
   /** 对话日志 */
   dialogue_logs: DialogueLog[]
+  /** 当前题目（进行中会话返回，已结束时为 null） */
+  current_question: QuestionWithAudio | null
+  /** 当前累计得分（进行中会话使用） */
+  current_score: number
   start_time: string
   /** 结束时间（未结束时为 null） */
   end_time: string | null

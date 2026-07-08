@@ -9,7 +9,7 @@
  *
  * 视觉优化：Tabs 样式与岗位页一致，卡片增加渐变装饰条和精致 hover 效果。
  */
-import { ChevronRight, History, Search } from 'lucide-react'
+import { ChevronRight, History, Play, Search } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 
 import { EmptyState } from '@/components/ui/empty-state'
@@ -18,7 +18,8 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { formatDateTime } from '@/lib/format'
 import { getScoreBadge, getStatusBadge } from '@/lib/scores'
@@ -135,6 +136,7 @@ export function SessionList({
 
 /** 面试记录卡片（可点击，支持键盘操作） */
 function SessionCard({ session, onClick }: { session: SessionListItem; onClick: () => void }) {
+  const navigate = useNavigate()
   const statusBadge = getStatusBadge(session.status)
   const scoreBadge = session.final_score !== null ? getScoreBadge(session.final_score) : null
   const initial = session.position_title.charAt(0)
@@ -145,6 +147,11 @@ function SessionCard({ session, onClick }: { session: SessionListItem; onClick: 
       e.preventDefault()
       onClick()
     }
+  }
+
+  function handleContinueClick(e: React.MouseEvent) {
+    e.stopPropagation()
+    navigate(`/interview/${session.id}`)
   }
 
   return (
@@ -212,6 +219,19 @@ function SessionCard({ session, onClick }: { session: SessionListItem; onClick: 
           </div>
         </CardContent>
       ) : null}
+      {!isEnded ? (
+        <CardFooter className="pt-0">
+          <Button
+            size="sm"
+            className="w-full bg-brand-gradient hover:opacity-90"
+            onClick={handleContinueClick}
+            data-role="continue-interview-btn"
+          >
+            <Play className="size-4 mr-1.5" aria-hidden="true" />
+            继续面试
+          </Button>
+        </CardFooter>
+      ) : null}
     </Card>
   )
 }
@@ -239,6 +259,9 @@ function SessionCardSkeleton() {
           <Skeleton className="h-5 w-12" />
         </div>
       </CardContent>
+      <CardFooter className="pt-0">
+        <Skeleton className="h-8 w-full rounded-md" />
+      </CardFooter>
     </Card>
   )
 }

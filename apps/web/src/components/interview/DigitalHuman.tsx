@@ -4,7 +4,7 @@
  * 职责：
  *  - 渲染静态头像（SVG 占位素材）
  *  - 5 状态视觉差异（idle/listening/thinking/speaking/ended）
- *  - speaking 态：useAudioAnalyser 的 RMS 驱动整体 scaleY 缩放（MVP 方案，保留）
+ *  - speaking 态：柔和呼吸浮动 + 光晕脉动（去掉 RMS 整体缩放，更自然）
  *  - thinking 态：opacity 0.85 + grayscale(20%) + 左右摆动 ±2°（保留）
  *  - idle 态：呼吸灯效果（opacity 0.8↔1.0 缓慢交替 + 青色光晕，spec.md §4.5）
  *  - listening 态：头部前倾 rotateX(5deg)（spec.md §4.5）
@@ -62,7 +62,7 @@ const STATUS_CONFIG: Record<
 
 /** 机器可读：状态到动效的 JSON 映射（ai-native-ui-protocol.md §2.6） */
 const EFFECT_BIND_JSON =
-  '{"speaking":"scaleY(rms)","listening":"tilt-forward","thinking":"rotate-loading","idle":"breathing","ended":"grayscale"}'
+  '{"speaking":"gentle-breathing","listening":"tilt-forward","thinking":"rotate-loading","idle":"breathing","ended":"grayscale"}'
 
 /** 机器可读：状态到颜色的 JSON 映射（与 STATUS_COLORS 一致） */
 const STATE_COLORS_JSON =
@@ -75,7 +75,7 @@ export function DigitalHuman({
   onSpeakingEnd,
   onError,
 }: DigitalHumanProps) {
-  const { scale, needsActivation, activate, stop } = useAudioAnalyser({
+  const { needsActivation, activate, stop } = useAudioAnalyser({
     audioUrl,
     onEnded: onSpeakingEnd,
     onError,
@@ -88,6 +88,7 @@ export function DigitalHuman({
   const [avatarError, setAvatarError] = useState(false)
   const [isBlinking, setIsBlinking] = useState(false)
   const blinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const innerBlinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   const canBlink = isIdle || isListening
 
@@ -96,6 +97,10 @@ export function DigitalHuman({
       if (blinkTimerRef.current) {
         clearTimeout(blinkTimerRef.current)
         blinkTimerRef.current = null
+      }
+      if (innerBlinkTimerRef.current) {
+        clearTimeout(innerBlinkTimerRef.current)
+        innerBlinkTimerRef.current = null
       }
       setIsBlinking(false)
       return
@@ -109,7 +114,7 @@ export function DigitalHuman({
       const delay = baseInterval + (Math.random() - 0.5) * 2 * offset
       blinkTimerRef.current = setTimeout(() => {
         setIsBlinking(true)
-        setTimeout(() => {
+        innerBlinkTimerRef.current = setTimeout(() => {
           setIsBlinking(false)
           scheduleBlink()
         }, DIGITAL_HUMAN_CONFIG.blink.closeDurationMs)
@@ -118,7 +123,14 @@ export function DigitalHuman({
 
     scheduleBlink()
     return () => {
-      if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current)
+      if (blinkTimerRef.current) {
+        clearTimeout(blinkTimerRef.current)
+        blinkTimerRef.current = null
+      }
+      if (innerBlinkTimerRef.current) {
+        clearTimeout(innerBlinkTimerRef.current)
+        innerBlinkTimerRef.current = null
+      }
     }
   }, [canBlink, isIdle, isListening])
 
@@ -184,31 +196,26 @@ export function DigitalHuman({
 
   /**
    * 头像 inline 样式：按状态绑定动效（互斥）。
-   * - speaking：transform scaleY(scale)（RMS 驱动，60ms linear 接近实时）
+   * - speaking：无整体缩放，使用柔和呼吸浮动（由 CSS 动画驱动，更自然）
    * - listening：transform rotateX(5deg)（头部前倾，200ms ease-out-quart）
    * - thinking：opacity 0.85 + grayscale(20%)（摆动动画在外层 div）
    * - ended：filter grayscale(100%) + opacity 0.6
    * - idle：无额外样式（呼吸灯由 animate-digital-human-breath class 驱动）
    *
-   * transition 策略：speaking 态 transform 用 60ms（RMS 实时），
-   * 非 speaking 态 transform/opacity/filter 用 200ms ease-out-quart（状态切换平滑）。
+   * transition 策略：所有状态 transform/opacity/filter 用 200ms ease-out-quart（状态切换平滑）。
    */
   const avatarStyle = useMemo<CSSProperties>(() => {
     const easing = AVATAR_EFFECT_CONFIG.transitionTiming
     const durationMs = AVATAR_EFFECT_CONFIG.transitionDurationMs
-    // speaking 态：transform 用 60ms（RMS 实时），其余属性 200ms
-    // 非 speaking 态：全部属性 200ms ease-out-quart（状态切换平滑）
-    const transformDuration = isSpeaking ? DIGITAL_HUMAN_CONFIG.speaking.transitionMs : durationMs
-    const transformTiming = isSpeaking ? 'linear' : easing
     const baseStyle: CSSProperties = {
       transformOrigin: 'bottom center',
-      transition: `transform ${transformDuration}ms ${transformTiming}, opacity ${durationMs}ms ${easing}, filter ${durationMs}ms ${easing}`,
+      transition: `transform ${durationMs}ms ${easing}, opacity ${durationMs}ms ${easing}, filter ${durationMs}ms ${easing}`,
     }
 
     switch (status) {
       case 'speaking':
-        // RMS 驱动 scaleY（保留现有机制）
-        return { ...baseStyle, transform: `scaleY(${scale})` }
+        // 去掉 RMS 整体缩放，保持自然静止 + 光晕脉动（由外层 CSS 驱动）
+        return baseStyle
       case 'listening':
         // 头部前倾（spec.md §4.5）
         return {
@@ -234,10 +241,12 @@ export function DigitalHuman({
         // 呼吸灯由 animate-digital-human-breath class 驱动，inline 不设 opacity
         return baseStyle
     }
-  }, [status, scale, isSpeaking])
+  }, [status])
 
   const statusInfo = STATUS_CONFIG[status]
   const StatusIcon = statusInfo.icon
+
+  const statusColor = statusInfo.color
 
   return (
     <figure
@@ -249,97 +258,199 @@ export function DigitalHuman({
       className={cn('flex flex-col items-center gap-5', className)}
     >
       <div className="relative flex items-center justify-center">
-        {/* 外层渐变圆环装饰：speaking 态增强 */}
+        {/* 外层科技感扫描环装饰 */}
         <div
-          className={cn(
-            'pointer-events-none absolute inset-[-12px] rounded-3xl border border-accent/10 transition-all duration-500',
-            isSpeaking ? 'border-accent/20 scale-105' : 'scale-100',
-          )}
+          className="pointer-events-none absolute inset-[-24px] rounded-full transition-all duration-500"
+          style={{
+            background: `conic-gradient(from 0deg, transparent 0deg, ${statusColor}33 60deg, transparent 120deg, ${statusColor}22 180deg, transparent 240deg, ${statusColor}33 300deg, transparent 360deg)`,
+            opacity: status !== 'ended' ? 0.6 : 0.2,
+          }}
           aria-hidden="true"
         />
+        <div
+          className="pointer-events-none absolute inset-[-24px] rounded-full border transition-all duration-500"
+          style={{
+            borderColor: `${statusColor}33`,
+            boxShadow: `0 0 20px ${statusColor}22, inset 0 0 20px ${statusColor}11`,
+          }}
+          aria-hidden="true"
+        />
+
+        {/* 第二层装饰环 - 玻璃拟态边框 */}
+        <div
+          className="pointer-events-none absolute inset-[-12px] rounded-2xl transition-all duration-500"
+          style={{
+            background: `linear-gradient(135deg, ${statusColor}1a 0%, transparent 50%, ${statusColor}0d 100%)`,
+            backdropFilter: 'blur(8px)',
+            border: `1px solid ${statusColor}40`,
+            boxShadow: `
+              0 0 30px ${statusColor}15,
+              inset 0 1px 0 rgba(255,255,255,0.05),
+              inset 0 -1px 0 rgba(0,0,0,0.2)
+            `,
+          }}
+          aria-hidden="true"
+        />
+
+        {/* 四角装饰 - HUD风格 */}
+        <div className="pointer-events-none absolute inset-[-18px]" aria-hidden="true">
+          <div
+            className="absolute top-0 left-0 size-4 border-t-2 border-l-2 rounded-tl-lg transition-colors duration-300"
+            style={{ borderColor: statusColor }}
+          />
+          <div
+            className="absolute top-0 right-0 size-4 border-t-2 border-r-2 rounded-tr-lg transition-colors duration-300"
+            style={{ borderColor: statusColor }}
+          />
+          <div
+            className="absolute bottom-0 left-0 size-4 border-b-2 border-l-2 rounded-bl-lg transition-colors duration-300"
+            style={{ borderColor: statusColor }}
+          />
+          <div
+            className="absolute bottom-0 right-0 size-4 border-b-2 border-r-2 rounded-br-lg transition-colors duration-300"
+            style={{ borderColor: statusColor }}
+          />
+        </div>
 
         {/* speaking 态增强光晕（粉色，RMS 播报反馈） */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-[-20px] rounded-full bg-accent/15 blur-2xl transition-all duration-300',
-            isSpeaking ? 'opacity-100 animate-pulse-glow' : 'opacity-0',
+            'pointer-events-none absolute inset-[-24px] rounded-full blur-3xl transition-all duration-300',
+            isSpeaking ? 'opacity-80 animate-pulse-glow' : 'opacity-0',
           )}
+          style={{ backgroundColor: `${STATUS_COLORS.speaking}40` }}
         />
 
-        {/* thinking 态柔和光晕（琥珀色） */}
+        {/* thinking 态柔和光晕（琥珀色） - 加速脉冲 */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-[-8px] rounded-full bg-info/8 blur-xl transition-opacity duration-500',
-            isThinking ? 'opacity-100' : 'opacity-0',
+            'pointer-events-none absolute inset-[-16px] rounded-full blur-2xl transition-opacity duration-500',
+            isThinking ? 'opacity-90 animate-thinking-pulse' : 'opacity-0',
           )}
+          style={{ backgroundColor: `${STATUS_COLORS.thinking}35` }}
         />
 
         {/* listening 态倾听光晕（绿色，头部前倾反馈） */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-[-8px] rounded-full blur-xl transition-opacity duration-500',
-            isListening ? 'opacity-100' : 'opacity-0',
+            'pointer-events-none absolute inset-[-12px] rounded-full blur-xl transition-all duration-500',
+            isListening ? 'opacity-100 scale-105' : 'opacity-0 scale-100',
           )}
-          style={{ backgroundColor: `${STATUS_COLORS.listening}14` }}
+          style={{ backgroundColor: `${STATUS_COLORS.listening}2a` }}
         />
 
         {/* idle 态呼吸光晕（青色，呼吸灯氛围） */}
         <div
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-[-4px] rounded-full blur-lg transition-opacity duration-500',
+            'pointer-events-none absolute inset-[-8px] rounded-full blur-lg transition-opacity duration-500',
             isIdle ? 'opacity-100 animate-digital-human-breath' : 'opacity-0',
           )}
-          style={{ backgroundColor: `${STATUS_COLORS.idle}26` }}
+          style={{ backgroundColor: `${STATUS_COLORS.idle}40` }}
         />
 
-        {/* 头像容器：图片保持静态，动效通过外层光晕和滤镜实现，避免整体晃动 */}
+        {/* 头像容器：玻璃拟态边框 + 科技感背景 */}
         <div className="relative">
           {avatarError ? (
             <div
-              className="flex size-48 items-center justify-center rounded-2xl bg-gradient-to-b from-[#1E3A5F] to-[#0A192F] text-3xl font-semibold text-primary ring-1 ring-border/60 lg:size-64"
-              style={avatarStyle}
+              className="relative flex size-48 items-center justify-center overflow-hidden rounded-2xl lg:size-64"
+              style={{
+                background: 'linear-gradient(180deg, #1a2744 0%, #0d1525 100%)',
+                border: `1px solid ${statusColor}55`,
+                boxShadow: `
+                  0 0 40px ${statusColor}22,
+                  inset 0 2px 0 rgba(255,255,255,0.06),
+                  inset 0 -2px 0 rgba(0,0,0,0.3)
+                `,
+                ...avatarStyle,
+              }}
               role="img"
               aria-label="AI 面试官"
             >
-              AI
+              <span
+                className="text-4xl font-bold tracking-wider"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  color: statusColor,
+                  textShadow: `0 0 20px ${statusColor}80`,
+                }}
+              >
+                AI
+              </span>
+              <div
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.2em]"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  color: `${statusColor}aa`,
+                }}
+              >
+                SYSTEM ONLINE
+              </div>
             </div>
           ) : (
             <div
-              className="relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#1E3A5F] to-[#0A192F] ring-1 ring-border/40 shadow-sm size-48 lg:size-64"
-              style={avatarStyle}
+              className="relative overflow-hidden rounded-2xl size-48 lg:size-64"
+              style={{
+                background: 'linear-gradient(180deg, #1a2744 0%, #0d1525 100%)',
+                border: `1px solid ${statusColor}55`,
+                boxShadow: `
+                  0 0 40px ${statusColor}22,
+                  inset 0 2px 0 rgba(255,255,255,0.06),
+                  inset 0 -2px 0 rgba(0,0,0,0.3)
+                `,
+                ...avatarStyle,
+              }}
             >
-              {(Object.keys(AVATAR_SOURCES) as DigitalHumanStatus[]).map((s) => (
-                <img
-                  key={s}
-                  src={AVATAR_SOURCES[s]}
-                  alt={s === status ? 'AI 面试官' : ''}
-                  aria-hidden={s !== status}
-                  draggable={false}
-                  loading="lazy"
-                  decoding="async"
-                  data-role={s === status ? 'avatar-image' : 'avatar-image-hidden'}
-                  data-state-bind={s === status ? 'avatarState' : undefined}
-                  data-effect-bind={s === status ? EFFECT_BIND_JSON : undefined}
-                  data-avatar-state={s}
-                  onError={() => s === 'idle' && setAvatarError(true)}
-                  className={cn(
-                    'absolute inset-0 size-full select-none object-contain transition-opacity',
-                    s === status ? 'opacity-100' : 'opacity-0',
-                    s === status && isIdle && 'animate-digital-human-breath',
-                  )}
+              {/* 内部玻璃高光层 */}
+              <div
+                className="pointer-events-none absolute inset-0 z-20"
+                style={{
+                  background: 'linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 50%)',
+                }}
+                aria-hidden="true"
+              />
+
+              {/* 扫描线效果 */}
+              <div
+                className="pointer-events-none absolute inset-0 z-20 overflow-hidden opacity-30"
+                aria-hidden="true"
+              >
+                <div
+                  className="absolute w-full h-px animate-scan"
                   style={{
-                    transitionDuration: `${DIGITAL_HUMAN_CONFIG.stateTransitionMs}ms`,
-                    transitionTimingFunction: AVATAR_EFFECT_CONFIG.transitionTiming,
+                    background: `linear-gradient(90deg, transparent, ${statusColor}, transparent)`,
                   }}
                 />
-              ))}
+              </div>
+
+              <img
+                src={AVATAR_SOURCES[status]}
+                alt="AI 面试官"
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+                data-role="avatar-image"
+                data-state-bind="avatarState"
+                data-effect-bind={EFFECT_BIND_JSON}
+                data-avatar-state={status}
+                onError={() => setAvatarError(true)}
+                className={cn(
+                  'absolute inset-0 size-full select-none object-contain transition-opacity',
+                  'opacity-100',
+                  isIdle && 'animate-digital-human-breath',
+                  isSpeaking && 'animate-digital-human-speaking-float',
+                )}
+                style={{
+                  transitionDuration: `${DIGITAL_HUMAN_CONFIG.stateTransitionMs}ms`,
+                  transitionTimingFunction: AVATAR_EFFECT_CONFIG.transitionTiming,
+                }}
+              />
               <div
                 className={cn(
-                  'pointer-events-none absolute inset-0 transition-opacity',
+                  'pointer-events-none absolute inset-0 z-10 transition-opacity',
                   isBlinking ? 'opacity-100' : 'opacity-0',
                 )}
                 aria-hidden="true"
@@ -348,7 +459,7 @@ export function DigitalHuman({
                 }}
               >
                 <div
-                  className="absolute rounded-full bg-[#1A202C]"
+                  className="absolute rounded-full bg-[#0a0e1a]"
                   style={{
                     width: '11%',
                     height: isBlinking ? '4.5%' : '0%',
@@ -358,7 +469,7 @@ export function DigitalHuman({
                   }}
                 />
                 <div
-                  className="absolute rounded-full bg-[#1A202C]"
+                  className="absolute rounded-full bg-[#0a0e1a]"
                   style={{
                     width: '11%',
                     height: isBlinking ? '4.5%' : '0%',
@@ -368,17 +479,48 @@ export function DigitalHuman({
                   }}
                 />
               </div>
+
+              {/* 底部 HUD 状态栏 */}
+              <div
+                className="absolute bottom-0 left-0 right-0 z-20 px-3 py-1.5"
+                style={{
+                  background: `linear-gradient(0deg, ${statusColor}1a 0%, transparent 100%)`,
+                  borderTop: `1px solid ${statusColor}33`,
+                }}
+              >
+                <div
+                  className="flex items-center justify-between text-[9px]"
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    color: `${statusColor}cc`,
+                    letterSpacing: '0.1em',
+                  }}
+                >
+                  <span>ID: AI-001</span>
+                  <span
+                    className={cn('transition-all duration-300', isThinking && 'animate-pulse')}
+                  >
+                    {status.toUpperCase()}
+                  </span>
+                </div>
+              </div>
             </div>
           )}
         </div>
 
         {/* autoplay 拦截时的激活按钮（Opt-3：用户交互后自动解锁，仅在未解锁时显示） */}
         {needsActivation && !autoplayUnlocked ? (
-          <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-background/75 backdrop-blur-sm">
+          <div
+            className="absolute inset-0 flex items-center justify-center rounded-2xl backdrop-blur-md"
+            style={{ backgroundColor: 'rgba(10, 14, 26, 0.7)' }}
+          >
             <Button
               type="button"
               size="sm"
               className="gap-1.5 bg-brand-gradient hover:opacity-90"
+              style={{
+                boxShadow: '0 0 20px rgba(0, 229, 255, 0.3)',
+              }}
               onClick={activate}
             >
               <Volume2Icon className="size-4" aria-hidden="true" />
@@ -388,18 +530,50 @@ export function DigitalHuman({
         ) : null}
       </div>
 
-      {/* 状态指示：三重标识（颜色 + 文字 + 图标，WCAG 2.1 AA） */}
+      {/* 状态指示：三重标识（颜色 + 文字 + 图标，WCAG 2.1 AA） + 科技感发光效果 */}
       <figcaption
         data-role="status-indicator"
         data-state-bind="avatarState"
         role="status"
         aria-live="polite"
         aria-label={`面试官状态：${statusInfo.text}`}
-        className="flex items-center gap-2 text-sm font-medium transition-colors duration-300"
-        style={{ color: statusInfo.color }}
+        className="flex items-center gap-2.5 text-sm font-semibold transition-all duration-300"
+        style={{
+          color: statusColor,
+          fontFamily: 'var(--font-mono)',
+          letterSpacing: '0.05em',
+          textShadow: `0 0 10px ${statusColor}80, 0 0 20px ${statusColor}40`,
+        }}
       >
-        <StatusIcon className={cn('size-3.5', isThinking && 'animate-spin')} aria-hidden="true" />
-        <span data-role="status-text">{statusInfo.text}</span>
+        {/* 状态指示点 - 增强发光效果 */}
+        <span className="relative inline-flex size-2.5" aria-hidden="true">
+          <span
+            className={cn(
+              'absolute inline-flex size-full rounded-full opacity-75',
+              (isListening || isSpeaking) && 'animate-ping',
+              isThinking && 'animate-thinking-ping',
+            )}
+            style={{ backgroundColor: statusColor }}
+          />
+          <span
+            className="relative inline-flex size-2.5 rounded-full"
+            style={{
+              backgroundColor: statusColor,
+              boxShadow: `0 0 8px ${statusColor}, 0 0 16px ${statusColor}80`,
+            }}
+          />
+        </span>
+
+        <StatusIcon
+          className={cn('size-4', isThinking && 'animate-spin')}
+          aria-hidden="true"
+          style={{
+            filter: `drop-shadow(0 0 6px ${statusColor}aa)`,
+          }}
+        />
+        <span data-role="status-text" className="uppercase tracking-wider">
+          {statusInfo.text}
+        </span>
       </figcaption>
     </figure>
   )

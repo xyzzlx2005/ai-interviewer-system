@@ -110,12 +110,12 @@ export function AssessmentHomePage() {
                     <div
                       className={cn(
                         'flex size-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md',
-                        item.type === 'holland'
+                        item.assessment_type === 'holland'
                           ? 'from-emerald-500 to-teal-500'
                           : 'from-violet-500 to-purple-500',
                       )}
                     >
-                      {item.type === 'holland' ? (
+                      {item.assessment_type === 'holland' ? (
                         <CompassIcon className="size-5" />
                       ) : (
                         <UserIcon className="size-5" />
@@ -124,23 +124,19 @@ export function AssessmentHomePage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="truncate text-sm font-medium text-foreground">
-                          {item.type === 'holland' ? '霍兰德职业兴趣测评' : 'MBTI 性格类型测评'}
+                          {item.assessment_type === 'holland'
+                            ? '霍兰德职业兴趣测评'
+                            : 'MBTI 性格类型测评'}
                         </h3>
                         <Badge variant="secondary" className="flex-shrink-0 text-[10px]">
                           进行中
                         </Badge>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-amber-200/50 dark:bg-amber-900/30">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500"
-                          style={{ width: `${item.progress}%` }}
-                        />
-                      </div>
-                      <p className="mt-1 text-xs text-muted-foreground">已完成 {item.progress}%</p>
+                      <p className="mt-2 text-xs text-muted-foreground">点击继续，完成你的测评</p>
                     </div>
                     <Button
                       size="sm"
-                      onClick={() => navigate(`/assessment/${item.type}`)}
+                      onClick={() => navigate(`/assessment/${item.assessment_type}`)}
                       className="flex-shrink-0 gap-1.5"
                     >
                       <PlayIcon className="size-3.5" />

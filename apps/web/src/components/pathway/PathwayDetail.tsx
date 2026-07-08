@@ -21,9 +21,9 @@ export default function PathwayDetail({
 
   if (!node && !skill) {
     return (
-      <div className="h-full flex flex-col items-center justify-center text-slate-400 p-8">
+      <div className="h-full flex flex-col items-center justify-center text-muted-foreground p-8">
         <div className="text-5xl mb-4">📋</div>
-        <p className="text-lg font-medium">点击节点查看详情</p>
+        <p className="text-lg font-medium text-foreground">点击节点查看详情</p>
         <p className="text-sm mt-2 text-center">
           在左侧路径图或技能树中点击任意节点
           <br />
@@ -56,11 +56,11 @@ export default function PathwayDetail({
     return (
       <div className="h-full flex flex-col">
         {/* 头部 */}
-        <div className="p-5 border-b border-slate-200 bg-slate-50">
+        <div className="p-5 border-b border-border bg-muted/30">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-slate-800">{node.title}</h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <h3 className="text-lg font-semibold text-foreground">{node.title}</h3>
+              <p className="text-sm text-muted-foreground mt-1">
                 阶段 {node.phase_index + 1} · 第 {node.order} 个节点
               </p>
             </div>
@@ -76,8 +76,8 @@ export default function PathwayDetail({
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* 描述 */}
           <div>
-            <h4 className="text-sm font-semibold text-slate-700 mb-2">📝 节点描述</h4>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <h4 className="text-sm font-semibold text-foreground mb-2">📝 节点描述</h4>
+            <p className="text-sm text-muted-foreground leading-relaxed">
               {node.description || '暂无描述'}
             </p>
           </div>
@@ -85,11 +85,11 @@ export default function PathwayDetail({
           {/* 核心任务 */}
           {node.core_tasks && node.core_tasks.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">🎯 核心任务</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-2">🎯 核心任务</h4>
               <ul className="space-y-2">
                 {node.core_tasks.map((task, idx) => (
-                  <li key={idx} className="text-sm text-slate-600 flex items-start gap-2">
-                    <span className="text-blue-500 mt-0.5">•</span>
+                  <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
+                    <span className="text-blue-400 mt-0.5">•</span>
                     {task}
                   </li>
                 ))}
@@ -100,11 +100,11 @@ export default function PathwayDetail({
           {/* 里程碑 */}
           {node.milestones && node.milestones.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">🏁 关键里程碑</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-2">🏁 关键里程碑</h4>
               <ul className="space-y-2">
                 {node.milestones.map((ms, idx) => (
-                  <li key={idx} className="text-sm text-slate-600 flex items-start gap-2">
-                    <span className="text-emerald-500 mt-0.5">✓</span>
+                  <li key={idx} className="text-sm text-muted-foreground flex items-start gap-2">
+                    <span className="text-emerald-400 mt-0.5">✓</span>
                     {ms}
                   </li>
                 ))}
@@ -115,8 +115,8 @@ export default function PathwayDetail({
           {/* 掌握标准 */}
           {node.mastery_criteria && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">📏 掌握标准</h4>
-              <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <h4 className="text-sm font-semibold text-foreground mb-2">📏 掌握标准</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed bg-muted/50 p-3 rounded-lg border border-border">
                 {node.mastery_criteria}
               </p>
             </div>
@@ -125,7 +125,7 @@ export default function PathwayDetail({
           {/* 推荐资源 */}
           {node.resources && node.resources.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">📚 推荐资源</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-2">📚 推荐资源</h4>
               <div className="space-y-2">
                 {node.resources.map((res, idx) => (
                   <a
@@ -133,16 +133,16 @@ export default function PathwayDetail({
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block p-3 bg-white border border-slate-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors"
+                    className="block p-3 bg-card border border-border rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                      <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded">
                         {res.type}
                       </span>
-                      <span className="font-medium text-slate-800 text-sm">{res.name}</span>
+                      <span className="font-medium text-foreground text-sm">{res.name}</span>
                     </div>
                     {res.description && (
-                      <p className="text-xs text-slate-500 mt-1.5">{res.description}</p>
+                      <p className="text-xs text-muted-foreground mt-1.5">{res.description}</p>
                     )}
                   </a>
                 ))}
@@ -159,11 +159,11 @@ export default function PathwayDetail({
     return (
       <div className="h-full flex flex-col">
         {/* 头部 */}
-        <div className="p-5 border-b border-slate-200 bg-slate-50">
+        <div className="p-5 border-b border-border bg-muted/30">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-lg font-semibold text-slate-800">{skill.name}</h3>
-              <p className="text-sm text-slate-500 mt-1">
+              <h3 className="text-lg font-semibold text-foreground">{skill.name}</h3>
+              <p className="text-sm text-muted-foreground mt-1">
                 第 {skill.level + 1} 层技能 ·{' '}
                 {skill.status === 'mastered'
                   ? '已掌握'
@@ -176,18 +176,18 @@ export default function PathwayDetail({
           </div>
           {/* 进度条 */}
           <div className="mt-3">
-            <div className="flex justify-between text-xs text-slate-500 mb-1">
+            <div className="flex justify-between text-xs text-muted-foreground mb-1">
               <span>学习进度</span>
               <span>{Math.round(skill.progress)}%</span>
             </div>
-            <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div className="h-2 bg-muted rounded-full overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${
                   skill.status === 'mastered'
                     ? 'bg-emerald-500'
                     : skill.status === 'learning'
                       ? 'bg-blue-500'
-                      : 'bg-slate-400'
+                      : 'bg-muted-foreground/40'
                 }`}
                 style={{ width: `${skill.progress}%` }}
               />
@@ -199,7 +199,7 @@ export default function PathwayDetail({
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* 状态更新按钮 */}
           <div>
-            <h4 className="text-sm font-semibold text-slate-700 mb-3">🔄 更新学习状态</h4>
+            <h4 className="text-sm font-semibold text-foreground mb-3">🔄 更新学习状态</h4>
             <div className="flex gap-2">
               <Button
                 size="sm"
@@ -232,16 +232,16 @@ export default function PathwayDetail({
           {/* 描述 */}
           {skill.description && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">📝 技能描述</h4>
-              <p className="text-sm text-slate-600 leading-relaxed">{skill.description}</p>
+              <h4 className="text-sm font-semibold text-foreground mb-2">📝 技能描述</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed">{skill.description}</p>
             </div>
           )}
 
           {/* 学习目标 */}
           {skill.learning_goal && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">🎯 学习目标</h4>
-              <p className="text-sm text-slate-600 leading-relaxed bg-blue-50 p-3 rounded-lg border border-blue-200">
+              <h4 className="text-sm font-semibold text-foreground mb-2">🎯 学习目标</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed bg-blue-500/10 p-3 rounded-lg border border-blue-500/30">
                 {skill.learning_goal}
               </p>
             </div>
@@ -250,8 +250,8 @@ export default function PathwayDetail({
           {/* 掌握标准 */}
           {skill.mastery_criteria && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">📏 掌握标准</h4>
-              <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <h4 className="text-sm font-semibold text-foreground mb-2">📏 掌握标准</h4>
+              <p className="text-sm text-muted-foreground leading-relaxed bg-muted/50 p-3 rounded-lg border border-border">
                 {skill.mastery_criteria}
               </p>
             </div>
@@ -260,7 +260,7 @@ export default function PathwayDetail({
           {/* 推荐资源 */}
           {skill.resources && skill.resources.length > 0 && (
             <div>
-              <h4 className="text-sm font-semibold text-slate-700 mb-2">📚 推荐资源</h4>
+              <h4 className="text-sm font-semibold text-foreground mb-2">📚 推荐资源</h4>
               <div className="space-y-2">
                 {skill.resources.map((res, idx) => (
                   <a
@@ -268,16 +268,16 @@ export default function PathwayDetail({
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block p-3 bg-white border border-slate-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-colors"
+                    className="block p-3 bg-card border border-border rounded-lg hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="text-xs px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                      <span className="text-xs px-2 py-0.5 bg-muted text-muted-foreground rounded">
                         {res.type}
                       </span>
-                      <span className="font-medium text-slate-800 text-sm">{res.name}</span>
+                      <span className="font-medium text-foreground text-sm">{res.name}</span>
                     </div>
                     {res.description && (
-                      <p className="text-xs text-slate-500 mt-1.5">{res.description}</p>
+                      <p className="text-xs text-muted-foreground mt-1.5">{res.description}</p>
                     )}
                   </a>
                 ))}
@@ -287,8 +287,8 @@ export default function PathwayDetail({
 
           {/* 子技能数量 */}
           {skill.children && skill.children.length > 0 && (
-            <div className="pt-3 border-t border-slate-200">
-              <p className="text-xs text-slate-500">包含 {skill.children.length} 个子技能</p>
+            <div className="pt-3 border-t border-border">
+              <p className="text-xs text-muted-foreground">包含 {skill.children.length} 个子技能</p>
             </div>
           )}
         </div>

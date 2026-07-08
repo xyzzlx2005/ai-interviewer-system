@@ -25,18 +25,18 @@ function SkillNodeItem({ skill, level, onSkillClick, selectedSkillId }: SkillNod
       case 'learning':
         return 'bg-blue-500'
       default:
-        return 'bg-slate-300'
+        return 'bg-muted-foreground/40'
     }
   }
 
   const getStatusBg = (status: string) => {
     switch (status) {
       case 'mastered':
-        return 'bg-emerald-50 border-emerald-200 hover:bg-emerald-100'
+        return 'bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/20'
       case 'learning':
-        return 'bg-blue-50 border-blue-200 hover:bg-blue-100'
+        return 'bg-blue-500/10 border-blue-500/30 hover:bg-blue-500/20'
       default:
-        return 'bg-white border-slate-200 hover:bg-slate-50'
+        return 'bg-card border-border hover:bg-muted/50'
     }
   }
 
@@ -46,7 +46,7 @@ function SkillNodeItem({ skill, level, onSkillClick, selectedSkillId }: SkillNod
         className={`
           flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all
           ${getStatusBg(skill.status)}
-          ${selectedSkillId === skill.id ? 'ring-2 ring-blue-400' : ''}
+          ${selectedSkillId === skill.id ? 'ring-2 ring-primary' : ''}
         `}
         style={{ marginLeft: `${level * 24}px` }}
         onClick={() => onSkillClick?.(skill)}
@@ -59,7 +59,7 @@ function SkillNodeItem({ skill, level, onSkillClick, selectedSkillId }: SkillNod
               e.stopPropagation()
               setIsExpanded(!isExpanded)
             }}
-            className="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-slate-700 hover:bg-slate-200 rounded"
+            className="w-6 h-6 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded"
           >
             <span
               className={`inline-block transition-transform duration-200 ${
@@ -71,7 +71,7 @@ function SkillNodeItem({ skill, level, onSkillClick, selectedSkillId }: SkillNod
           </button>
         ) : (
           <div className="w-6 h-6 flex items-center justify-center">
-            <div className="w-2 h-2 rounded-full bg-slate-300" />
+            <div className="w-2 h-2 rounded-full bg-muted-foreground/40" />
           </div>
         )}
 
@@ -81,27 +81,29 @@ function SkillNodeItem({ skill, level, onSkillClick, selectedSkillId }: SkillNod
         {/* 技能名称 */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <span className="font-medium text-slate-800 text-sm truncate">{skill.name}</span>
+            <span className="font-medium text-foreground text-sm truncate">{skill.name}</span>
             {skill.is_priority && (
-              <span className="flex-shrink-0 px-1.5 py-0.5 bg-amber-100 text-amber-700 text-xs rounded font-medium">
+              <span className="flex-shrink-0 px-1.5 py-0.5 bg-amber-500/20 text-amber-400 text-xs rounded font-medium">
                 推荐
               </span>
             )}
           </div>
           {skill.description && (
-            <p className="text-xs text-slate-500 mt-0.5 truncate">{skill.description}</p>
+            <p className="text-xs text-muted-foreground mt-0.5 truncate">{skill.description}</p>
           )}
         </div>
 
         {/* 进度条 */}
         <div className="w-20 flex-shrink-0">
-          <div className="h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div className="h-2 bg-muted rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${getStatusColor(skill.status)}`}
               style={{ width: `${skill.progress}%` }}
             />
           </div>
-          <p className="text-xs text-slate-500 text-right mt-1">{Math.round(skill.progress)}%</p>
+          <p className="text-xs text-muted-foreground text-right mt-1">
+            {Math.round(skill.progress)}%
+          </p>
         </div>
       </div>
 

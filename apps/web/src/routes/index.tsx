@@ -1,27 +1,75 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 
-import { AssessmentReportPage } from '@/pages/AssessmentReportPage'
-import { AssessmentHomePage } from '@/pages/AssessmentHomePage'
-import { AssessmentPlayPage } from '@/pages/AssessmentPlayPage'
-import { AssessmentResultPage } from '@/pages/AssessmentResultPage'
-import { CoverLetterPage } from '@/pages/CoverLetterPage'
 import { RootLayout } from '@/layouts/RootLayout'
-import { HistoryDetailPage } from '@/pages/HistoryDetailPage'
-import { HistoryPage } from '@/pages/HistoryPage'
-import { InterviewPage } from '@/pages/InterviewPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import PathwayPage from '@/pages/PathwayPage'
-import { PositionsPage } from '@/pages/PositionsPage'
-import { RegisterPage } from '@/pages/RegisterPage'
-import { ResumeOptimizePage } from '@/pages/ResumeOptimizePage'
-import { ResumePage } from '@/pages/ResumePage'
-import { SelfIntroPage } from '@/pages/SelfIntroPage'
-import { TipsDetailPage } from '@/pages/TipsDetailPage'
-import { TipsHomePage } from '@/pages/TipsHomePage'
-import { TipsListPage } from '@/pages/TipsListPage'
-import { TipsSearchPage } from '@/pages/TipsSearchPage'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
+
+const AssessmentReportPage = lazy(() =>
+  import('@/pages/AssessmentReportPage').then((m) => ({ default: m.AssessmentReportPage })),
+)
+const AssessmentHomePage = lazy(() =>
+  import('@/pages/AssessmentHomePage').then((m) => ({ default: m.AssessmentHomePage })),
+)
+const AssessmentPlayPage = lazy(() =>
+  import('@/pages/AssessmentPlayPage').then((m) => ({ default: m.AssessmentPlayPage })),
+)
+const AssessmentResultPage = lazy(() =>
+  import('@/pages/AssessmentResultPage').then((m) => ({ default: m.AssessmentResultPage })),
+)
+const CoverLetterPage = lazy(() =>
+  import('@/pages/CoverLetterPage').then((m) => ({ default: m.CoverLetterPage })),
+)
+const HistoryDetailPage = lazy(() =>
+  import('@/pages/HistoryDetailPage').then((m) => ({ default: m.HistoryDetailPage })),
+)
+const HistoryPage = lazy(() =>
+  import('@/pages/HistoryPage').then((m) => ({ default: m.HistoryPage })),
+)
+const IndustryComparePage = lazy(() =>
+  import('@/pages/IndustryComparePage').then((m) => ({ default: m.IndustryComparePage })),
+)
+const IndustryPage = lazy(() =>
+  import('@/pages/IndustryPage').then((m) => ({ default: m.IndustryPage })),
+)
+const InterviewPage = lazy(() =>
+  import('@/pages/InterviewPage').then((m) => ({ default: m.InterviewPage })),
+)
+const PathwayPage = lazy(() => import('@/pages/PathwayPage'))
+const PositionsPage = lazy(() =>
+  import('@/pages/PositionsPage').then((m) => ({ default: m.PositionsPage })),
+)
+const RegisterPage = lazy(() =>
+  import('@/pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
+)
+const ResumeOptimizePage = lazy(() =>
+  import('@/pages/ResumeOptimizePage').then((m) => ({ default: m.ResumeOptimizePage })),
+)
+const ResumePage = lazy(() => import('@/pages/ResumePage').then((m) => ({ default: m.ResumePage })))
+const SelfIntroPage = lazy(() =>
+  import('@/pages/SelfIntroPage').then((m) => ({ default: m.SelfIntroPage })),
+)
+const TipsDetailPage = lazy(() =>
+  import('@/pages/TipsDetailPage').then((m) => ({ default: m.TipsDetailPage })),
+)
+const TipsHomePage = lazy(() =>
+  import('@/pages/TipsHomePage').then((m) => ({ default: m.TipsHomePage })),
+)
+const TipsListPage = lazy(() =>
+  import('@/pages/TipsListPage').then((m) => ({ default: m.TipsListPage })),
+)
+const TipsSearchPage = lazy(() =>
+  import('@/pages/TipsSearchPage').then((m) => ({ default: m.TipsSearchPage })),
+)
+
+function PageFallback() {
+  return (
+    <div className="flex h-64 items-center justify-center">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+    </div>
+  )
+}
 
 /**
  * 应用路由配置
@@ -48,26 +96,168 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<Navigate to="/positions" replace />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+      <Route
+        path="/register"
+        element={
+          <Suspense fallback={<PageFallback />}>
+            <RegisterPage />
+          </Suspense>
+        }
+      />
       <Route element={<ProtectedRoute />}>
         <Route element={<RootLayout />}>
-          <Route path="/positions" element={<PositionsPage />} />
-          <Route path="/resume" element={<ResumePage />} />
-          <Route path="/resume/optimize" element={<ResumeOptimizePage />} />
-          <Route path="/resume/cover-letter" element={<CoverLetterPage />} />
-          <Route path="/resume/self-intro" element={<SelfIntroPage />} />
-          <Route path="/interview/:id" element={<InterviewPage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/history/:id" element={<HistoryDetailPage />} />
-          <Route path="/report/:sessionId" element={<AssessmentReportPage />} />
-          <Route path="/assessment" element={<AssessmentHomePage />} />
-          <Route path="/assessment/:type" element={<AssessmentPlayPage />} />
-          <Route path="/assessment/result/:id" element={<AssessmentResultPage />} />
-          <Route path="/pathway" element={<PathwayPage />} />
-          <Route path="/tips" element={<TipsHomePage />} />
-          <Route path="/tips/category/:categoryId" element={<TipsListPage />} />
-          <Route path="/tips/search" element={<TipsSearchPage />} />
-          <Route path="/tips/:articleId" element={<TipsDetailPage />} />
+          <Route
+            path="/positions"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <PositionsPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/resume"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <ResumePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/resume/optimize"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <ResumeOptimizePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/resume/cover-letter"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <CoverLetterPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/resume/self-intro"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <SelfIntroPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/interview/:id"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <InterviewPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <HistoryPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/history/:id"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <HistoryDetailPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/report/:sessionId"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <AssessmentReportPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/assessment"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <AssessmentHomePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/assessment/:type"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <AssessmentPlayPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/assessment/result/:id"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <AssessmentResultPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/pathway"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <PathwayPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/tips"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TipsHomePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/tips/category/:categoryId"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TipsListPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/tips/search"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TipsSearchPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/tips/:articleId"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <TipsDetailPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/industry"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <IndustryPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/industry/compare"
+            element={
+              <Suspense fallback={<PageFallback />}>
+                <IndustryComparePage />
+              </Suspense>
+            }
+          />
         </Route>
       </Route>
       <Route path="*" element={<NotFoundPage />} />

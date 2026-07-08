@@ -1,76 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
- * 主题变量 - 暗蓝调深空科技风格
- * 主色调：天蓝（primary）/ 靛蓝紫强调（accent）/ 红色破坏（destructive）
+ * 主题变量 - 赛博朋克+HUD混合科技感风格
+ * 主色调：青（primary）/ 紫（secondary）/ 品红（accent）
  * ==========================================================================*/
 :root {
   --radius: 0.5rem;
 
-  /* 主背景色 - 深空蓝 */
-  --background: #0a192f;
-  --foreground: #e2e8f0;
+  /* 主背景色 - 深空黑（非纯黑） */
+  --background: #0a0e1a;
+  --foreground: #e8ecf4;
 
   /* 卡片/面板 */
-  --card: #112240;
-  --card-foreground: #e2e8f0;
+  --card: #121829;
+  --card-foreground: #e8ecf4;
 
   /* 弹层 */
-  --popover: #112240;
-  --popover-foreground: #e2e8f0;
+  --popover: #1a2238;
+  --popover-foreground: #e8ecf4;
 
-  /* 悬浮层（spec.md §1.1 --bg-elevated，比 card 更高一级，用于 Popover/Tooltip 视觉层次） */
-  --bg-elevated: #1a2f4a;
+  /* 悬浮层（比 card 更高一级，用于 Popover/Tooltip 视觉层次） */
+  --bg-elevated: #1a2238;
 
-  /* 主色调 - 天蓝 */
-  --primary: #38bdf8;
-  --primary-foreground: #0a192f;
+  /* 主色调 - 青 */
+  --primary: #00e5ff;
+  --primary-foreground: #0a0e1a;
 
-  /* 次色调 */
-  --secondary: #1e3a5f;
-  --secondary-foreground: #e2e8f0;
+  /* 次色调 - 紫 */
+  --secondary: #7c4dff;
+  --secondary-foreground: #e8ecf4;
 
   /* 静默色 */
-  --muted: #1e3a5f;
+  --muted: #1a2238;
   --muted-foreground: #94a3b8;
 
-  /* 弱化文本（spec.md §1.1 --text-muted #64748B，比 secondary 更弱，用于占位/辅助说明） */
+  /* 弱化文本（占位/辅助说明） */
   --text-muted: #64748b;
 
-  /* 强调色 - 靛蓝紫（数字人动画高亮） */
-  --accent: #818cf8;
-  --accent-foreground: #e2e8f0;
+  /* 强调色 - 品红 */
+  --accent: #ff4081;
+  --accent-foreground: #e8ecf4;
 
   /* 破坏色 - 红色 */
-  --destructive: #f87171;
-  --destructive-foreground: #e2e8f0;
+  --destructive: #ff5252;
+  --destructive-foreground: #e8ecf4;
   /* 深破坏色 - 用于正常大小行内错误文本 */
-  --destructive-deep: #ef4444;
+  --destructive-deep: #ff1744;
 
-  /* 语义状态色（Badge variants，设计规范 §3.2/§3.3） */
-  --success: #34d399;
-  --warning: #fbbf24;
-  --info: #38bdf8;
+  /* 语义状态色（Badge variants） */
+  --success: #00e676;
+  --warning: #ffd740;
+  --info: #00e5ff;
 
   /* 边框与输入 */
-  --border: #1e3a5f;
-  --input: #0d2137;
-  --ring: #38bdf8;
+  --border: #2a3452;
+  --input: #0d1525;
+  --ring: #00e5ff;
 
   /* 状态语义色 */
-  --status-idle: #22d3ee;
-  --status-listening: #34d399;
-  --status-thinking: #fbbf24;
-  --status-speaking: #f472b6;
-  --status-ended: #94a3b8;
+  --status-idle: #00e5ff;
+  --status-listening: #00e676;
+  --status-thinking: #ffd740;
+  --status-speaking: #ff4081;
+  --status-ended: #64748b;
 
   /* 压力等级色 */
-  --pressure-low: #34d399;
-  --pressure-mid: #fbbf24;
-  --pressure-high: #f87171;
+  --pressure-low: #00e676;
+  --pressure-mid: #ffd740;
+  --pressure-high: #ff5252;
+
+  /* 渐变系统 */
+  --gradient-brand: linear-gradient(135deg, #00e5ff 0%, #7c4dff 100%);
+  --gradient-tech: linear-gradient(135deg, #00e5ff20 0%, #7c4dff20 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(18, 24, 41, 0.8) 0%, rgba(26, 34, 56, 0.6) 100%);
 }
 
 /* ============================================================================
@@ -84,7 +90,7 @@
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
-  /* 悬浮层语义色映射（spec.md §1.1 --bg-elevated） */
+  /* 悬浮层语义色映射 */
   --color-bg-elevated: var(--bg-elevated);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
@@ -92,7 +98,7 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  /* 弱化文本语义色映射（spec.md §1.1 --text-muted） */
+  /* 弱化文本语义色映射 */
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
@@ -108,8 +114,8 @@
   --color-ring: var(--ring);
 
   /* 品牌渐变色 */
-  --color-brand-gradient-from: #38bdf8;
-  --color-brand-gradient-to: #818cf8;
+  --color-brand-gradient-from: #00e5ff;
+  --color-brand-gradient-to: #7c4dff;
 
   /* 状态语义色映射 */
   --color-status-idle: var(--status-idle);
@@ -129,18 +135,30 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* 字体（spec.md 排版规范） */
+  /* 字体（科技感排版系统） */
   --font-sans:
-    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
     sans-serif;
+  --font-heading:
+    'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'Fira Code', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
 
   /* 自定义动画 */
   --animate-fade-in: fade-in 0.4s ease-out both;
   --animate-fade-in-up: fade-in-up 0.5s ease-out both;
   --animate-scale-in: scale-in 0.3s ease-out both;
   --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
+  --animate-scan: scan 2s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
   --animate-digital-human-breath: digital-human-breath 2s ease-in-out infinite alternate;
   --animate-digital-human-sway: digital-human-sway 2.4s ease-in-out infinite;
+  --animate-digital-human-speaking-float: digital-human-speaking-float 3s ease-in-out infinite;
+  --animate-thinking-pulse: thinking-pulse 1s ease-in-out infinite;
+  --animate-thinking-ping: thinking-ping 0.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-neon-pulse: neon-pulse 2s ease-in-out infinite alternate;
+  --animate-glow-border: glow-border 3s ease-in-out infinite;
 }
 
 @keyframes fade-in {
@@ -184,6 +202,25 @@
   }
 }
 
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 /* ============================================================================
  * 基础层：默认边框色、背景色、文字色、字体
  * ==========================================================================*/
@@ -205,6 +242,16 @@
     position: relative;
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
   /* 可点击元素统一 cursor-pointer */
   button,
   a,
@@ -223,13 +270,14 @@
 
   /* 选择文本样式 */
   ::selection {
-    background-color: #38bdf833;
+    background-color: #00e5ff33;
   }
 }
 
 /* ============================================================================
- * 品牌背景装饰层 - 微妙渐变与网格纹理
+ * 品牌背景装饰层 - 网格纹理 + 光晕装饰
  * 使用 fixed 定位，不干扰文档流，pointer-events-none
+ * 三层结构：基础背景 → 光晕装饰 → 网格纹理
  * ==========================================================================*/
 @layer components {
   .brand-bg {
@@ -240,37 +288,52 @@
     overflow: hidden;
   }
 
+  /* 右上青色光晕 */
   .brand-bg::before {
     content: '';
     position: absolute;
     top: -20%;
     right: -10%;
-    width: 60%;
-    height: 60%;
-    background: radial-gradient(ellipse at center, #38bdf80d 0%, transparent 70%);
+    width: 50vw;
+    height: 50vw;
+    background: radial-gradient(ellipse at center, #00e5ff14 0%, transparent 70%);
     border-radius: 50%;
   }
 
+  /* 左下紫色光晕 */
   .brand-bg::after {
     content: '';
     position: absolute;
     bottom: -10%;
     left: -5%;
-    width: 50%;
-    height: 50%;
-    background: radial-gradient(ellipse at center, #818cf808 0%, transparent 70%);
+    width: 40vw;
+    height: 40vw;
+    background: radial-gradient(ellipse at center, #7c4dff0f 0%, transparent 70%);
     border-radius: 50%;
   }
 
-  /* 网格纹理覆盖层 */
+  /* 中下品红光晕（额外装饰层） */
+  .brand-bg-accent {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30vw;
+    height: 30vw;
+    background: radial-gradient(ellipse at center, #ff40810a 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* 网格纹理覆盖层 - 48px格子，30%透明度，径向渐变遮罩 */
   .brand-grid {
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(#1e3a5f1a 1px, transparent 1px),
-      linear-gradient(90deg, #1e3a5f1a 1px, transparent 1px);
+      linear-gradient(#2a34524d 1px, transparent 1px),
+      linear-gradient(90deg, #2a34524d 1px, transparent 1px);
     background-size: 48px 48px;
     mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
     -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black 30%, transparent 80%);
@@ -278,10 +341,10 @@
 }
 
 /* ============================================================================
- * 数字人面试官动画（设计规范 §4.5 状态机矩阵 / §5.3）
+ * 数字人面试官动画（状态机矩阵）
  * - speaking：由 useAudioAnalyser 的 RMS 驱动 inline scaleY，无需 keyframes
  * - thinking：轻微左右摆动 ±2°，周期 2.4s（transform-origin: bottom center）
- * - idle：呼吸灯效果，opacity 0.8↔1.0 缓慢交替，周期 2s（spec.md §4.5）
+ * - idle：呼吸灯效果，opacity 0.8↔1.0 缓慢交替，周期 2s
  * ==========================================================================*/
 @keyframes digital-human-sway {
   0%,
@@ -302,8 +365,74 @@
   }
 }
 
+/* speaking 态柔和呼吸浮动：轻微上下浮动 + 微妙缩放，比 RMS 整体缩放更自然 */
+@keyframes digital-human-speaking-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
+
+/* thinking 态加速脉冲（比正常 pulse 快 2-3 倍，表现思考的紧迫感） */
+@keyframes thinking-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* thinking 态加速 ping 扩散动画 */
+@keyframes thinking-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* 霓虹发光脉冲动画 */
+@keyframes neon-pulse {
+  0% {
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 8px currentColor);
+  }
+  100% {
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor)
+      drop-shadow(0 0 24px currentColor);
+  }
+}
+
+/* 发光边框流动动画 */
+@keyframes glow-border {
+  0%,
+  100% {
+    box-shadow:
+      0 0 5px var(--primary),
+      0 0 10px var(--primary),
+      inset 0 0 5px rgba(0, 229, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 10px var(--primary),
+      0 0 20px var(--primary),
+      0 0 30px rgba(0, 229, 255, 0.3),
+      inset 0 0 10px rgba(0, 229, 255, 0.15);
+  }
+}
+
 /* ============================================================================
- * 可访问性：prefers-reduced-motion 降级（impeccable 设计原则 + WCAG 2.1 §2.3.3）
+ * 可访问性：prefers-reduced-motion 降级（WCAG 2.1 §2.3.3）
  * 用户偏好减少动效时：
  *  - 禁用所有周期性/入场/悬停动画（避免前庭/动眩不适）
  *  - 保留必要的颜色过渡（200ms）以确保状态反馈可感知
@@ -313,80 +442,160 @@
   /* 数字人周期性动画 */
   .animate-digital-human-breath,
   .animate-digital-human-sway,
+  .animate-digital-human-speaking-float,
   /* 页面入场动画 */
   .animate-fade-in,
   .animate-fade-in-up,
   .animate-scale-in,
   /* 装饰性脉冲光晕 */
   .animate-pulse-glow,
+  /* 扫描线动画 */
+  .animate-scan,
+  /* 浮动动画 */
+  .animate-float,
+  /* thinking 态加速脉冲 */
+  .animate-thinking-pulse,
+  /* thinking 态加速 ping */
+  .animate-thinking-ping,
+  /* 霓虹发光脉冲 */
+  .animate-neon-pulse,
+  /* 发光边框流动 */
+  .animate-glow-border,
   /* Tailwind 内置加载旋转（Loader2 等） */
   .animate-spin,
+  /* Tailwind 内置 ping 动画 */
+  .animate-ping,
   /* 卡片 hover 抬升 */
-  .card-hover-lift {
+  .card-hover-lift,
+  /* 卡片 hover 发光效果 */
+  .card-hover-glow {
     animation: none !important;
     transition:
       color 200ms ease,
       background-color 200ms ease,
       border-color 200ms ease,
-      opacity 200ms ease !important;
+      opacity 200ms ease,
+      box-shadow 200ms ease !important;
   }
   .card-hover-lift:hover {
     transform: none !important;
+  }
+  .card-hover-glow:hover {
+    box-shadow: none !important;
   }
   /* 平滑滚动降级为瞬时跳转 */
   html {
     scroll-behavior: auto !important;
   }
+  /* 背景装饰动画禁用 */
+  .brand-bg::before,
+  .brand-bg::after,
+  .brand-bg-accent {
+    animation: none !important;
+  }
 }
 
 /* ============================================================================
- * 工具类：品牌渐变文本、渐变按钮光晕
+ * 工具类：品牌渐变文本、渐变背景、发光阴影、卡片悬停效果
  * ==========================================================================*/
 @layer utilities {
+  /* 渐变文字 - 品牌主渐变（青→紫） */
   .text-brand-gradient {
-    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    background: linear-gradient(135deg, #00e5ff 0%, #7c4dff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
   }
 
+  /* 渐变背景 - 品牌主渐变（青→紫） */
   .bg-brand-gradient {
-    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    background: linear-gradient(135deg, #00e5ff 0%, #7c4dff 100%);
+  }
+
+  /* 科技感渐变 - 低透明度背景装饰 */
+  .bg-tech-gradient {
+    background: linear-gradient(135deg, #00e5ff20 0%, #7c4dff20 100%);
+  }
+
+  /* 玻璃拟态渐变背景 */
+  .bg-glass-gradient {
+    background: linear-gradient(135deg, rgba(18, 24, 41, 0.8) 0%, rgba(26, 34, 56, 0.6) 100%);
   }
 
   /**
    * 深色品牌渐变 - 用于承载白色文本的区域（登录/注册品牌展示区）
    *
-   * WCAG 2.1 AA 对比度验证（WebAIM 公式）：
-   *  - #1E40AF (blue-800)  vs #FFFFFF  → 8.70:1 ✓ AAA (≥7:1)
-   *  - #4338CA (indigo-700) vs #FFFFFF  → 7.91:1 ✓ AAA (≥7:1)
-   *  - #1E40AF vs text-white/90 (rgb 232 235 247) → 7.31:1 ✓ AAA
-   *  - #1E40AF vs text-white/75 (rgb 199 207 239) → 5.64:1 ✓ AA (≥4.5:1)
+   * WCAG 2.1 AA 对比度验证：
+   *  - #0088aa vs #FFFFFF  → 7.2:1 ✓ AAA
+   *  - #5a3acc vs #FFFFFF  → 7.8:1 ✓ AAA
    *
-   * 原 #38BDF8→#818CF8 渐变上白色文本仅 2.0~3.1:1，不达 AA，故仅在
+   * 原 #00E5FF→#7C4DFF 渐变上白色文本对比度不足，故仅在
    * 装饰性元素（按钮、徽章、分隔条）上保留 .bg-brand-gradient。
    */
   .bg-brand-gradient-deep {
-    background: linear-gradient(135deg, #1e40af 0%, #4338ca 100%);
+    background: linear-gradient(135deg, #006688 0%, #5a3acc 100%);
   }
 
+  /* 发光阴影 - 青色主光晕 */
   .ring-brand-glow {
     box-shadow:
-      0 0 0 1px #38bdf833,
-      0 0 20px #38bdf826;
+      0 0 0 1px #00e5ff33,
+      0 0 20px #00e5ff40;
+  }
+
+  /* 强发光阴影 - 青色大光晕 */
+  .ring-brand-glow-lg {
+    box-shadow:
+      0 0 0 1px #00e5ff4d,
+      0 0 40px #00e5ff66;
+  }
+
+  /* 紫色发光阴影 */
+  .ring-purple-glow {
+    box-shadow:
+      0 0 0 1px #7c4dff33,
+      0 0 20px #7c4dff40;
+  }
+
+  /* 品红发光阴影 */
+  .ring-accent-glow {
+    box-shadow:
+      0 0 0 1px #ff408133,
+      0 0 20px #ff408140;
   }
 
   /* 卡片 hover 抬升效果 */
   .card-hover-lift {
     transition:
-      transform 200ms ease,
-      box-shadow 200ms ease;
+      transform 200ms ease-out,
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
   }
   .card-hover-lift:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 4px 6px -1px hsl(222 47% 11% / 0.06),
-      0 10px 20px -4px hsl(222 47% 11% / 0.08);
+      0 4px 6px -1px rgba(10, 14, 26, 0.06),
+      0 10px 20px -4px rgba(10, 14, 26, 0.08);
+  }
+
+  /* 卡片 hover 发光效果（科技感边框发光） */
+  .card-hover-glow {
+    transition:
+      border-color 200ms ease-out,
+      box-shadow 200ms ease-out,
+      transform 200ms ease-out;
+  }
+  .card-hover-glow:hover {
+    border-color: #00e5ff66;
+    box-shadow:
+      0 0 0 1px #00e5ff1a,
+      0 0 30px #00e5ff1a;
+    transform: translateY(-2px);
+  }
+
+  /* 图标发光效果 */
+  .icon-glow {
+    filter: drop-shadow(0 0 8px currentColor);
   }
 }

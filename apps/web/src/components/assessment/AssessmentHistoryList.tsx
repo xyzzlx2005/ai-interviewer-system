@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { formatDateTime } from '@/lib/format'
 import type { AssessmentListItem, AssessmentType } from '@/types/assessment'
 
 interface AssessmentHistoryListProps {
@@ -43,16 +44,9 @@ const STATUS_LABELS: Record<
   completed: { label: '已完成', variant: 'default' },
 }
 
-/** 格式化日期 */
+/** 格式化日期（已统一使用 formatDateTime，此处保留便于理解） */
 function formatDate(dateStr: string): string {
-  const date = new Date(dateStr)
-  return date.toLocaleDateString('zh-CN', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
+  return formatDateTime(dateStr)
 }
 
 export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHistoryListProps) {
@@ -92,7 +86,7 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
   }
 
   const sortedItems = [...items].sort(
-    (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime(),
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
   )
 
   return (
@@ -107,7 +101,7 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
             className="overflow-hidden transition-all duration-200 hover:shadow-md"
             data-role="assessment-history-item"
             data-id={item.id}
-            data-type={item.type}
+            data-type={item.assessment_type}
             data-status={item.status}
           >
             <CardContent className="p-4">
@@ -116,7 +110,7 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
                 <div
                   className={cn(
                     'flex size-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md',
-                    ASSESSMENT_COLORS[item.type],
+                    ASSESSMENT_COLORS[item.assessment_type],
                   )}
                 >
                   <FileTextIcon className="size-5" />
@@ -126,7 +120,7 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <h3 className="truncate text-sm font-medium text-foreground">
-                      {ASSESSMENT_NAMES[item.type]}
+                      {ASSESSMENT_NAMES[item.assessment_type]}
                     </h3>
                     <Badge variant={statusInfo.variant} className="flex-shrink-0 text-[10px]">
                       {statusInfo.label}
@@ -136,17 +130,12 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
                   <div className="mt-1 flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <CalendarIcon className="size-3" />
-                      {formatDate(item.updated_at)}
+                      {formatDate(item.created_at)}
                     </span>
-                    {item.result_code && (
+                    {item.type_code && (
                       <Badge variant="outline" className="text-[10px] font-mono">
-                        {item.result_code}
+                        {item.type_code}
                       </Badge>
-                    )}
-                    {isInProgress && (
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400">
-                        进度 {item.progress}%
-                      </span>
                     )}
                   </div>
                 </div>
@@ -156,7 +145,7 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
                   {isInProgress ? (
                     <Button
                       size="sm"
-                      onClick={() => navigate(`/assessment/${item.type}`)}
+                      onClick={() => navigate(`/assessment/${item.assessment_type}`)}
                       className="gap-1.5"
                     >
                       <PlayIcon className="size-3.5" />
@@ -175,25 +164,6 @@ export function AssessmentHistoryList({ items, isLoading = false }: AssessmentHi
                   )}
                 </div>
               </div>
-
-              {/* 进度条（仅进行中显示） */}
-              {isInProgress && (
-                <div className="mt-3">
-                  <div
-                    className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-                    role="progressbar"
-                    aria-valuenow={item.progress}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-label="测评进度"
-                  >
-                    <div
-                      className="h-full rounded-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-500"
-                      style={{ width: `${item.progress}%` }}
-                    />
-                  </div>
-                </div>
-              )}
             </CardContent>
           </Card>
         )

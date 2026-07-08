@@ -5,6 +5,7 @@ import type {
   PathwayAdviceResponse,
   PathwayDetailResponse,
   PathwayListItem,
+  PathwayListResponse,
   PathwayProgressResponse,
   PersonalizeRequest,
   ReportGeneratingResponse,
@@ -15,8 +16,8 @@ import type {
 
 // 获取职业路径列表
 export async function getPathwayList(): Promise<PathwayListItem[]> {
-  const response = await api.get<PathwayListItem[]>('/career/pathways')
-  return response.data
+  const response = await api.get<PathwayListResponse>('/career/pathways')
+  return response.data.pathways
 }
 
 // 获取职业路径详情

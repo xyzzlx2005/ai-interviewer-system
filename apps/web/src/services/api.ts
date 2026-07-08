@@ -85,7 +85,7 @@ export class ApiError extends Error {
   }
 }
 
-/** axios 实例（baseURL /api 经 Vite 代理转发后端，契约优先：前后端解耦） */
+/** axios 实例（统一使用 Vite 代理转发后端，避免 CORS 问题） */
 const api = axios.create({
   baseURL: '/api',
   timeout: 10000,

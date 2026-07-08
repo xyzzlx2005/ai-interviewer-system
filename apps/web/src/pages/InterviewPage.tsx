@@ -42,7 +42,7 @@ import { AlertCircleIcon, ArrowLeftIcon, RefreshCwIcon } from 'lucide-react'
 
 import { InterviewResult } from '@/components/interview/InterviewResult'
 import { InterviewRoom } from '@/components/interview/InterviewRoom'
-import { AVATAR_EFFECT_CONFIG, AVATAR_STATE_MAP } from '@/components/interview/digital-human-config'
+import { AVATAR_STATE_MAP } from '@/components/interview/digital-human-config'
 import type { DigitalHumanStatus } from '@/components/interview/digital-human-config'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -109,22 +109,33 @@ function readInitialQuestion(state: unknown): QuestionWithAudio | null {
   return isQuestionWithAudio(candidate) ? candidate : null
 }
 
-/** ended 态视觉反馈时长（4 × 状态切换过渡，让用户感知灰度效果后跳转） */
-const ENDED_FEEDBACK_DURATION_MS = AVATAR_EFFECT_CONFIG.transitionDurationMs * 4
+/** 从路由 state 读取开场欢迎语信息 */
+function readGreetingInfo(state: unknown): { audioUrl: string; text: string } | null {
+  if (typeof state !== 'object' || state === null) return null
+  const s = state as Record<string, unknown>
+  const audioUrl = (s.greetingAudioUrl ?? s.greeting_audio_url) as string | undefined
+  const text = (s.greetingText ?? s.greeting_text) as string | undefined
+  if (audioUrl && typeof audioUrl === 'string' && audioUrl.length > 0) {
+    return { audioUrl, text: text ?? '' }
+  }
+  return null
+}
 
 /** DeepSeek 降级弹窗自动关闭时长（非阻塞，3 秒后自动消失；用户也可手动关闭） */
 const DEGRADED_DIALOG_AUTO_CLOSE_MS = 3000
 
 /** thinking 态客户端超时阈值（spec.md Opt-1）。
  *
- * 取值依据（spec.md §五 取舍说明）：
- *  - 覆盖 DeepSeek 正常响应（3-5s）+ 降级路径（2-3s）
- *  - 留 7s 余量，避免误杀正常慢请求
- *  - 后端 DEEPSEEK_TIMEOUT=10s 已通过 asyncio.wait_for 兜底，前端 15s 是第二层保护
+ * 取值依据：
+ *  - nextQuestion 后端链路：DeepSeek 评分(~5s) + 抗压评估(~5s) + 追问生成(~5s) + TTS 合成(~3~10s)
+ *    正常总耗时 18~25s，网络波动时可达 30s
+ *  - axios 超时已设为 30s（interviewService.ts），前端 thinking 超时需略大于 axios 超时
+ *    以覆盖后端处理 + 网络传输的完整链路
+ *  - 35s = axios 30s + 5s 余量（覆盖响应体传输 + 前端状态更新）
  *
  * 超时后行为：恢复 idle 态 + Toast 警告 + 解禁提交按钮，用户可重试或结束面试。
  */
-const THINKING_TIMEOUT_MS = 15000
+const THINKING_TIMEOUT_MS = 35000
 
 /**
  * TTS 降级时 speaking 态持续时间（spec.md Opt-3 Scenario 2）。
@@ -143,6 +154,11 @@ export function InterviewPage() {
   // 首题懒初始化（仅首次渲染读取路由 state，避免 effect 反复触发）
   const [initialQuestion] = useState<QuestionWithAudio | null>(() =>
     readInitialQuestion(location.state),
+  )
+
+  // 开场欢迎语信息（仅首次渲染读取路由 state）
+  const [greetingInfo] = useState<{ audioUrl: string; text: string } | null>(() =>
+    readGreetingInfo(location.state),
   )
 
   const [pageState, setPageState] = useState<PageState>('loading')
@@ -167,6 +183,8 @@ export function InterviewPage() {
   const thinkingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   // TTS 降级时 speaking→thinking 定时器引用（spec.md Opt-3：2s 后切 thinking 态）
   const ttsDegradedTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // 开场欢迎语 Audio 对象引用（greeting 播放完毕后切题目音频）
+  const greetingAudioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
     mountedRef.current = true
@@ -186,6 +204,12 @@ export function InterviewPage() {
       if (ttsDegradedTimeoutRef.current) {
         clearTimeout(ttsDegradedTimeoutRef.current)
         ttsDegradedTimeoutRef.current = null
+      }
+      // 清理开场欢迎语 Audio 对象（防止卸载后继续播放）
+      if (greetingAudioRef.current) {
+        greetingAudioRef.current.pause()
+        greetingAudioRef.current.src = ''
+        greetingAudioRef.current = null
       }
     }
   }, [])
@@ -225,16 +249,36 @@ export function InterviewPage() {
             setPageState('error')
           }
         } else if (initialQuestion) {
-          // 进行中 + 首题 → 开始面试（优先使用 avatar_state 推断状态）
-          setCurrentQuestion(initialQuestion)
+          // 进行中 + 首题（路由 state 传递） → 开始面试
+          // 有欢迎语时：先设空 audio_url 占位（显示题目文字但不播音频），欢迎语播完后再设真实 audio_url
+          // 无欢迎语时：直接设完整题目，走原有逻辑
+          if (greetingInfo) {
+            setCurrentQuestion({ ...initialQuestion, audio_url: '' })
+          } else {
+            setCurrentQuestion(initialQuestion)
+          }
           setQuestionIndex(1)
           setCurrentScore(0)
           setAvatarStatus(inferAvatarStatus(initialQuestion))
           // Opt-3: TTS 降级时（audio_url 空）2 秒后切 thinking（配合打字机效果）
-          scheduleTtsDegradedTransition(initialQuestion)
+          // 有欢迎语时跳过（欢迎语播放期间保持 speaking，播完后再触发）
+          if (!greetingInfo) {
+            scheduleTtsDegradedTransition(initialQuestion)
+          }
           setPageState('interviewing')
+        } else if (detail.current_question) {
+          // 进行中 + 后端返回当前题目（恢复面试场景） → 从上次位置继续
+          const currentQ = detail.current_question
+          setCurrentQuestion(currentQ)
+          setQuestionIndex(detail.dialogue_logs.length + 1)
+          setCurrentScore(detail.current_score)
+          setAvatarStatus(inferAvatarStatus(currentQ))
+          // Opt-3: TTS 降级时（audio_url 空）2 秒后切 thinking
+          scheduleTtsDegradedTransition(currentQ)
+          setPageState('interviewing')
+          toast.info('已恢复上次面试进度')
         } else {
-          // 进行中但无首题（刷新场景，契约无法恢复当前题目）→ 提示中断
+          // 进行中但无当前题目（异常场景）→ 提示中断
           setPageState('interrupted')
         }
       } catch (err) {
@@ -260,7 +304,55 @@ export function InterviewPage() {
     return () => {
       cancelled = true
     }
-  }, [id, initialQuestion, retry])
+  }, [id, initialQuestion, greetingInfo, retry])
+
+  // 开场欢迎语播放（greeting 播完后切题目音频）
+  // 依赖 pageState + initialQuestion + greetingInfo，仅在首次进入面试时触发
+  useEffect(() => {
+    if (pageState !== 'interviewing' || !initialQuestion) return
+    // 无欢迎语（TTS 降级）→ 直接播放题目，走原有逻辑
+    if (!greetingInfo) return
+
+    let cancelled = false
+    const audio = new Audio(greetingInfo.audioUrl)
+    greetingAudioRef.current = audio
+
+    // 欢迎语播放期间显示 speaking 态
+    setAvatarStatus('speaking')
+
+    audio.addEventListener('ended', () => {
+      if (cancelled || !mountedRef.current) return
+      // 欢迎语播完 → 设置题目，触发 DigitalHuman 播放题目音频
+      setCurrentQuestion(initialQuestion)
+      setQuestionIndex(1)
+      setCurrentScore(0)
+      setAvatarStatus(inferAvatarStatus(initialQuestion))
+      scheduleTtsDegradedTransition(initialQuestion)
+    })
+
+    audio.addEventListener('error', () => {
+      if (cancelled || !mountedRef.current) return
+      // 欢迎语播放失败 → 跳过欢迎语，直接播放题目
+      setCurrentQuestion(initialQuestion)
+      setQuestionIndex(1)
+      setCurrentScore(0)
+      setAvatarStatus(inferAvatarStatus(initialQuestion))
+      scheduleTtsDegradedTransition(initialQuestion)
+    })
+
+    // 尝试播放（浏览器 autoplay 策略可能拦截，DigitalHuman 有 click 解锁机制）
+    audio.play().catch(() => {
+      // Autoplay 被拦截 → 等待用户点击后由 DigitalHuman 的 unlockAutoplay 重试
+      // 此处不处理，让 DigitalHuman 的 autoplay 解锁机制接管
+    })
+
+    return () => {
+      cancelled = true
+      audio.pause()
+      audio.src = ''
+      greetingAudioRef.current = null
+    }
+  }, [pageState, initialQuestion, greetingInfo])
 
   /** 提交回答 → 下一题或自动结束 */
   async function handleSubmit(answer: string) {
@@ -328,45 +420,53 @@ export function InterviewPage() {
     }
   }
 
-  /** 结束面试 → 生成评分 → ended 态视觉反馈 → 跳转结果页 */
+  /** 结束面试 → 生成评分 → 立即跳转结果页
+   *
+   *  降级策略：
+   *  - endSession 成功 → 直接跳转结果页（正常路径）
+   *  - endSession 失败/超时 → 尝试 getSession 检查后端是否已结束
+   *    - 已结束且有分数 → 构造降级结果并跳转（保证用户能看到结果）
+   *    - 未结束 → 恢复 idle 态，提示用户重试
+   */
   async function handleEnd() {
     if (!id) return
     setIsSubmitting(true)
-    setAvatarStatus('thinking')
-    // Opt-1: thinking 态超时保护（与 handleSubmit 一致，15s 后恢复 idle + Toast）
-    thinkingTimeoutRef.current = setTimeout(() => {
-      if (!mountedRef.current) return
-      setAvatarStatus('idle')
-      setIsSubmitting(false)
-      toast.warning('AI 响应超时，请重试结束面试')
-    }, THINKING_TIMEOUT_MS)
+    setAvatarStatus('ended')
+    if (thinkingTimeoutRef.current) {
+      clearTimeout(thinkingTimeoutRef.current)
+      thinkingTimeoutRef.current = null
+    }
     try {
       const res = await endSession(Number(id))
-      // 正常返回：清除超时定时器
-      if (thinkingTimeoutRef.current) {
-        clearTimeout(thinkingTimeoutRef.current)
-        thinkingTimeoutRef.current = null
-      }
       if (!mountedRef.current) return
       setEndResult(res)
-      // 设置 ended 态，让用户看到灰度视觉反馈（spec.md §4.5 状态机矩阵）
-      setAvatarStatus('ended')
       toast.success('面试已结束，查看你的评分')
-      // 延迟跳转结果页，让用户感知 ended 态视觉反馈后跳转
-      endTimeoutRef.current = setTimeout(() => {
-        if (!mountedRef.current) return
-        setPageState('result')
-      }, ENDED_FEEDBACK_DURATION_MS)
+      setPageState('result')
+      return
     } catch (err) {
-      // 异常路径：清除超时定时器
-      if (thinkingTimeoutRef.current) {
-        clearTimeout(thinkingTimeoutRef.current)
-        thinkingTimeoutRef.current = null
-      }
       if (!mountedRef.current) return
-      // 断网离线：不切 thinking 态，保持当前题目可见（Req-5 §5.2 Scenario 2）
+      // 断网离线：保持 ended 态，用户可在面试记录中恢复
       if (err instanceof OfflineError) {
+        toast.warning('网络已断开，面试进度已保存，可在面试记录中继续')
         return
+      }
+      // 降级：尝试获取会话详情，看后端是否已经计算出结果
+      try {
+        const detail = await getSession(Number(id))
+        if (detail.status === 'completed' && detail.final_score !== null) {
+          // 后端已结束且有分数 → 构造降级结果并跳转
+          const degradedResult = {
+            session_id: detail.id,
+            final_score: detail.final_score,
+            feedback: detail.feedback || '面试已结束',
+          }
+          setEndResult(degradedResult)
+          toast.info('评分已生成（AI分析稍后完成，报告生成中...')
+          setPageState('result')
+          return
+        }
+      } catch {
+        // 忽略 getSession 的错误，继续走失败处理
       }
       toast.error(err instanceof Error ? err.message : '结束面试失败，请重试')
       setAvatarStatus('idle')

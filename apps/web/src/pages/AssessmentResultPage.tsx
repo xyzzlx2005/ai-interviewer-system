@@ -21,6 +21,7 @@ import { HollandResult } from '@/components/assessment/HollandResult'
 import { MbtiResult } from '@/components/assessment/MbtiResult'
 import { ReportContent } from '@/components/assessment/ReportContent'
 import { getAssessmentDetail, regenerateReport } from '@/services/assessmentService'
+import { formatDateTime } from '@/lib/format'
 import type { AssessmentDetailResponse } from '@/types/assessment'
 
 type PageState = 'loading' | 'generating' | 'ready' | 'error'
@@ -265,7 +266,7 @@ export function AssessmentResultPage() {
         {/* 完成时间 */}
         {detail.completed_at && (
           <div className="text-center text-xs text-muted-foreground">
-            测评完成时间：{new Date(detail.completed_at).toLocaleString('zh-CN')}
+            测评完成时间：{formatDateTime(detail.completed_at)}
           </div>
         )}
       </div>

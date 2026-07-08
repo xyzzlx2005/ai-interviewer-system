@@ -23,6 +23,7 @@ const NAV_ITEMS = [
   { to: '/resume', label: '我的简历' },
   { to: '/assessment', label: '职业测评' },
   { to: '/pathway', label: '职业路径' },
+  { to: '/industry', label: '行业洞察' },
   { to: '/history', label: '面试记录' },
 ] as const
 
@@ -54,23 +55,25 @@ export function SiteHeader() {
           <div className="relative flex size-8 items-center justify-center rounded-lg bg-brand-gradient shadow-md shadow-accent/20 transition-transform duration-200 group-hover:scale-105">
             <SparklesIcon className="size-4 text-white" aria-hidden="true" />
           </div>
-          <span className="hidden sm:inline text-foreground">AI 模拟面试官</span>
+          <span className="hidden sm:inline text-base font-bold text-foreground">
+            AI 模拟面试官
+          </span>
         </Link>
 
         {/* 分隔线 */}
         <div className="hidden h-6 w-px bg-border/40 sm:block" aria-hidden="true" />
 
         {/* 主导航 */}
-        <nav className="flex items-center gap-0.5">
+        <nav className="flex items-center gap-1">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  'relative px-3 py-1.5 text-sm font-medium rounded-md transition-all duration-200',
-                  'hover:text-foreground hover:bg-card/60',
-                  isActive ? 'text-primary bg-card/80' : 'text-muted-foreground',
+                  'relative px-3.5 py-2 text-sm font-semibold rounded-md transition-all duration-200',
+                  'hover:text-foreground hover:bg-card/80',
+                  isActive ? 'text-foreground bg-card/90 shadow-sm' : 'text-foreground/80',
                 )
               }
             >
@@ -79,7 +82,7 @@ export function SiteHeader() {
                   {item.label}
                   {isActive && (
                     <span
-                      className="absolute bottom-0 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full bg-brand-gradient"
+                      className="absolute bottom-0 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-brand-gradient shadow-sm"
                       aria-hidden="true"
                     />
                   )}

@@ -31,9 +31,20 @@ import type {
   SessionResponse,
 } from '@/types/interview'
 
+/**
+ * 面试相关接口超时时间（60 秒）
+ *
+ * 原因：end_session / nextQuestion 等接口后端需串行执行
+ * AI 反馈 + 维度评分 + 报告生成 + TTS 合成，总耗时可能较长。
+ * 超时后前端自动降级，展示基础评分结果。
+ */
+const INTERVIEW_TIMEOUT_MS = 60_000
+
 /** 创建面试会话（返回第一道题目） */
 export async function createSession(payload: CreateSessionRequest): Promise<SessionResponse> {
-  const { data } = await api.post<SessionResponse>('/interview/sessions', payload)
+  const { data } = await api.post<SessionResponse>('/interview/sessions', payload, {
+    timeout: INTERVIEW_TIMEOUT_MS,
+  })
   return data
 }
 
@@ -67,13 +78,17 @@ export async function getSession(sessionId: number): Promise<SessionDetail> {
  *  - 本函数不重写 code，保留后端原始 error_code 以便日志与监控。
  */
 export async function nextQuestion(payload: NextQuestionRequest): Promise<NextQuestionResponse> {
-  const { data } = await api.post<NextQuestionResponse>('/interview/next_question', payload)
+  const { data } = await api.post<NextQuestionResponse>('/interview/next_question', payload, {
+    timeout: INTERVIEW_TIMEOUT_MS,
+  })
   return data
 }
 
 /** 结束面试并生成评分（总分 + 维度评分 + 反馈） */
 export async function endSession(sessionId: number): Promise<EndSessionResponse> {
-  const { data } = await api.post<EndSessionResponse>(`/interview/sessions/${sessionId}/end`)
+  const { data } = await api.post<EndSessionResponse>(`/interview/sessions/${sessionId}/end`, {
+    timeout: INTERVIEW_TIMEOUT_MS,
+  })
   return data
 }
 
@@ -81,7 +96,13 @@ export async function endSession(sessionId: number): Promise<EndSessionResponse>
 export async function candidateQuestion(
   payload: CandidateQuestionRequest,
 ): Promise<CandidateAnswerResponse> {
-  const { data } = await api.post<CandidateAnswerResponse>('/interview/candidate_question', payload)
+  const { data } = await api.post<CandidateAnswerResponse>(
+    '/interview/candidate_question',
+    payload,
+    {
+      timeout: INTERVIEW_TIMEOUT_MS,
+    },
+  )
   return data
 }
 

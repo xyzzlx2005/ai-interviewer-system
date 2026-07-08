@@ -41,6 +41,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
+import { formatDateTime } from '@/lib/format'
 import { getInterviewReport, regenerateInterviewReport } from '@/services/interviewService'
 import type {
   DimensionScores,
@@ -142,7 +143,7 @@ function RadarChart({ scores, size = 300 }: { scores: DimensionScores; size?: nu
             key={levelIdx}
             d={levelPath}
             fill="none"
-            stroke="hsl(var(--border))"
+            stroke="var(--border)"
             strokeWidth={1}
             opacity={0.6}
           />
@@ -159,7 +160,7 @@ function RadarChart({ scores, size = 300 }: { scores: DimensionScores; size?: nu
             y1={center}
             x2={outer.x}
             y2={outer.y}
-            stroke="hsl(var(--border))"
+            stroke="var(--border)"
             strokeWidth={1}
             opacity={0.4}
           />
@@ -169,11 +170,21 @@ function RadarChart({ scores, size = 300 }: { scores: DimensionScores; size?: nu
       {/* 数据区域填充 */}
       <defs>
         <linearGradient id="reportRadarFill" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity={0.35} />
-          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity={0.25} />
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.5} />
+          <stop offset="100%" stopColor="var(--secondary)" stopOpacity={0.4} />
         </linearGradient>
+        <filter id="reportRadarGlow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feComposite in="SourceGraphic" in2="blur" operator="over" />
+        </filter>
       </defs>
-      <path d={dataPath} fill="url(#reportRadarFill)" stroke="hsl(var(--accent))" strokeWidth={2} />
+      <path
+        d={dataPath}
+        fill="url(#reportRadarFill)"
+        stroke="var(--primary)"
+        strokeWidth={2.5}
+        filter="url(#reportRadarGlow)"
+      />
 
       {/* 数据点 */}
       {dataPoints.map((p, i) => (
@@ -181,10 +192,10 @@ function RadarChart({ scores, size = 300 }: { scores: DimensionScores; size?: nu
           key={i}
           cx={p.x}
           cy={p.y}
-          r={4.5}
-          fill="hsl(var(--accent))"
-          stroke="hsl(var(--card))"
-          strokeWidth={2}
+          r={5}
+          fill="var(--primary)"
+          stroke="var(--background)"
+          strokeWidth={2.5}
         />
       ))}
 
@@ -652,7 +663,7 @@ export function AssessmentReportPage() {
                     const isExpanded = expandedQuestions.has(q.question_id)
                     return (
                       <div
-                        key={q.question_id}
+                        key={`${q.question_id}-${idx}`}
                         className="overflow-hidden rounded-xl border border-border/60 bg-card transition-shadow duration-200 hover:shadow-sm"
                         data-role="question-review-item"
                         data-question-id={q.question_id}
@@ -791,7 +802,7 @@ export function AssessmentReportPage() {
 
             {/* 报告生成时间 */}
             <div className="text-center text-xs text-muted-foreground">
-              报告生成时间：{new Date(report.created_at).toLocaleString('zh-CN')}
+              报告生成时间：{formatDateTime(report.created_at)}
             </div>
           </CardContent>
         </Card>

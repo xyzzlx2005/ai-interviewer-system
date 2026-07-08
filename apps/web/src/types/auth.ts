@@ -12,7 +12,7 @@ export interface UserInfo {
   id: number
   /** 用户名（Web 端注册用户有值，微信登录用户为 null） */
   username: string | null
-  /** 邮箱（预留字段，MVP 阶段不使用） */
+  /** 邮箱（预留字段，当前未使用） */
   email: string | null
   /** 昵称 */
   nickname: string

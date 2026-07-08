@@ -18,6 +18,10 @@ export interface PathwayListItem {
   difficulty: string
 }
 
+export interface PathwayListResponse {
+  pathways: PathwayListItem[]
+}
+
 export interface PathwayPhase {
   index: number
   name: string

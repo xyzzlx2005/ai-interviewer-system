@@ -23,8 +23,8 @@
 import { api } from './api'
 import type { AsrResponse } from '@/types/asr'
 
-/** ASR 请求超时时间（毫秒），ASR 链路可能较慢，显式 10s */
-const ASR_TIMEOUT_MS = 10000
+/** ASR 请求超时时间（毫秒），ASR 链路可能较慢，显式 15s */
+const ASR_TIMEOUT_MS = 15000
 
 /**
  * 上传音频片段至 ASR 端点，返回识别文本。

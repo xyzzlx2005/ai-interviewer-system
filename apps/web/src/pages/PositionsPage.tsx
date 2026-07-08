@@ -71,7 +71,11 @@ export function PositionsPage() {
         })
         toast.success('面试会话已创建', { id: toastId })
         navigate(`/interview/${res.session_id}`, {
-          state: { current_question: res.current_question },
+          state: {
+            current_question: res.current_question,
+            greeting_audio_url: res.greeting_audio_url,
+            greeting_text: res.greeting_text,
+          },
         })
       } catch (err) {
         const message = err instanceof ApiError ? err.message : '创建面试失败，请稍后重试'
