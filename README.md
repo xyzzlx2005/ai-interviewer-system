@@ -35,6 +35,21 @@ pip install -e .
 uvicorn app.main:app --reload
 ```
 
+### Web端启动
+
+```bash
+cd apps/web ;
+ pnpm dev
+```
+
+### 管理员界面启动
+
+```bash
+cd apps/admin
+pnpm install   # 第一次运行需要安装依赖
+pnpm dev
+```
+
 访问 http://localhost:8000/docs 查看 API 文档
 
 ### 数据库迁移
