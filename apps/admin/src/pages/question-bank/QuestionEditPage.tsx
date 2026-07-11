@@ -179,7 +179,7 @@ export default function QuestionEditPage() {
 
   function buildPayload(): QuestionCreateRequest {
     let finalAnswer = answer
-    let finalOptions = options
+    const finalOptions = options
 
     if (type === QuestionType.SINGLE_CHOICE || type === QuestionType.TRUE_FALSE) {
       const correctOption = options.find((o) => o.is_correct)

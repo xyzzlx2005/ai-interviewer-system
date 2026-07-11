@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>知识图谱 - AI模拟面试官与职业规划系统</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #1a1a2e;
+            min-height: 100vh;
+            color: #eee;
+        }
+        .header {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #333;
+        }
+        .header h1 { font-size: 22px; color: #e0e0e0; }
+        .header .stats { display: flex; gap: 25px; font-size: 14px; color: #aaa; }
+        .header .stats span { color: #4ecdc4; font-weight: bold; }
+        .toolbar {
+            background: #16213e;
+            padding: 10px 20px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+        }
+        .toolbar button {
+            background: #0f3460;
+            color: #ccc;
+            border: 1px solid #444;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .toolbar button:hover { background: #1a4a8a; color: #fff; }
+        .toolbar button.active { background: #4ecdc4; color: #1a1a2e; border-color: #4ecdc4; }
+        .toolbar .sep { width: 1px; height: 24px; background: #444; margin: 0 5px; }
+        .main { display: flex; height: calc(100vh - 110px); }
+        .sidebar {
+            width: 240px;
+            background: #16213e;
+            border-right: 1px solid #333;
+            overflow-y: auto;
+            padding: 15px;
+            flex-shrink: 0;
+        }
+        .sidebar h3 { font-size: 13px; color: #888; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+            color: #bbb;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .legend-item:hover { color: #fff; }
+        .legend-item.dimmed { opacity: 0.3; }
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .legend-count {
+            margin-left: auto;
+            background: #0f3460;
+            padding: 1px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #888;
+        }
+        .canvas-wrap {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+        canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+        canvas.dragging { cursor: grabbing; }
+        .tooltip {
+            position: absolute;
+            background: rgba(15, 52, 96, 0.95);
+            color: #eee;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            pointer-events: none;
+            z-index: 100;
+            display: none;
+            max-width: 320px;
+            border: 1px solid #4ecdc4;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .tooltip strong { color: #4ecdc4; display: block; margin-bottom: 4px; font-size: 14px; }
+        .tooltip .meta { color: #aaa; font-size: 12px; }
+        .search-box {
+            background: #0f3460;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            width: 180px;
+            outline: none;
+        }
+        .search-box:focus { border-color: #4ecdc4; }
+        .search-box::placeholder { color: #666; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🕸️ 知识图谱可视化</h1>
+        <div class="stats">
+            <div>节点 <span id="nodeCount">150</span></div>
+            <div>连线 <span id="edgeCount">85</span></div>
+            <div>最高度数 <span id="maxDegree">95</span></div>
+        </div>
+    </div>
+    <div class="toolbar">
+        <input class="search-box" id="search" type="text" placeholder="🔍 搜索节点...">
+        <div class="sep"></div>
+        <button onclick="resetView()">重置视图</button>
+        <button id="btnLabels" class="active" onclick="toggleLabels(this)">标签</button>
+        <button id="btnPhysics" class="active" onclick="togglePhysics(this)">物理模拟</button>
+        <button onclick="zoomIn()">放大</button>
+        <button onclick="zoomOut()">缩小</button>
+        <div class="sep"></div>
+        <button onclick="spreadOut()">展开</button>
+        <button onclick="clusterIn()">聚合</button>
+    </div>
+    <div class="main">
+        <div class="sidebar">
+            <h3>节点类型</h3>
+            <div id="legend"></div>
+            <h3 style="margin-top:20px;">操作说明</h3>
+            <div style="font-size:12px;color:#777;line-height:1.8;">
+                • 拖拽节点调整位置<br>
+                • 滚轮缩放<br>
+                • 拖拽空白处平移<br>
+                • 悬停查看详情<br>
+                • 点击图例筛选类型
+            </div>
+        </div>
+        <div class="canvas-wrap">
+            <canvas id="canvas"></canvas>
+            <div class="tooltip" id="tooltip"></div>
+        </div>
+    </div>
+
+    <script>
+const nodes = [{"id": "apps_api_app_core_dependencies_currentuser", "label": "CurrentUser", "type": "backend", "degree": 95}, {"id": "apps_api_app_core_exceptions_appexception", "label": "AppException", "type": "backend", "degree": 56}, {"id": "docs_generate_full_docx", "label": "generate_full_docx.py", "type": "docs", "degree": 52}, {"id": "apps_wechat_pages_interview_room_index", "label": "index.js", "type": "wechat", "degree": 51}, {"id": "apps_api_app_core_exceptions", "label": "exceptions.py", "type": "backend", "degree": 38}, {"id": "apps_api_tests_unit_test_resume_parser", "label": "test_resume_parser.py", "type": "backend", "degree": 37}, {"id": "apps_web_src_pages_pathwaypage", "label": "PathwayPage.tsx", "type": "frontend", "degree": 35}, {"id": "apps_admin_src_components_charts_index", "label": "index.ts", "type": "admin", "degree": 34}, {"id": "apps_api_app_services_admin_content_service_admincontentservice", "label": "AdminContentService", "type": "service", "degree": 34}, {"id": "apps_admin_tsconfig_app_compileroptions", "label": "compilerOptions", "type": "admin", "degree": 33}, {"id": "apps_api_app_schemas_career", "label": "career.py", "type": "model", "degree": 33}, {"id": "apps_web_tsconfig_app_compileroptions", "label": "compilerOptions", "type": "frontend", "degree": 33}, {"id": "apps_web_src_services_api", "label": "api.ts", "type": "service", "degree": 32}, {"id": "apps_api_app_models_position_position", "label": "Position", "type": "model", "degree": 30}, {"id": "apps_api_app_schemas_career_py_basemodel", "label": "BaseModel", "type": "model", "degree": 30}, {"id": "apps_api_app_services_resume_optimize_service_resumeoptimizeservice", "label": "ResumeOptimizeService", "type": "service", "degree": 30}, {"id": "apps_web_src_types_industry", "label": "industry.ts", "type": "frontend", "degree": 30}, {"id": "docs_generate_full_docx_save_fig", "label": "save_fig()", "type": "docs", "degree": 30}, {"id": "apps_api_app_models_user_user", "label": "User", "type": "model", "degree": 29}, {"id": "apps_api_app_services_resume_parser_resume_parser_service_resumeparserservice", "label": "ResumeParserService", "type": "service", "degree": 29}, {"id": "apps_api_app_core_database_base", "label": "Base", "type": "backend", "degree": 28}, {"id": "datetime", "label": "datetime", "type": "other", "degree": 28}, {"id": "apps_api_app_services_interview_service_interviewservice", "label": "InterviewService", "type": "service", "degree": 28}, {"id": "apps_web_src_routes_index", "label": "index.tsx", "type": "frontend", "degree": 28}, {"id": "apps_wechat_pages_pathway_index_index", "label": "index.js", "type": "wechat", "degree": 28}, {"id": "apps_api_app_routers_admin_content", "label": "content.py", "type": "router", "degree": 27}, {"id": "apps_api_app_services_admin_content_service_py_asyncsession", "label": "AsyncSession", "type": "service", "degree": 27}, {"id": "apps_wechat_app_pages", "label": "pages", "type": "wechat", "degree": 27}, {"id": "apps_admin_tsconfig_node_compileroptions", "label": "compilerOptions", "type": "admin", "degree": 26}, {"id": "apps_api_app_services_admin_question_bank_service_adminquestionbankservice", "label": "AdminQuestionBankService", "type": "service", "degree": 26}, {"id": "apps_api_app_services_pathway_service_pathwayservice", "label": "PathwayService", "type": "service", "degree": 26}, {"id": "apps_api_app_services_ai_service_deepseekservice", "label": "DeepSeekService", "type": "service", "degree": 25}, {"id": "apps_api_test_task14_resume_parser", "label": "test_task14_resume_parser.py", "type": "backend", "degree": 25}, {"id": "_trae_rules_constitution", "label": "Agent Constitution", "type": "config", "degree": 25}, {"id": "apps_web_src_pages_resumepage", "label": "ResumePage.tsx", "type": "frontend", "degree": 24}, {"id": "apps_web_src_types_pathway", "label": "pathway.ts", "type": "frontend", "degree": 24}, {"id": "apps_wechat_components_voice_input_index", "label": "index.js", "type": "wechat", "degree": 24}, {"id": "apps_admin_src_app", "label": "App.tsx", "type": "admin", "degree": 23}, {"id": "apps_api_app_models_resume_resume", "label": "Resume", "type": "model", "degree": 23}, {"id": "apps_api_app_routers_admin_question_bank", "label": "question_bank.py", "type": "router", "degree": 23}, {"id": "apps_api_app_schemas_admin_question_bank", "label": "question_bank.py", "type": "model", "degree": 23}, {"id": "apps_web_src_components_interview_interviewroom", "label": "InterviewRoom.tsx", "type": "frontend", "degree": 23}, {"id": "apps_web_src_services_pathwayservice", "label": "pathwayService.ts", "type": "service", "degree": 23}, {"id": "apps_admin_src_types_interview", "label": "interview.ts", "type": "admin", "degree": 22}, {"id": "apps_api_app_routers_interview", "label": "interview.py", "type": "router", "degree": 22}, {"id": "apps_api_app_routers_resume", "label": "resume.py", "type": "router", "degree": 22}, {"id": "apps_api_app_schemas_resume", "label": "resume.py", "type": "model", "degree": 22}, {"id": "apps_api_app_services_admin_question_bank_service_py_asyncsession", "label": "AsyncSession", "type": "service", "degree": 22}, {"id": "apps_web_src_types_interview", "label": "interview.ts", "type": "frontend", "degree": 22}, {"id": "apps_wechat_pages_report_index_index", "label": "index.js", "type": "wechat", "degree": 22}, {"id": "apps_admin_src_pages_question_bank_questionlistpage", "label": "QuestionListPage.tsx", "type": "admin", "degree": 21}, {"id": "apps_api_app_models_question_interviewquestion", "label": "InterviewQuestion", "type": "model", "degree": 21}, {"id": "apps_api_app_routers_career", "label": "career.py", "type": "router", "degree": 21}, {"id": "pkg_ai_interview_api", "label": "ai-interview-api", "type": "other", "degree": 21}, {"id": "apps_web_package_devdependencies", "label": "devDependencies", "type": "frontend", "degree": 21}, {"id": "apps_web_src_pages_assessmentreportpage", "label": "AssessmentReportPage.tsx", "type": "frontend", "degree": 21}, {"id": "apps_web_src_pages_interviewpage", "label": "InterviewPage.tsx", "type": "frontend", "degree": 21}, {"id": "apps_admin_src_pages_profile_profilepage", "label": "ProfilePage.tsx", "type": "admin", "degree": 20}, {"id": "apps_admin_src_pages_settings_settingspage", "label": "SettingsPage.tsx", "type": "admin", "degree": 20}, {"id": "apps_admin_src_services_content", "label": "content.ts", "type": "service", "degree": 20}, {"id": "apps_api_app_main", "label": "main.py", "type": "backend", "degree": 20}, {"id": "apps_api_app_models_interview_interviewsession", "label": "InterviewSession", "type": "model", "degree": 20}, {"id": "apps_api_app_models_operation_log_operationlog", "label": "OperationLog", "type": "model", "degree": 20}, {"id": "apps_api_app_routers_admin_interviews", "label": "interviews.py", "type": "router", "degree": 20}, {"id": "apps_api_app_schemas_admin_content", "label": "content.py", "type": "model", "degree": 20}, {"id": "apps_api_app_schemas_admin_interview", "label": "interview.py", "type": "model", "degree": 20}, {"id": "apps_api_app_schemas_interview", "label": "interview.py", "type": "model", "degree": 20}, {"id": "apps_api_app_services_admin_interview_service", "label": "interview_service.py", "type": "service", "degree": 20}, {"id": "apps_api_app_services_ai_service_deepseekservice_chat", "label": ".chat()", "type": "service", "degree": 20}, {"id": "apps_api_app_services_report_service_reportservice", "label": "ReportService", "type": "service", "degree": 20}, {"id": "apps_web_e2e_fixtures", "label": "fixtures.ts", "type": "frontend", "degree": 20}, {"id": "apps_web_package_dependencies", "label": "dependencies", "type": "frontend", "degree": 20}, {"id": "apps_web_src_components_history_sessionlist", "label": "SessionList.tsx", "type": "frontend", "degree": 20}, {"id": "apps_admin_src_types_questionbank", "label": "questionBank.ts", "type": "admin", "degree": 19}, {"id": "apps_api_app_schemas_admin_question_bank_py_basemodel", "label": "BaseModel", "type": "model", "degree": 19}, {"id": "apps_api_app_schemas_industry", "label": "industry.py", "type": "model", "degree": 19}, {"id": "apps_api_app_services_interview_service", "label": "interview_service.py", "type": "service", "degree": 19}, {"id": "apps_web_src_components_ui_dropdown_menu", "label": "dropdown-menu.tsx", "type": "frontend", "degree": 19}, {"id": "apps_web_src_pages_coverletterpage", "label": "CoverLetterPage.tsx", "type": "frontend", "degree": 19}, {"id": "apps_web_src_pages_registerpage", "label": "RegisterPage.tsx", "type": "frontend", "degree": 19}, {"id": "apps_web_src_pages_resumeoptimizepage", "label": "ResumeOptimizePage.tsx", "type": "frontend", "degree": 19}, {"id": "apps_wechat_pages_industry_index_index", "label": "index.js", "type": "wechat", "degree": 19}, {"id": "apps_admin_src_services_questionbank", "label": "questionBank.ts", "type": "service", "degree": 18}, {"id": "apps_api_app_models_article_articlecategory", "label": "ArticleCategory", "type": "model", "degree": 18}, {"id": "apps_api_app_schemas_resume_py_basemodel", "label": "BaseModel", "type": "model", "degree": 18}, {"id": "apps_api_app_services_industry_data_service_industrydataservice", "label": "IndustryDataService", "type": "service", "degree": 18}, {"id": "apps_web_src_pages_loginpage", "label": "LoginPage.tsx", "type": "frontend", "degree": 18}, {"id": "apps_wechat_pages_interview_select_index", "label": "index.js", "type": "wechat", "degree": 18}, {"id": "apps_admin_src_components_charts_theme", "label": "theme.ts", "type": "admin", "degree": 17}, {"id": "apps_admin_src_pages_content_tagpage", "label": "TagPage.tsx", "type": "admin", "degree": 17}, {"id": "apps_admin_src_services_api", "label": "api.ts", "type": "service", "degree": 17}, {"id": "apps_api_app_models_article_article", "label": "Article", "type": "model", "degree": 17}, {"id": "apps_api_app_routers_admin_content_py_asyncsession", "label": "AsyncSession", "type": "router", "degree": 17}, {"id": "apps_api_app_routers_admin_dashboard", "label": "dashboard.py", "type": "router", "degree": 17}, {"id": "apps_api_app_routers_content", "label": "content.py", "type": "router", "degree": 17}, {"id": "apps_api_app_schemas_industry_py_basemodel", "label": "BaseModel", "type": "model", "degree": 17}, {"id": "apps_api_app_schemas_interview_py_basemodel", "label": "BaseModel", "type": "model", "degree": 17}, {"id": "apps_api_app_services_admin_settings_service_adminsettingsservice", "label": "AdminSettingsService", "type": "service", "degree": 17}, {"id": "apps_api_app_services_content_service_articleservice", "label": "ArticleService", "type": "service", "degree": 17}, {"id": "apps_api_app_services_industry_ai_service", "label": "industry_ai_service.py", "type": "service", "degree": 17}, {"id": "apps_api_app_services_resume_optimize_service", "label": "resume_optimize_service.py", "type": "service", "degree": 17}, {"id": "apps_web_src_components_interview_interviewresult", "label": "InterviewResult.tsx", "type": "frontend", "degree": 17}, {"id": "apps_web_tests_services_api_interceptors_test", "label": "api-interceptors.test.ts", "type": "service", "degree": 17}, {"id": "apps_wechat_pages_resume_cover_letter_index", "label": "index.js", "type": "wechat", "degree": 17}, {"id": "apps_wechat_pages_resume_optimize_index", "label": "index.js", "type": "wechat", "degree": 17}, {"id": "apps_wechat_pages_tips_detail_index", "label": "index.js", "type": "wechat", "degree": 17}, {"id": "docs_generate_docx", "label": "generate_docx.py", "type": "docs", "degree": 17}, {"id": "apps_admin_src_pages_content_articlelistpage", "label": "ArticleListPage.tsx", "type": "admin", "degree": 16}, {"id": "apps_admin_src_types_profile", "label": "profile.ts", "type": "admin", "degree": 16}, {"id": "apps_api_app_core_dependencies", "label": "dependencies.py", "type": "backend", "degree": 16}, {"id": "apps_api_app_routers_industry", "label": "industry.py", "type": "router", "degree": 16}, {"id": "apps_api_app_schemas_admin_content_py_basemodel", "label": "BaseModel", "type": "model", "degree": 16}, {"id": "apps_api_app_schemas_admin_interview_py_basemodel", "label": "BaseModel", "type": "model", "degree": 16}, {"id": "apps_api_app_services_admin_content_service_admincontentservice_log_operation", "label": ".log_operation()", "type": "service", "degree": 16}, {"id": "apps_api_app_services_resume_parser_text_processor_textprocessor", "label": "TextProcessor", "type": "service", "degree": 16}, {"id": "apps_api_test_task8", "label": "test_task8.py", "type": "backend", "degree": 16}, {"id": "apps_web_src_components_ui_alert_dialog", "label": "alert-dialog.tsx", "type": "frontend", "degree": 16}, {"id": "apps_web_src_components_ui_field", "label": "field.tsx", "type": "frontend", "degree": 16}, {"id": "apps_web_src_pages_assessmentplaypage", "label": "AssessmentPlayPage.tsx", "type": "frontend", "degree": 16}, {"id": "apps_web_src_types_assessment", "label": "assessment.ts", "type": "frontend", "degree": 16}, {"id": "apps_web_src_types_resume_optimize", "label": "resume-optimize.ts", "type": "frontend", "degree": 16}, {"id": "apps_web_tests_pages_interview_page_test", "label": "interview-page.test.tsx", "type": "frontend", "degree": 16}, {"id": "apps_wechat_pages_resume_index_index", "label": "index.js", "type": "wechat", "degree": 16}, {"id": "docs_generate_full_docx_draw_sequence_diagram", "label": "draw_sequence_diagram()", "type": "docs", "degree": 16}, {"id": "apps_admin_src_pages_content_categorypage", "label": "CategoryPage.tsx", "type": "admin", "degree": 15}, {"id": "apps_admin_src_pages_interviews_interviewlistpage", "label": "InterviewListPage.tsx", "type": "admin", "degree": 15}, {"id": "apps_admin_src_pages_question_bank_categorypage", "label": "CategoryPage.tsx", "type": "admin", "degree": 15}, {"id": "apps_admin_src_pages_question_bank_questioneditpage", "label": "QuestionEditPage.tsx", "type": "admin", "degree": 15}, {"id": "apps_admin_src_pages_settings_adminspage", "label": "AdminsPage.tsx", "type": "admin", "degree": 15}, {"id": "apps_admin_src_types_settings", "label": "settings.ts", "type": "admin", "degree": 15}, {"id": "apps_api_app_models_article_articletag", "label": "ArticleTag", "type": "model", "degree": 15}, {"id": "apps_api_app_services_admin_interview_service_admininterviewservice", "label": "AdminInterviewService", "type": "service", "degree": 15}, {"id": "apps_api_app_services_resume_parser_extractors_projects_projectsextractor", "label": "ProjectsExtractor", "type": "service", "degree": 15}, {"id": "apps_api_app_services_vector_service", "label": "vector_service.py", "type": "service", "degree": 15}, {"id": "apps_api_test_task7", "label": "test_task7.py", "type": "backend", "degree": 15}, {"id": "apps_web_src_components_assessment_assessmenthistorylist", "label": "AssessmentHistoryList.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_src_components_interview_voiceinputcontroller", "label": "VoiceInputController.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_src_components_resume_resumeform", "label": "ResumeForm.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_src_components_ui_dialog", "label": "dialog.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_src_pages_assessmentresultpage", "label": "AssessmentResultPage.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_src_stores_authcontext", "label": "AuthContext.tsx", "type": "frontend", "degree": 15}, {"id": "apps_web_tsconfig_node_compileroptions", "label": "compilerOptions", "type": "frontend", "degree": 15}, {"id": "apps_wechat_services_interviewservice_interviewservice", "label": "InterviewService", "type": "service", "degree": 15}, {"id": "docs_generate_full_docx_draw_class_box", "label": "draw_class_box()", "type": "docs", "degree": 15}, {"id": "_trae_specs_admin_init_spec", "label": "Admin Init P0 Specification", "type": "config", "degree": 15}, {"id": "apps_admin_package_dependencies", "label": "dependencies", "type": "admin", "degree": 14}, {"id": "apps_admin_src_pages_content_articleeditpage", "label": "ArticleEditPage.tsx", "type": "admin", "degree": 14}, {"id": "apps_admin_src_pages_interviews_interviewreportpage", "label": "InterviewReportPage.tsx", "type": "admin", "degree": 14}, {"id": "apps_api_app_routers_auth", "label": "auth.py", "type": "router", "degree": 14}, {"id": "apps_api_app_services_admin_admin_service_adminmanagementservice", "label": "AdminManagementService", "type": "service", "degree": 14}];
+const edges = [{"source": "apps_admin_src_components_charts_index", "target": "apps_admin_src_components_charts_theme"}, {"source": "apps_admin_src_services_content", "target": "apps_admin_src_services_api"}, {"source": "apps_admin_src_services_questionbank", "target": "apps_admin_src_services_api"}, {"source": "apps_api_app_core_dependencies", "target": "datetime"}, {"source": "apps_api_app_core_dependencies", "target": "apps_api_app_core_dependencies_currentuser"}, {"source": "apps_api_app_core_exceptions", "target": "apps_api_app_core_exceptions_appexception"}, {"source": "apps_api_app_models_article_articlecategory", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_article_article", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_article_articletag", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_interview_interviewsession", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_operation_log_operationlog", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_position_position", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_question_interviewquestion", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_resume_resume", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_models_user_user", "target": "apps_api_app_core_database_base"}, {"source": "apps_api_app_routers_admin_dashboard", "target": "datetime"}, {"source": "apps_api_app_routers_admin_interviews", "target": "datetime"}, {"source": "apps_api_app_routers_auth", "target": "datetime"}, {"source": "apps_api_app_schemas_admin_content", "target": "datetime"}, {"source": "apps_api_app_schemas_admin_interview", "target": "datetime"}, {"source": "apps_api_app_schemas_admin_question_bank", "target": "datetime"}, {"source": "apps_api_app_schemas_career", "target": "datetime"}, {"source": "apps_api_app_schemas_interview", "target": "datetime"}, {"source": "apps_api_app_schemas_resume", "target": "datetime"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_services_admin_content_service_admincontentservice_log_operation"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice_log_operation", "target": "apps_api_app_services_admin_content_service_py_asyncsession"}, {"source": "apps_api_app_services_admin_interview_service", "target": "datetime"}, {"source": "apps_api_app_services_admin_interview_service", "target": "apps_api_app_services_admin_interview_service_admininterviewservice"}, {"source": "apps_api_app_services_ai_service_deepseekservice", "target": "apps_api_app_services_ai_service_deepseekservice_chat"}, {"source": "apps_api_app_services_industry_ai_service", "target": "datetime"}, {"source": "apps_api_app_services_interview_service", "target": "datetime"}, {"source": "apps_api_app_services_interview_service", "target": "apps_api_app_services_interview_service_interviewservice"}, {"source": "apps_api_app_services_resume_optimize_service", "target": "apps_api_app_services_resume_optimize_service_resumeoptimizeservice"}, {"source": "apps_web_src_pages_pathwaypage", "target": "apps_web_src_services_pathwayservice"}, {"source": "apps_web_src_pages_pathwaypage", "target": "apps_web_src_types_pathway"}, {"source": "apps_web_src_services_pathwayservice", "target": "apps_web_src_services_api"}, {"source": "apps_web_src_services_pathwayservice", "target": "apps_web_src_types_pathway"}, {"source": "apps_wechat_components_voice_input_index", "target": "apps_wechat_services_interviewservice_interviewservice"}, {"source": "apps_wechat_pages_interview_room_index", "target": "apps_wechat_services_interviewservice_interviewservice"}, {"source": "apps_wechat_pages_report_index_index", "target": "apps_wechat_services_interviewservice_interviewservice"}, {"source": "docs_generate_full_docx", "target": "docs_generate_full_docx_draw_class_box"}, {"source": "docs_generate_full_docx", "target": "docs_generate_full_docx_draw_sequence_diagram"}, {"source": "docs_generate_full_docx", "target": "docs_generate_full_docx_save_fig"}, {"source": "apps_api_app_core_dependencies_currentuser", "target": "apps_api_app_models_user_user"}, {"source": "apps_api_app_services_admin_admin_service_adminmanagementservice", "target": "apps_api_app_core_exceptions_appexception"}, {"source": "apps_api_app_services_admin_admin_service_adminmanagementservice", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "apps_api_app_services_admin_admin_service_adminmanagementservice", "target": "apps_api_app_models_user_user"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_models_article_article"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_models_article_articlecategory"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_models_article_articletag"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice", "target": "apps_api_app_models_user_user"}, {"source": "apps_api_app_services_admin_interview_service_admininterviewservice", "target": "apps_api_app_models_interview_interviewsession"}, {"source": "apps_api_app_services_admin_interview_service_admininterviewservice", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "apps_api_app_services_admin_interview_service_admininterviewservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_admin_interview_service_admininterviewservice", "target": "apps_api_app_models_user_user"}, {"source": "apps_api_app_services_admin_question_bank_service_adminquestionbankservice", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "apps_api_app_services_admin_question_bank_service_adminquestionbankservice", "target": "apps_api_app_models_question_interviewquestion"}, {"source": "apps_api_app_services_admin_settings_service_adminsettingsservice", "target": "apps_api_app_core_exceptions_appexception"}, {"source": "apps_api_app_services_admin_settings_service_adminsettingsservice", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "apps_api_app_services_content_service_articleservice", "target": "apps_api_app_models_article_article"}, {"source": "apps_api_app_services_content_service_articleservice", "target": "apps_api_app_models_article_articlecategory"}, {"source": "apps_api_app_services_content_service_articleservice", "target": "apps_api_app_models_article_articletag"}, {"source": "apps_api_app_services_content_service_articleservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_content_service_articleservice", "target": "apps_api_app_models_question_interviewquestion"}, {"source": "apps_api_app_services_industry_data_service_industrydataservice", "target": "apps_api_app_models_resume_resume"}, {"source": "apps_api_app_services_interview_service_interviewservice", "target": "apps_api_app_models_interview_interviewsession"}, {"source": "apps_api_app_services_interview_service_interviewservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_interview_service_interviewservice", "target": "apps_api_app_models_question_interviewquestion"}, {"source": "apps_api_app_services_interview_service_interviewservice", "target": "apps_api_app_services_ai_service_deepseekservice"}, {"source": "apps_api_app_services_interview_service_interviewservice", "target": "apps_api_app_services_report_service_reportservice"}, {"source": "apps_api_app_services_pathway_service_pathwayservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_pathway_service_pathwayservice", "target": "apps_api_app_services_ai_service_deepseekservice"}, {"source": "apps_api_app_services_pathway_service_pathwayservice", "target": "apps_api_app_core_exceptions_appexception"}, {"source": "apps_api_app_services_report_service_reportservice", "target": "apps_api_app_models_interview_interviewsession"}, {"source": "apps_api_app_services_report_service_reportservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_report_service_reportservice", "target": "apps_api_app_services_ai_service_deepseekservice"}, {"source": "apps_api_app_services_report_service_reportservice", "target": "apps_api_app_core_exceptions_appexception"}, {"source": "apps_api_app_services_resume_optimize_service_resumeoptimizeservice", "target": "apps_api_app_models_position_position"}, {"source": "apps_api_app_services_resume_optimize_service_resumeoptimizeservice", "target": "apps_api_app_models_resume_resume"}, {"source": "apps_api_app_services_resume_optimize_service_resumeoptimizeservice", "target": "apps_api_app_services_ai_service_deepseekservice"}, {"source": "apps_api_app_services_resume_parser_resume_parser_service_resumeparserservice", "target": "apps_api_app_services_resume_parser_extractors_projects_projectsextractor"}, {"source": "apps_api_app_services_resume_parser_resume_parser_service_resumeparserservice", "target": "apps_api_app_services_resume_parser_text_processor_textprocessor"}, {"source": "apps_api_app_services_admin_content_service_admincontentservice_log_operation", "target": "apps_api_app_models_operation_log_operationlog"}, {"source": "_trae_specs_admin_init_spec", "target": "_trae_rules_constitution"}];
+const COLORS = {"model": "#e74c3c", "router": "#e67e22", "service": "#2ecc71", "backend": "#3498db", "frontend": "#9b59b6", "wechat": "#1abc9c", "admin": "#f39c12", "docs": "#34495e", "config": "#95a5a6", "other": "#bdc3c7"};
+const TYPE_LABELS = {"model": "数据模型/Schema", "router": "API 路由", "service": "业务服务", "backend": "后端模块", "frontend": "前端 (Web)", "wechat": "微信小程序", "admin": "管理后台", "docs": "文档/脚本", "config": "配置/规则", "other": "其他"};
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const tooltip = document.getElementById('tooltip');
+const wrap = canvas.parentElement;
+
+let W, H;
+function resize() {
+    W = Math.max(800, wrap.clientWidth);
+    H = Math.max(600, wrap.clientHeight);
+    canvas.width = W * devicePixelRatio;
+    canvas.height = H * devicePixelRatio;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+}
+
+// Node map
+const nodeMap = new Map();
+nodes.forEach(n => nodeMap.set(n.id, n));
+
+// Filter valid edges
+const validEdges = edges.filter(e => nodeMap.has(e.source) && nodeMap.has(e.target));
+
+// State
+let showLabels = true;
+let physicsEnabled = true;
+let scale = 1;
+let offsetX = 0, offsetY = 0;
+let draggedNode = null;
+let hoveredNode = null;
+let hiddenTypes = new Set();
+let searchTerm = '';
+let alpha = 1.0;
+
+// Initialize nodes with golden ratio spiral
+const phi = (1 + Math.sqrt(5)) / 2;
+function initNodePositions() {
+    const initW = Math.max(800, wrap.clientWidth);
+    const initH = Math.max(600, wrap.clientHeight);
+    nodes.forEach((n, i) => {
+        const theta = 2 * Math.PI * i / phi;
+        const r = Math.sqrt(i) * 20;
+        n.x = initW / 2 + Math.cos(theta) * r;
+        n.y = initH / 2 + Math.sin(theta) * r;
+        n.vx = 0;
+        n.vy = 0;
+        n.radius = Math.max(6, Math.min(22, n.degree / 2.5));
+        n.color = COLORS[n.type] || COLORS.other;
+    });
+}
+
+// Build legend
+const legendDiv = document.getElementById('legend');
+const typeCounts = {};
+nodes.forEach(n => typeCounts[n.type] = (typeCounts[n.type]||0) + 1);
+
+Object.entries(COLORS).forEach(([type, color]) => {
+    const count = typeCounts[type] || 0;
+    if (count === 0) return;
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<div class="legend-dot" style="background:${color}"></div>
+        <span>${TYPE_LABELS[type] || type}</span>
+        <span class="legend-count">${count}</span>`;
+    item.onclick = () => {
+        if (hiddenTypes.has(type)) {
+            hiddenTypes.delete(type);
+            item.classList.remove('dimmed');
+        } else {
+            hiddenTypes.add(type);
+            item.classList.add('dimmed');
+        }
+    };
+    legendDiv.appendChild(item);
+});
+
+// Drawing
+function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.translate(offsetX, offsetY);
+    ctx.scale(scale, scale);
+
+    const visibleNodes = nodes.filter(n => !hiddenTypes.has(n.type));
+    const visibleIds = new Set(visibleNodes.map(n => n.id));
+
+    // Search highlight
+    const searchLower = searchTerm.toLowerCase();
+    const matchIds = new Set();
+    if (searchTerm) {
+        visibleNodes.forEach(n => {
+            if (n.label.toLowerCase().includes(searchLower) || n.id.toLowerCase().includes(searchLower)) {
+                matchIds.add(n.id);
+            }
+        });
+    }
+
+    // Draw edges
+    ctx.lineWidth = 1 / scale;
+    validEdges.forEach(e => {
+        if (!visibleIds.has(e.source) || !visibleIds.has(e.target)) return;
+        const s = nodeMap.get(e.source);
+        const t = nodeMap.get(e.target);
+        const isHighlight = hoveredNode && (e.source === hoveredNode.id || e.target === hoveredNode.id);
+        ctx.strokeStyle = isHighlight ? 'rgba(78,205,196,0.8)' : 'rgba(255,255,255,0.15)';
+        ctx.lineWidth = (isHighlight ? 2 : 0.5) / scale;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(t.x, t.y);
+        ctx.stroke();
+    });
+
+    // Draw nodes
+    visibleNodes.forEach(n => {
+        const isHovered = n === hoveredNode;
+        const isMatch = matchIds.size > 0 && matchIds.has(n.id);
+        const isDimmed = (searchTerm && !isMatch) || (hoveredNode && !isHovered && !validEdges.some(e => (e.source === hoveredNode.id && e.target === n.id) || (e.target === hoveredNode.id && e.source === n.id)));
+        const r = isHovered ? n.radius * 1.4 : n.radius;
+
+        // Glow for hovered/matched
+        if (isHovered || isMatch) {
+            ctx.shadowColor = n.color;
+            ctx.shadowBlur = 15;
+        }
+
+        ctx.globalAlpha = isDimmed ? 0.15 : 1;
+        ctx.fillStyle = n.color;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = isHovered ? '#fff' : 'rgba(255,255,255,0.3)';
+        ctx.lineWidth = (isHovered ? 2.5 : 1) / scale;
+        ctx.stroke();
+
+        // Label - show more labels
+        if (showLabels && scale > 0.3 && (n.degree > 10 || isHovered || isMatch)) {
+            ctx.fillStyle = isDimmed ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.9)';
+            ctx.font = `${Math.max(10, 12) / scale}px Microsoft YaHei`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(n.label, n.x + r + 4, n.y);
+        }
+
+        ctx.globalAlpha = 1;
+    });
+
+    ctx.restore();
+}
+
+// Physics simulation
+function simulate() {
+    if (!physicsEnabled) {
+        draw();
+        requestAnimationFrame(simulate);
+        return;
+    }
+
+    if (alpha < 0.001) {
+        draw();
+        requestAnimationFrame(simulate);
+        return;
+    }
+
+    const visibleNodes = nodes.filter(n => !hiddenTypes.has(n.type));
+    const N = visibleNodes.length;
+
+    // Repulsion
+    for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+            const dx = visibleNodes[j].x - visibleNodes[i].x;
+            const dy = visibleNodes[j].y - visibleNodes[i].y;
+            const dist2 = dx * dx + dy * dy;
+            const dist = Math.sqrt(dist2) || 1;
+            const force = 800 / dist2;
+            const fx = (dx / dist) * force;
+            const fy = (dy / dist) * force;
+            visibleNodes[i].vx -= fx;
+            visibleNodes[i].vy -= fy;
+            visibleNodes[j].vx += fx;
+            visibleNodes[j].vy += fy;
+        }
+    }
+
+    // Attraction along edges
+    validEdges.forEach(e => {
+        const s = nodeMap.get(e.source);
+        const t = nodeMap.get(e.target);
+        if (!s || !t || hiddenTypes.has(s.type) || hiddenTypes.has(t.type)) return;
+        const dx = t.x - s.x;
+        const dy = t.y - s.y;
+        const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+        const force = (dist - 120) * 0.005;
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        s.vx += fx;
+        s.vy += fy;
+        t.vx -= fx;
+        t.vy -= fy;
+    });
+
+    // Center gravity
+    visibleNodes.forEach(n => {
+        n.vx += (W / 2 - n.x) * 0.0003;
+        n.vy += (H / 2 - n.y) * 0.0003;
+    });
+
+    // Update positions with damping
+    visibleNodes.forEach(n => {
+        if (n === draggedNode) return;
+        n.vx *= 0.85;
+        n.vy *= 0.85;
+        n.x += n.vx * alpha;
+        n.y += n.vy * alpha;
+    });
+
+    // Cool down
+    alpha *= 0.999;
+
+    draw();
+    requestAnimationFrame(simulate);
+}
+
+// Mouse interactions
+function getMousePos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (e.clientX - rect.left - offsetX) / scale,
+        y: (e.clientY - rect.top - offsetY) / scale
+    };
+}
+
+function findNode(mx, my) {
+    const visibleNodes = nodes.filter(n => !hiddenTypes.has(n.type));
+    for (let i = visibleNodes.length - 1; i >= 0; i--) {
+        const n = visibleNodes[i];
+        const dx = mx - n.x, dy = my - n.y;
+        if (dx*dx + dy*dy < n.radius * n.radius * 2) return n;
+    }
+    return null;
+}
+
+let isPanning = false;
+let panStart = {x:0, y:0};
+
+canvas.addEventListener('mousedown', e => {
+    const pos = getMousePos(e);
+    const node = findNode(pos.x, pos.y);
+    if (node) {
+        draggedNode = node;
+        canvas.classList.add('dragging');
+    } else {
+        isPanning = true;
+        panStart = {x: e.clientX - offsetX, y: e.clientY - offsetY};
+        canvas.classList.add('dragging');
+    }
+});
+
+canvas.addEventListener('mousemove', e => {
+    const pos = getMousePos(e);
+    if (draggedNode) {
+        draggedNode.x = pos.x;
+        draggedNode.y = pos.y;
+        draggedNode.vx = 0;
+        draggedNode.vy = 0;
+        alpha = Math.max(alpha, 0.3);
+    } else if (isPanning) {
+        offsetX = e.clientX - panStart.x;
+        offsetY = e.clientY - panStart.y;
+    } else {
+        const node = findNode(pos.x, pos.y);
+        hoveredNode = node;
+        if (node) {
+            canvas.style.cursor = 'pointer';
+            tooltip.style.display = 'block';
+            const rect = canvas.getBoundingClientRect();
+            tooltip.style.left = (e.clientX - rect.left + 15) + 'px';
+            tooltip.style.top = (e.clientY - rect.top + 15) + 'px';
+            const neighbors = validEdges.filter(ed => ed.source === node.id || ed.target === node.id);
+            const connTypes = {};
+            neighbors.forEach(ed => {
+                const other = nodeMap.get(ed.source === node.id ? ed.target : ed.source);
+                if (other) connTypes[other.type] = (connTypes[other.type]||0)+1;
+            });
+            let connHtml = Object.entries(connTypes).map(([t,c]) => `${TYPE_LABELS[t]||t}: ${c}`).join('<br>');
+            tooltip.innerHTML = `<strong>${node.label}</strong>
+                <div class="meta">类型: ${TYPE_LABELS[node.type]||node.type} | 度数: ${node.degree}</div>
+                <div class="meta" style="margin-top:4px">关联:<br>${connHtml || '无'}</div>`;
+        } else {
+            canvas.style.cursor = 'grab';
+            tooltip.style.display = 'none';
+        }
+    }
+});
+
+canvas.addEventListener('mouseup', () => {
+    draggedNode = null;
+    isPanning = false;
+    canvas.classList.remove('dragging');
+});
+
+canvas.addEventListener('mouseleave', () => {
+    draggedNode = null;
+    isPanning = false;
+    hoveredNode = null;
+    tooltip.style.display = 'none';
+    canvas.classList.remove('dragging');
+});
+
+canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const pos = getMousePos(e);
+    const zoom = e.deltaY < 0 ? 1.1 : 0.9;
+    const newScale = Math.max(0.1, Math.min(5, scale * zoom));
+    
+    offsetX += (pos.x * scale - pos.x * newScale);
+    offsetY += (pos.y * scale - pos.y * newScale);
+    scale = newScale;
+}, {passive: false});
+
+// Toolbar functions
+function resetView() {
+    scale = 1;
+    offsetX = 0;
+    offsetY = 0;
+    alpha = 1.0;
+}
+
+function toggleLabels(btn) {
+    showLabels = !showLabels;
+    btn.classList.toggle('active');
+}
+
+function togglePhysics(btn) {
+    physicsEnabled = !physicsEnabled;
+    btn.classList.toggle('active');
+    if (physicsEnabled) alpha = 1.0;
+}
+
+function zoomIn() {
+    scale = Math.min(5, scale * 1.2);
+}
+
+function zoomOut() {
+    scale = Math.max(0.1, scale / 1.2);
+}
+
+function spreadOut() {
+    alpha = 1.0;
+    nodes.forEach(n => {
+        n.vx += (Math.random() - 0.5) * 10;
+        n.vy += (Math.random() - 0.5) * 10;
+    });
+}
+
+function clusterIn() {
+    nodes.forEach(n => {
+        n.vx += (W / 2 - n.x) * 0.01;
+        n.vy += (H / 2 - n.y) * 0.01;
+    });
+    alpha = 0.5;
+}
+
+// Search
+document.getElementById('search').addEventListener('input', e => {
+    searchTerm = e.target.value;
+});
+
+// Initialize function
+function init() {
+    resize();
+    initNodePositions();
+    window.addEventListener('resize', () => {
+        resize();
+        alpha = Math.max(alpha, 0.3);
+    });
+    simulate();
+}
+
+// Initialize on DOM ready or immediately if already loaded
+if (document.readyState === 'loading') {
+    window.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+</script>
+</body>
+</html>

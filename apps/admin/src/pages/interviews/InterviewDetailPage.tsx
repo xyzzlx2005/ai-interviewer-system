@@ -298,11 +298,7 @@ export default function InterviewDetailPage() {
                     }}
                     disabled={false}
                   >
-                    {false ? (
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    ) : (
-                      <Clock className="w-4 h-4 mr-2" />
-                    )}
+                    <Clock className="w-4 h-4 mr-2" />
                     加载更早消息
                   </Button>
                 </div>

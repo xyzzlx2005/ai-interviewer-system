@@ -1,0 +1,17 @@
+schema_version: 1
+module_path: build_system
+title: 构建系统与部署流水线
+scope: []
+source_files:
+    - package.json
+    - pnpm-workspace.yaml
+    - apps/api/pyproject.toml
+    - apps/web/package.json
+    - apps/admin/package.json
+    - apps/api/Dockerfile
+    - apps/api/entrypoint.sh
+    - docker-compose.yml
+    - render.yaml
+    - .github/workflows/ci.yml
+depends_on: []
+related_to: []

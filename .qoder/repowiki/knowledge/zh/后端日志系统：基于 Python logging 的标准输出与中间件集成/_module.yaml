@@ -1,0 +1,11 @@
+schema_version: 1
+module_path: logging_system
+title: 后端日志系统：基于 Python logging 的标准输出与中间件集成
+scope: []
+source_files:
+    - apps/api/app/core/logging.py
+    - apps/api/app/core/middleware.py
+    - apps/api/app/main.py
+    - apps/api/app/services/ai_service.py
+depends_on: []
+related_to: []

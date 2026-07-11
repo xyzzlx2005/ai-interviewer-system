@@ -53,6 +53,7 @@ SKILL_DICTIONARY: Final[dict[str, dict[str, list[str]]]] = {
         "Gin": ["Gin", "Gin框架", "Gin 框架", "Beego", "Echo"],
     },
     SkillCategory.DATABASE: {
+        "SQL": ["SQL", "SQL语言", "SQL 语言", "Structured Query Language", "SQL查询", "SQL 查询"],
         "MySQL": ["MySQL", "MySQL数据库", "MySQL 数据库"],
         "PostgreSQL": ["PostgreSQL", "Postgres", "PG"],
         "MongoDB": ["MongoDB", "Mongo", "NoSQL"],
@@ -174,6 +175,7 @@ SYNONYM_MAP: Final[dict[str, str]] = {
     "back-end": "后端",
     "css": "CSS",
     "html": "HTML",
+    "sql": "SQL",
     "git": "Git",
     "java": "Java",
     "python": "Python",

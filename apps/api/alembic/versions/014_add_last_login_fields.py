@@ -9,9 +9,9 @@ Create Date: 2026-07-02
 - 新增 last_login_ip 字段（最后登录 IP）
 """
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 revision = "014_add_last_login_fields"
 down_revision = "013_unify_question_bank"

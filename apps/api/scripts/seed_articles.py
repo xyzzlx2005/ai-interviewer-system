@@ -7,7 +7,7 @@
 
 import asyncio
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -31,7 +31,7 @@ async def main():
         await db.execute(delete(ArticleTag))
         await db.commit()
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         # ===== 1. 创建一级分类 =====
         cat_data = [

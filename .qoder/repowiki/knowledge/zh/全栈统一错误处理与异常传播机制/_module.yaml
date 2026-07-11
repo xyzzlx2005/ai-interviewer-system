@@ -1,0 +1,15 @@
+schema_version: 1
+module_path: error_handling
+title: 全栈统一错误处理与异常传播机制
+scope: []
+source_files:
+    - apps/api/app/core/exceptions.py
+    - apps/api/app/main.py
+    - apps/api/app/core/middleware.py
+    - apps/web/src/services/api.ts
+    - apps/web/src/lib/errorCodes.ts
+    - apps/web/src/types/errors.ts
+    - apps/web/src/components/ui/error-boundary.tsx
+    - apps/wechat/utils/request.js
+depends_on: []
+related_to: []

@@ -9,8 +9,8 @@ from app.routers.admin.logs import router as admin_logs_router
 from app.routers.admin.profile import router as admin_profile_router
 from app.routers.admin.question_bank import router as admin_question_bank_router
 from app.routers.admin.settings import router as admin_settings_router
-from app.routers.admin.users import router as admin_users_router
 from app.routers.admin.user_logs import router as admin_user_logs_router
+from app.routers.admin.users import router as admin_users_router
 
 __all__ = [
     "admin_auth_router",

@@ -6,17 +6,50 @@ services:
     dockerContext: ./apps/api
     plan: free
     envVars:
+      # 数据库（从 Supabase 获取 PostgreSQL 连接字符串）
       - key: DATABASE_URL
         sync: false
+      # JWT 配置
       - key: SECRET_KEY
         generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_DAYS
+        value: "7"
+      - key: TOKEN_RENEW_THRESHOLD_DAYS
+        value: "3"
+      # 应用配置
+      - key: APP_NAME
+        value: AI模拟面试官与职业规划系统
+      - key: DEBUG
+        value: "false"
+      # 微信小程序（可选，Web 端可不填）
       - key: WX_APPID
         sync: false
       - key: WX_SECRET
         sync: false
-      - key: DEEPSEEKEK_API_KEY
+      # DeepSeek AI 配置
+      - key: DEEPSEEK_API_KEY
         sync: false
-      - key: ADMIN_ACCOUNT
-        sync: false
+      - key: DEEPSEEK_BASE_URL
+        value: https://api.deepseek.com
+      - key: DEEPSEEK_TIMEOUT
+        value: "10"
+      # TTS 语音合成
+      - key: TTS_PROVIDER
+        value: edge
+      - key: TTS_OUTPUT_DIR
+        value: ./temp/audio
+      - key: EDGE_TTS_VOICE
+        value: zh-CN-YunjianNeural
+      # 运维后台固定账号
+      - key: ADMIN_USERNAME
+        value: admin
       - key: ADMIN_PASSWORD_HASH
         sync: false
+      # CORS 配置（部署后替换为实际前端域名）
+      - key: CORS_ORIGINS
+        sync: false
+      # 限流配置
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"

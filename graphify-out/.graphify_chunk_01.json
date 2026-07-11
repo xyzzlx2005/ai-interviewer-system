@@ -1,0 +1,2265 @@
+{
+  "nodes": [
+    {
+      "id": "_trae_rules_constitution",
+      "label": "Agent Constitution",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "架构师 Agent",
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_1_contract_first",
+      "label": "Contract First Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_2_design_first",
+      "label": "Design First Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_3_architecture_first",
+      "label": "Architecture First Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_4_zero_budget",
+      "label": "Zero Budget Constraint",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则4",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_5_verifiable_delivery",
+      "label": "Verifiable Delivery Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_6_documentation_as_code",
+      "label": "Documentation as Code Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_principle_7_minimum_viable_loop",
+      "label": "Minimum Viable Loop Principle",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1 原则7",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p01_no_video_digital_human",
+      "label": "Prohibition P-01: No Video-Stream Digital Human",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-01",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p03_no_microservices",
+      "label": "Prohibition P-03: No Microservices",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-03",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p04_no_independent_gateway",
+      "label": "Prohibition P-04: No Independent Gateway",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-04",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p05_no_redis_milvus_oss",
+      "label": "Prohibition P-05: No Redis/Milvus/OSS",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-05",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p06_no_pdf_parsing_mvp",
+      "label": "Prohibition P-06: No PDF/Word Parsing in MVP",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-06",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p06_1_no_paid_ocr",
+      "label": "Prohibition P-06.1: No Paid OCR/Resume Parsing API",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-06.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p07_no_sensitive_data_logging",
+      "label": "Prohibition P-07: No Sensitive Data in Logs",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-07",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_prohibition_p10_no_code_without_contract",
+      "label": "Prohibition P-10: No Code Without API Contract",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1 P-10",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_rule_d01_prerequisites",
+      "label": "Rule D-01: Feature Development Prerequisites",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.2 D-01",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_rule_d03_error_handling",
+      "label": "Rule D-03: Error Handling Design Priority",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.2 D-03",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_rule_p04_admin_panel_rules",
+      "label": "Rule P-04: Admin Panel Special Rules",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.5 P-04",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_acceptance_s01_resume_parse_accuracy",
+      "label": "Acceptance S-01: Resume Parse Accuracy",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6 S-01",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_acceptance_s04_resume_optimize",
+      "label": "Acceptance S-04: Resume Optimization Effect",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6 S-04",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_acceptance_s05_tips_library",
+      "label": "Acceptance S-05: Tips Library Browsing",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6 S-05",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_acceptance_a01_admin_login",
+      "label": "Acceptance A-01: Admin Login",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.7 A-01",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_constitution_acceptance_a07_permission_control",
+      "label": "Acceptance A-07: Permission Control",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.7 A-07",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_rules_绘图规则",
+      "label": "Drawing Rules for Diagrams",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\绘图规则.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14",
+      "label": "Task 14: Resume File Parsing System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14_pdf_parser",
+      "label": "PDF Parser (PyPDF2)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14_docx_parser",
+      "label": "DOCX Parser (python-docx)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14_skill_dictionary",
+      "label": "Skill Dictionary for Keyword Matching",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.3.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14_api_endpoint",
+      "label": "POST /api/resume/parse",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§3.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task14_extracted_data_model",
+      "label": "ExtractedData Pydantic Model",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17",
+      "label": "Task 17: Resume Optimization System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_ai_optimize_service",
+      "label": "Resume AI Optimize Service",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§2.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_degradation_strategy",
+      "label": "Resume Optimization Degradation Strategy",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§7.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_resume_optimizations_table",
+      "label": "resume_optimizations Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_cover_letter_table",
+      "label": "cover_letter_records Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_api_optimize",
+      "label": "POST /api/resume/optimize",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§3.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task17_api_cover_letter",
+      "label": "POST /api/resume/cover-letter",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18",
+      "label": "Task 18: Interview Tips Library System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_article_categories_table",
+      "label": "article_categories Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_articles_table",
+      "label": "articles Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_article_tags_table",
+      "label": "article_tags Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_fulltext_search",
+      "label": "PostgreSQL Full-Text Search (tsvector + trigram)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§2.4",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_api_articles",
+      "label": "GET /api/articles",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_task18_api_search",
+      "label": "GET /api/articles/search",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_spec",
+      "label": "Admin Init P0 Specification",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_tasks",
+      "label": "Admin Init P0 Task Breakdown",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\tasks.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_checklist",
+      "label": "Admin Init P0 Acceptance Checklist",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_admin_auth_service",
+      "label": "AdminAuthService",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_dashboard_service",
+      "label": "DashboardService",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_user_admin_service",
+      "label": "UserAdminService",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_operation_log_service",
+      "label": "OperationLogService",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_users_role_field",
+      "label": "users.role Field (user/admin)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_users_is_active_field",
+      "label": "users.is_active Field",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_admin_operation_logs_table",
+      "label": "admin_operation_logs Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_get_current_admin_dep",
+      "label": "get_current_admin Dependency",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_api_admin_prefix",
+      "label": "/api/admin/ URL Prefix Convention",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§1.2 R5",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_bcrypt_hashing",
+      "label": "bcrypt Password Hashing (salt rounds=12)",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§7.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_init_seed_script",
+      "label": "Initial Admin Seed Script",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_readme",
+      "label": "Admin P1 System Design Document",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "架构师 Agent",
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_checklist",
+      "label": "Admin P1 Development Checklist",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\CHECKLIST.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_api_guidelines",
+      "label": "Admin API & Development Guidelines",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_testing_deployment",
+      "label": "Admin Testing & Deployment Strategy",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_error_code_system",
+      "label": "Error Code System (6 categories 23 codes)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§1.3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_unified_response_format",
+      "label": "Unified API Response Format",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§1.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_code_layering",
+      "label": "Router-Service-Model Code Layering",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§2.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_test_pyramid",
+      "label": "Test Pyramid (70% Unit / 20% Integration / 10% E2E)",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": "§1.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_deployment_render_supabase",
+      "label": "Deployment on Render + Supabase",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": "§2.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_01_content",
+      "label": "Content Management Module (admin-content)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_01_article_state_machine",
+      "label": "Article State Machine (draft/reviewing/published/archived)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_02_questions",
+      "label": "Question Bank Management Module (admin-questions)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_02_question_categories",
+      "label": "question_categories Table",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§3.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_02_question_bank_table",
+      "label": "question_bank Table (Extended)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§3.2",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_02_batch_import",
+      "label": "Batch Import via Excel (openpyxl)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§6",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_03_interviews",
+      "label": "Interview Records Management Module (admin-interviews)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_03_five_dimensions",
+      "label": "5-Dimension Scoring (professional/logical/communication/fit/stress)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": "§3.3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_04_charts",
+      "label": "Chart Components Module (admin-charts)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_04_echarts",
+      "label": "ECharts 6.x Chart Library",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_settings",
+      "label": "System Settings Module (admin-settings)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_table",
+      "label": "system_settings Table (Key-Value)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": "§3.1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_role_hierarchy",
+      "label": "Role Hierarchy (user/admin/super_admin)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": "§3.3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_06_profile",
+      "label": "Admin Profile Module (admin-profile)",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_agents_doc_improvement_spec",
+      "label": "AGENTS.md Systematic Improvement Spec",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_agents_doc_improvement_tasks",
+      "label": "AGENTS.md Improvement Tasks",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_agents_doc_improvement_checklist",
+      "label": "AGENTS.md Improvement Acceptance Checklist",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_agents_doc_redocly_cli",
+      "label": "@redocly/cli Lint Tool",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": "MODIFIED §4.3",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_trae_specs_agents_doc_spec_driven_dev",
+      "label": "Spec-Driven Development (spec.md -> tasks.md -> checklist.md)",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": "MODIFIED §4.4",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_1_contract_first",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_2_design_first",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_3_architecture_first",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_4_zero_budget",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_5_verifiable_delivery",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_6_documentation_as_code",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_principle_7_minimum_viable_loop",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_prohibition_p01_no_video_digital_human",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_prohibition_p03_no_microservices",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_prohibition_p06_1_no_paid_ocr",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_prohibition_p07_no_sensitive_data_logging",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_prohibition_p10_no_code_without_contract",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_rule_d01_prerequisites",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_rule_d03_error_handling",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_rule_p04_admin_panel_rules",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§3.5",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_acceptance_s01_resume_parse_accuracy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_acceptance_s04_resume_optimize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_acceptance_s05_tips_library",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.6",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_acceptance_a01_admin_login",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.7",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_rules_constitution",
+      "target": "_trae_rules_constitution_acceptance_a07_permission_control",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+      "source_location": "§2.2.7",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_rules_constitution_prohibition_p06_1_no_paid_ocr",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§7.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_rules_constitution_acceptance_s01_resume_parse_accuracy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task14_pdf_parser",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task14_docx_parser",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task14_skill_dictionary",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.3.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task14_api_endpoint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task14_extracted_data_model",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task14_api_endpoint",
+      "target": "_trae_specs_task14_extracted_data_model",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§3-4",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_task14_pdf_parser",
+      "target": "_trae_specs_task14_extracted_data_model",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_task14_docx_parser",
+      "target": "_trae_specs_task14_extracted_data_model",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": "§2.2",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_rules_constitution_acceptance_s04_resume_optimize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_ai_optimize_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§2.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_degradation_strategy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§7.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_resume_optimizations_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_cover_letter_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_api_optimize",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17",
+      "target": "_trae_specs_task17_api_cover_letter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17_ai_optimize_service",
+      "target": "_trae_specs_task17_degradation_strategy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§2.2/§7.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17_ai_optimize_service",
+      "target": "_trae_specs_task17_resume_optimizations_table",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§2/§4",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_task14",
+      "target": "_trae_specs_task17",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+      "source_location": null,
+      "weight": 0.75
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_rules_constitution_acceptance_s05_tips_library",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_article_categories_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_articles_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_article_tags_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_fulltext_search",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§2.4",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_api_articles",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18",
+      "target": "_trae_specs_task18_api_search",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18_api_search",
+      "target": "_trae_specs_task18_fulltext_search",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§2.4/§3",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_task18_articles_table",
+      "target": "_trae_specs_task18_article_categories_table",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task18_articles_table",
+      "target": "_trae_specs_task18_article_tags_table",
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§4.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_rules_constitution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_rules_constitution_rule_p04_admin_panel_rules",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_admin_auth_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_dashboard_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_user_admin_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_operation_log_service",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_users_role_field",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_users_is_active_field",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_admin_operation_logs_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§5.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_get_current_admin_dep",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_api_admin_prefix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§1.2 R5",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_bcrypt_hashing",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§7.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_spec",
+      "target": "_trae_specs_admin_init_seed_script",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_tasks",
+      "target": "_trae_specs_admin_init_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\tasks.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_checklist",
+      "target": "_trae_specs_admin_init_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\checklist.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_checklist",
+      "target": "_trae_specs_admin_init_tasks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\checklist.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_get_current_admin_dep",
+      "target": "_trae_specs_admin_init_users_role_field",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1/§5.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_admin_auth_service",
+      "target": "_trae_specs_admin_init_bcrypt_hashing",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1/§7.1",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_admin_init_admin_auth_service",
+      "target": "_trae_specs_admin_init_get_current_admin_dep",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_admin_init_operation_log_service",
+      "target": "_trae_specs_admin_init_admin_operation_logs_table",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§3.1/§5.2",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_rules_constitution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_01_content",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_02_questions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_03_interviews",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_04_charts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_05_settings",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_modules_06_profile",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_api_guidelines",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_readme",
+      "target": "_trae_specs_admin_p1_testing_deployment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": "§1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_checklist",
+      "target": "_trae_specs_admin_p1_readme",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\CHECKLIST.md",
+      "source_location": "§4",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_api_guidelines",
+      "target": "_trae_specs_admin_p1_error_code_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§1.3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_api_guidelines",
+      "target": "_trae_specs_admin_p1_unified_response_format",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§1.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_api_guidelines",
+      "target": "_trae_specs_admin_p1_code_layering",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§2.2",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_api_guidelines",
+      "target": "_trae_specs_admin_init_api_admin_prefix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§1.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_testing_deployment",
+      "target": "_trae_specs_admin_p1_test_pyramid",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": "§1.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_testing_deployment",
+      "target": "_trae_specs_admin_p1_deployment_render_supabase",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": "§2.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_01_content",
+      "target": "_trae_specs_admin_init_admin_operation_logs_table",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": "§7",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_01_content",
+      "target": "_trae_specs_task18_articles_table",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": "§1.2",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_01_content",
+      "target": "_trae_specs_admin_p1_modules_01_article_state_machine",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_02_questions",
+      "target": "_trae_specs_admin_p1_modules_02_question_categories",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_02_questions",
+      "target": "_trae_specs_admin_p1_modules_02_question_bank_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_02_questions",
+      "target": "_trae_specs_admin_p1_modules_02_batch_import",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": "§6",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_03_interviews",
+      "target": "_trae_specs_admin_p1_modules_03_five_dimensions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": "§3.3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_04_charts",
+      "target": "_trae_specs_admin_p1_modules_04_echarts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": "§3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_table",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": "§3.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_settings",
+      "target": "_trae_specs_admin_p1_modules_05_role_hierarchy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": "§3.3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_role_hierarchy",
+      "target": "_trae_specs_admin_init_users_role_field",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": "§3.3",
+      "weight": 0.95
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_spec",
+      "target": "_trae_rules_constitution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": "alignment table",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_spec",
+      "target": "_trae_specs_agents_doc_redocly_cli",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": "MODIFIED §4.3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_spec",
+      "target": "_trae_specs_agents_doc_spec_driven_dev",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": "MODIFIED §4.4",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_tasks",
+      "target": "_trae_specs_agents_doc_improvement_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_checklist",
+      "target": "_trae_specs_agents_doc_improvement_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_agents_doc_improvement_checklist",
+      "target": "_trae_specs_agents_doc_improvement_tasks",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_checklist",
+      "target": "_trae_rules_constitution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\CHECKLIST.md",
+      "source_location": "§5",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_checklist",
+      "target": "_trae_rules_constitution",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\checklist.md",
+      "source_location": "§5.3",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_api_guidelines",
+      "target": "_trae_rules_constitution_principle_1_contract_first",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_testing_deployment",
+      "target": "_trae_rules_constitution_principle_5_verifiable_delivery",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": "header",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_task17_degradation_strategy",
+      "target": "_trae_rules_constitution_principle_4_zero_budget",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+      "source_location": "§7.2",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_admin_init_api_admin_prefix",
+      "target": "_trae_rules_constitution_rule_p04_admin_panel_rules",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§1.2 R5",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_init_bcrypt_hashing",
+      "target": "_trae_rules_constitution_acceptance_a01_admin_login",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+      "source_location": "§7.1",
+      "weight": 1.0
+    },
+    {
+      "source": "_trae_specs_admin_p1_code_layering",
+      "target": "_trae_rules_constitution_prohibition_p03_no_microservices",
+      "relation": "implements",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": "§2.2",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_01_content",
+      "target": "_trae_specs_task18",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": "§1.2",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_03_interviews",
+      "target": "_trae_specs_admin_init_dashboard_service",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": "§6",
+      "weight": 0.75
+    },
+    {
+      "source": "_trae_specs_task18_fulltext_search",
+      "target": "_trae_rules_constitution_principle_4_zero_budget",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+      "source_location": "§2.4",
+      "weight": 0.85
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_04_echarts",
+      "target": "_trae_specs_admin_p1_modules_03_five_dimensions",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": "§8.2",
+      "weight": 0.75
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "_trae_rules_constitution_fundamental_principles",
+      "label": "Seven Fundamental Principles of Agent Constitution",
+      "nodes": [
+        "_trae_rules_constitution_principle_1_contract_first",
+        "_trae_rules_constitution_principle_2_design_first",
+        "_trae_rules_constitution_principle_3_architecture_first",
+        "_trae_rules_constitution_principle_4_zero_budget",
+        "_trae_rules_constitution_principle_5_verifiable_delivery",
+        "_trae_rules_constitution_principle_6_documentation_as_code",
+        "_trae_rules_constitution_principle_7_minimum_viable_loop"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md"
+    },
+    {
+      "id": "_trae_specs_admin_init_p0_spec_triple",
+      "label": "Admin Init P0 Spec-Driven Development Triple",
+      "nodes": [
+        "_trae_specs_admin_init_spec",
+        "_trae_specs_admin_init_tasks",
+        "_trae_specs_admin_init_checklist"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md"
+    },
+    {
+      "id": "_trae_specs_agents_doc_improvement_triple",
+      "label": "AGENTS.md Improvement Spec-Driven Development Triple",
+      "nodes": [
+        "_trae_specs_agents_doc_improvement_spec",
+        "_trae_specs_agents_doc_improvement_tasks",
+        "_trae_specs_agents_doc_improvement_checklist"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md"
+    },
+    {
+      "id": "_trae_specs_admin_init_auth_system",
+      "label": "Admin Authentication System Components",
+      "nodes": [
+        "_trae_specs_admin_init_admin_auth_service",
+        "_trae_specs_admin_init_get_current_admin_dep",
+        "_trae_specs_admin_init_users_role_field",
+        "_trae_specs_admin_init_bcrypt_hashing",
+        "_trae_specs_admin_init_seed_script"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md"
+    },
+    {
+      "id": "_trae_specs_admin_p1_module_design_docs",
+      "label": "Admin P1 Module Design Documents",
+      "nodes": [
+        "_trae_specs_admin_p1_modules_01_content",
+        "_trae_specs_admin_p1_modules_02_questions",
+        "_trae_specs_admin_p1_modules_03_interviews",
+        "_trae_specs_admin_p1_modules_04_charts",
+        "_trae_specs_admin_p1_modules_05_settings",
+        "_trae_specs_admin_p1_modules_06_profile"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md"
+    },
+    {
+      "id": "_trae_specs_task14_resume_parse_pipeline",
+      "label": "Resume File Parsing Pipeline (Task 14)",
+      "nodes": [
+        "_trae_specs_task14_pdf_parser",
+        "_trae_specs_task14_docx_parser",
+        "_trae_specs_task14_skill_dictionary",
+        "_trae_specs_task14_extracted_data_model",
+        "_trae_specs_task14_api_endpoint"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md"
+    },
+    {
+      "id": "_trae_specs_task17_resume_optimize_system",
+      "label": "Resume Optimization System (Task 17)",
+      "nodes": [
+        "_trae_specs_task17_ai_optimize_service",
+        "_trae_specs_task17_degradation_strategy",
+        "_trae_specs_task17_resume_optimizations_table",
+        "_trae_specs_task17_api_optimize",
+        "_trae_specs_task17_api_cover_letter"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md"
+    },
+    {
+      "id": "_trae_specs_task18_tips_library_system",
+      "label": "Interview Tips Library System (Task 18)",
+      "nodes": [
+        "_trae_specs_task18_article_categories_table",
+        "_trae_specs_task18_articles_table",
+        "_trae_specs_task18_article_tags_table",
+        "_trae_specs_task18_fulltext_search",
+        "_trae_specs_task18_api_articles",
+        "_trae_specs_task18_api_search"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md"
+    },
+    {
+      "id": "_trae_specs_admin_init_data_model_changes",
+      "label": "Admin Init Data Model Changes",
+      "nodes": [
+        "_trae_specs_admin_init_users_role_field",
+        "_trae_specs_admin_init_users_is_active_field",
+        "_trae_specs_admin_init_admin_operation_logs_table"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md"
+    },
+    {
+      "id": "_trae_admin_p1_dev_standards",
+      "label": "Admin P1 Development Standards",
+      "nodes": [
+        "_trae_specs_admin_p1_api_guidelines",
+        "_trae_specs_admin_p1_testing_deployment",
+        "_trae_specs_admin_p1_error_code_system",
+        "_trae_specs_admin_p1_code_layering",
+        "_trae_specs_admin_p1_test_pyramid"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

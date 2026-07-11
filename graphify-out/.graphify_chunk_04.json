@@ -1,0 +1,1364 @@
+{
+  "metadata": {
+    "chunk_id": 4,
+    "total_chunks": 7,
+    "extracted_at": "2026-07-10T13:00:00Z",
+    "source_files_count": 20,
+    "extraction_version": "1.0"
+  },
+  "nodes": [
+    {
+      "id": "task_10_web_portal",
+      "label": "Task 10: 用户门户 Web 端",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "priority": "P0",
+        "status": "completed",
+        "phase": "MVP",
+        "tech_stack": ["React 18", "TypeScript", "Vite", "shadcn/ui", "Tailwind CSS"],
+        "pages_count": 5,
+        "e2e_tests": "34/34 passed"
+      }
+    },
+    {
+      "id": "req_project_skeleton_routing",
+      "label": "项目骨架与路由系统",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "基于 React 18 + TypeScript + Vite 的项目骨架，包含完整的路由系统和全局布局",
+        "scenarios": ["用户访问首页未登录", "用户访问首页已登录"]
+      }
+    },
+    {
+      "id": "req_username_password_auth",
+      "label": "用户名密码注册登录",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "用户名+密码注册和登录功能，JWT Token 自动续期",
+        "scenarios": ["用户注册成功", "用户名已存在", "用户登录成功", "登录失败", "JWT Token 自动续期"]
+      }
+    },
+    {
+      "id": "req_resume_manual_entry",
+      "label": "简历手动录入",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "三个多行文本框（教育背景、项目经历、技能特长），upsert 语义",
+        "scenarios": ["首次录入简历", "提交简历成功", "更新已有简历", "必填字段为空"]
+      }
+    },
+    {
+      "id": "req_position_selection",
+      "label": "岗位选择与面试创建",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "岗位列表浏览、分类筛选、创建面试会话",
+        "scenarios": ["浏览岗位列表", "按分类筛选岗位", "创建面试会话"]
+      }
+    },
+    {
+      "id": "req_mock_interview_interaction",
+      "label": "模拟面试交互",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "题目展示、文字回答、数字人动画、评分反馈",
+        "scenarios": ["展示第一道题目", "提交回答并获取下一题", "DeepSeek 降级", "用户主动结束面试", "题目用完自动结束"]
+      }
+    },
+    {
+      "id": "component_digital_human",
+      "label": "DigitalHuman 数字人组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "AnalyserNode 频谱驱动唇部缩放动画，5 状态切换",
+        "tech": ["Web Audio API", "AnalyserNode", "SVG"]
+      }
+    },
+    {
+      "id": "task_12_industry_data",
+      "label": "Task 12: 行业数据与趋势洞察系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "2 周",
+        "api_endpoints_count": 8
+      }
+    },
+    {
+      "id": "req_salary_trend_viz",
+      "label": "行业薪资数据可视化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "展示主要行业/岗位的历年薪资变化趋势（折线图），支持多维度筛选",
+        "dimensions": ["城市", "工作经验", "学历"],
+        "percentiles": ["25分位", "50分位", "75分位", "90分位"]
+      }
+    },
+    {
+      "id": "req_demand_trend",
+      "label": "行业需求量与就业趋势",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "各行业岗位需求量变化、人才供需比、热门岗位排行 TOP 10"
+      }
+    },
+    {
+      "id": "req_skill_ranking",
+      "label": "技能需求热度排行",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "技术技能热度 TOP 20、软技能需求占比、技能趋势变化"
+      }
+    },
+    {
+      "id": "req_ai_industry_analysis",
+      "label": "AI 行业发展趋势分析",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "DeepSeek 动态生成行业发展趋势分析文本，缓存 24 小时",
+        "sections": ["行业现状", "驱动因素", "未来展望", "风险提示"]
+      }
+    },
+    {
+      "id": "req_position_compare",
+      "label": "岗位对比与推荐",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "2-3 个岗位多维度对比，个性化岗位推荐，与职业路径图联动"
+      }
+    },
+    {
+      "id": "service_industry_data",
+      "label": "IndustryDataService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业数据查询、缓存管理、对比计算",
+        "cache_ttl": "1 小时"
+      }
+    },
+    {
+      "id": "service_industry_ai",
+      "label": "IndustryAIService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "AI 行业分析生成、缓存管理",
+        "cache_ttl": "24 小时",
+        "retry_count": 3
+      }
+    },
+    {
+      "id": "api_industry_overview",
+      "label": "GET /api/industry/overview",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/overview",
+        "auth": "可选",
+        "description": "获取行业概览数据（薪资+需求+技能）"
+      }
+    },
+    {
+      "id": "api_industry_salary_trend",
+      "label": "GET /api/industry/salary-trend",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/salary-trend",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "api_industry_analysis",
+      "label": "GET /api/industry/{id}/analysis",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/{id}/analysis",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "api_industry_compare",
+      "label": "GET /api/industry/compare",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/compare",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "table_industry_salary_data",
+      "label": "industry_salary_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业薪资数据表"
+      }
+    },
+    {
+      "id": "table_industry_demand_data",
+      "label": "industry_demand_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业需求数据表"
+      }
+    },
+    {
+      "id": "table_skill_ranking_data",
+      "label": "skill_ranking_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "技能热度排行数据表"
+      }
+    },
+    {
+      "id": "table_industry_analysis_cache",
+      "label": "industry_analysis_cache",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "AI 行业分析缓存表"
+      }
+    },
+    {
+      "id": "task_15_career_assessment",
+      "label": "Task 15: 职业测评系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "assessments": ["霍兰德 60 题", "MBTI 93 题"]
+      }
+    },
+    {
+      "id": "req_holland_assessment",
+      "label": "霍兰德职业兴趣测评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "标准 60 题量表，5 级李克特量表，6 维度（RIASEC）",
+        "question_count": 60,
+        "dimensions": ["R 现实型", "I 研究型", "A 艺术型", "S 社会型", "E 企业型", "C 常规型"],
+        "output": "3 字母霍兰德代码"
+      }
+    },
+    {
+      "id": "req_mbti_assessment",
+      "label": "MBTI 性格类型测评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "标准 93 题量表，4 维度迫选格式，16 种类型",
+        "question_count": 93,
+        "dimensions": ["E/I", "S/N", "T/F", "J/P"],
+        "output": "4 字母 MBTI 代码"
+      }
+    },
+    {
+      "id": "req_assessment_ai_report",
+      "label": "AI 个性化分析报告",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "基于测评结果 + 用户简历画像生成 300-500 字分析",
+        "report_modes": ["仅霍兰德", "仅 MBTI", "综合报告"]
+      }
+    },
+    {
+      "id": "req_assessment_progress_save",
+      "label": "答题体验设计（进度保存）",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "逐题作答、进度条、上一题/下一题、中途退出保存"
+      }
+    },
+    {
+      "id": "service_assessment",
+      "label": "AssessmentService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "测评记录管理、进度保存、结果查询"
+      }
+    },
+    {
+      "id": "component_question_player",
+      "label": "QuestionPlayer 答题器组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "通用答题器，支持霍兰德和 MBTI 两种量表"
+      }
+    },
+    {
+      "id": "api_career_assessments_list",
+      "label": "GET /api/career/assessments",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/career/assessments",
+        "description": "获取用户测评历史列表"
+      }
+    },
+    {
+      "id": "api_career_assessments_start",
+      "label": "POST /api/career/assessments/start",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/career/assessments/start",
+        "description": "开始新测评"
+      }
+    },
+    {
+      "id": "api_career_assessments_submit",
+      "label": "POST /api/career/assessments/{id}/submit",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/career/assessments/{id}/submit",
+        "description": "提交测评并计算结果"
+      }
+    },
+    {
+      "id": "table_career_assessments",
+      "label": "career_assessments",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "职业测评记录表",
+        "key_fields": ["user_id", "assessment_type", "status", "answers", "scores", "type_code"]
+      }
+    },
+    {
+      "id": "task_16_career_pathway",
+      "label": "Task 16: 职业发展路径图系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "acceptance": "S-03 职业路径图可交互"
+      }
+    },
+    {
+      "id": "req_career_pathway_3phase",
+      "label": "三阶段职业路径图",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "短期（0-6月）、中期（6-18月）、长期（18月+）三阶段发展路径",
+        "phases": ["短期入门", "中期进阶", "长期资深"]
+      }
+    },
+    {
+      "id": "req_skill_roadmap",
+      "label": "技能树路线图",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "可视化展示目标岗位技能体系，4 层级结构",
+        "layers": ["技能分类", "核心技能领域", "具体技能点", "知识点细分"]
+      }
+    },
+    {
+      "id": "req_pathway_ai_customization",
+      "label": "AI 个性化定制路径",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "结合简历画像、面试评估、职业测评生成个性化发展建议"
+      }
+    },
+    {
+      "id": "req_svg_interactive_viz",
+      "label": "SVG 交互可视化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "纯 SVG 实现的可交互路径图和技能树，支持缩放、点击、展开/收起",
+        "interactions": ["缩放", "平移", "节点点击", "悬停效果", "阶段切换"]
+      }
+    },
+    {
+      "id": "task_17_resume_optimize",
+      "label": "Task 17: 简历优化与求职材料生成",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "priority": "P2",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "2 周"
+      }
+    },
+    {
+      "id": "req_resume_smart_optimize",
+      "label": "简历内容智能优化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "AI 改写简历文本，STAR 法则优化，量化成果",
+        "optimize_types": ["full", "skills", "projects"]
+      }
+    },
+    {
+      "id": "req_optimize_diff_view",
+      "label": "优化前后对比展示",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "左右分栏对比，标注修改段落和关键词，逐条接受/拒绝",
+        "improvement_types": ["量化描述", "结构优化", "措辞改进", "关键词增强"]
+      }
+    },
+    {
+      "id": "req_cover_letter_gen",
+      "label": "针对性求职信生成",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "根据目标岗位和个人简历生成定制化求职信，300-500 字",
+        "styles": ["专业型", "热情型", "简洁型"]
+      }
+    },
+    {
+      "id": "req_self_intro_gen",
+      "label": "自我介绍稿生成",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "生成 1-3 分钟面试自我介绍文稿",
+        "durations": ["1分钟", "2分钟", "3分钟"]
+      }
+    },
+    {
+      "id": "service_resume_optimize",
+      "label": "ResumeOptimizeService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "简历优化调度、历史管理、应用优化"
+      }
+    },
+    {
+      "id": "service_template_optimizer",
+      "label": "TemplateOptimizer",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "规则模板降级优化，纯本地逻辑"
+      }
+    },
+    {
+      "id": "table_resume_optimizations",
+      "label": "resume_optimizations",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "简历优化记录表"
+      }
+    },
+    {
+      "id": "table_cover_letter_records",
+      "label": "cover_letter_records",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "求职信记录表"
+      }
+    },
+    {
+      "id": "task_18_tips_library",
+      "label": "Task 18: 面试技巧库系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "priority": "P2",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "acceptance": "S-05 技巧库分类浏览"
+      }
+    },
+    {
+      "id": "req_tips_3level_browse",
+      "label": "3 级分类浏览",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "支持 3 级分类结构浏览",
+        "categories": ["面试基础", "常见问题", "能力提升", "专题攻略", "岗位专项"]
+      }
+    },
+    {
+      "id": "req_tips_search",
+      "label": "关键词搜索",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "全文搜索，PostgreSQL tsvector + GIN 索引",
+        "response_time": "≤ 500ms"
+      }
+    },
+    {
+      "id": "req_tips_tag_filter",
+      "label": "标签筛选",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "标签筛选功能"
+      }
+    },
+    {
+      "id": "service_article",
+      "label": "ArticleService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "分类树构建、文章查询、全文搜索、详情+目录提取、相关推荐、阅读计数"
+      }
+    },
+    {
+      "id": "table_article_categories",
+      "label": "article_categories",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章分类表（自关联分类树）",
+        "key_fields": ["id", "name", "slug", "parent_id", "level"]
+      }
+    },
+    {
+      "id": "table_articles",
+      "label": "articles",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章主表",
+        "key_fields": ["id", "title", "slug", "content_md", "category_id", "status"]
+      }
+    },
+    {
+      "id": "table_article_tags",
+      "label": "article_tags",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章标签表"
+      }
+    },
+    {
+      "id": "table_article_tag_relations",
+      "label": "article_tag_relations",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章-标签多对多关联表"
+      }
+    },
+    {
+      "id": "api_articles_categories",
+      "label": "GET /api/articles/categories",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/articles/categories",
+        "auth": "否"
+      }
+    },
+    {
+      "id": "api_articles_search",
+      "label": "GET /api/articles/search",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "auth": "否"
+      }
+    },
+    {
+      "id": "task_19_ai_assessment_report",
+      "label": "Task 19: 多维度AI评估报告",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "pending",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "acceptance": "S-06 AI 评估报告维度"
+      }
+    },
+    {
+      "id": "req_5dimension_scoring",
+      "label": "五维能力评分体系",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维度评分：专业能力、逻辑思维、沟通表达、岗位匹配度、抗压能力",
+        "dimensions": ["professional", "logical", "communication", "fit", "resilience"],
+        "weights": {"professional": 0.3, "logical": 0.2, "communication": 0.2, "fit": 0.2, "resilience": 0.1}
+      }
+    },
+    {
+      "id": "req_question_review",
+      "label": "逐题 AI 点评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "每道面试题生成详细 AI 点评：回答亮点、不足之处、改进建议"
+      }
+    },
+    {
+      "id": "req_overall_assessment",
+      "label": "整体评估分析",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "优势分析 2-3 条、不足分析 2-3 条、总体评价 100-200 字"
+      }
+    },
+    {
+      "id": "req_improvement_tips",
+      "label": "个性化改进建议",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "3-5 条具体可执行改进建议，关联面试技巧库文章推荐"
+      }
+    },
+    {
+      "id": "service_report",
+      "label": "ReportService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "报告生成调度、状态管理、持久化"
+      }
+    },
+    {
+      "id": "service_scoring",
+      "label": "ScoringService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维度评分计算（扩展）"
+      }
+    },
+    {
+      "id": "component_radar_chart",
+      "label": "RadarChart 雷达图组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维雷达图 SVG 绘制"
+      }
+    },
+    {
+      "id": "api_interview_report",
+      "label": "GET /api/interview/sessions/{id}/report",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/interview/sessions/{id}/report",
+        "description": "获取面试评估报告"
+      }
+    },
+    {
+      "id": "api_interview_report_regenerate",
+      "label": "POST /api/interview/sessions/{id}/report/regenerate",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/interview/sessions/{id}/report/regenerate",
+        "description": "重新生成报告"
+      }
+    },
+    {
+      "id": "table_interview_reports",
+      "label": "interview_reports",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "面试评估报告表",
+        "key_fields": ["session_id", "dimension_scores", "total_score", "strengths", "weaknesses", "question_reviews", "improvement_tips", "is_degraded", "status"]
+      }
+    },
+    {
+      "id": "design_system_tech_style",
+      "label": "科技感风格重构设计方案",
+      "type": "document",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "version": "v1.0",
+        "date": "2026-07-01",
+        "scope": ["apps/web", "apps/admin"],
+        "style": "Cyberpunk Tech Noir + HUD Sci-Fi",
+        "total_hours": 26
+      }
+    },
+    {
+      "id": "design_color_system",
+      "label": "色彩系统",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "primary_colors": ["#00E5FF", "#7C4DFF", "#FF4081"],
+        "background": "#0A0E1A",
+        "surface": "#121829"
+      }
+    },
+    {
+      "id": "design_typography_system",
+      "label": "字体排版系统",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "heading_font": "Space Grotesk",
+        "body_font": "DM Sans",
+        "mono_font": "JetBrains Mono"
+      }
+    },
+    {
+      "id": "design_component_library",
+      "label": "组件库设计方案",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "components": ["Button", "Card", "Input", "Navbar", "Tabs", "Badge", "Dialog", "Skeleton"],
+        "style": "玻璃拟态 + 霓虹光晕 + 边框发光"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "task_10_web_portal",
+      "target": "req_project_skeleton_routing",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_username_password_auth",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_resume_manual_entry",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_position_selection",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_mock_interview_interaction",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_mock_interview_interaction",
+      "target": "component_digital_human",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_salary_trend_viz",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_demand_trend",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_skill_ranking",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_ai_industry_analysis",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_position_compare",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_salary_trend_viz",
+      "target": "service_industry_data",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_ai_industry_analysis",
+      "target": "service_industry_ai",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_overview",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_salary_trend",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_compare",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_ai",
+      "target": "api_industry_analysis",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_industry_salary_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_industry_demand_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_skill_ranking_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_industry_ai",
+      "target": "table_industry_analysis_cache",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_holland_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_mbti_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_assessment_ai_report",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_assessment_progress_save",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_holland_assessment",
+      "target": "service_assessment",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_mbti_assessment",
+      "target": "service_assessment",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_holland_assessment",
+      "target": "component_question_player",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_mbti_assessment",
+      "target": "component_question_player",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_list",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_start",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_submit",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_assessment",
+      "target": "table_career_assessments",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_career_pathway_3phase",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_skill_roadmap",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_pathway_ai_customization",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_svg_interactive_viz",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_resume_smart_optimize",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_optimize_diff_view",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_cover_letter_gen",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_self_intro_gen",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_resume_smart_optimize",
+      "target": "service_resume_optimize",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_resume_optimize",
+      "target": "service_template_optimizer",
+      "type": "EXTRACTED",
+      "relation": "depends_on",
+      "attributes": {"description": "降级时使用模板优化器", "confidence": 1.0}
+    },
+    {
+      "source": "service_resume_optimize",
+      "target": "table_resume_optimizations",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_cover_letter_gen",
+      "target": "table_cover_letter_records",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_3level_browse",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_search",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_tag_filter",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_tips_3level_browse",
+      "target": "service_article",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_tips_search",
+      "target": "service_article",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_categories",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "table_articles",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_tags",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_tag_relations",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "api_articles_categories",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_article",
+      "target": "api_articles_search",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_5dimension_scoring",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_question_review",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_overall_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_improvement_tips",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_5dimension_scoring",
+      "target": "service_scoring",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_question_review",
+      "target": "service_report",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "req_5dimension_scoring",
+      "target": "component_radar_chart",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_report",
+      "target": "api_interview_report",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_report",
+      "target": "api_interview_report_regenerate",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "service_report",
+      "target": "table_interview_reports",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_color_system",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_typography_system",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_component_library",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {"confidence": 1.0}
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "task_12_industry_data",
+      "type": "INFERRED",
+      "relation": "precedes",
+      "attributes": {"description": "MVP 门户完成后启动二期行业数据模块", "confidence": 0.9}
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "task_16_career_pathway",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {"description": "职业测评结果为路径图提供个性化数据", "confidence": 0.9}
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "task_18_tips_library",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {"description": "评估报告改进建议关联技巧库文章推荐", "confidence": 0.85}
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "task_16_career_pathway",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {"description": "行业数据为职业路径提供趋势参考", "confidence": 0.85}
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "task_10_web_portal",
+      "type": "INFERRED",
+      "relation": "applies_to",
+      "attributes": {"description": "科技感风格重构适用于用户门户", "confidence": 0.95}
+    }
+  ]
+}

@@ -11,9 +11,9 @@ Create Date: 2026-07-02
 - 新增组合索引优化抽题性能
 """
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 revision = "013_unify_question_bank"
 down_revision = "012_create_system_settings_table"
@@ -98,11 +98,11 @@ def upgrade() -> None:
 
                 # 数据迁移（简单映射：easy->2, medium->3, hard->4）
                 op.execute("""
-                    INSERT INTO interview_questions 
-                    (id, question_type, interview_type, category_id, difficulty, question_text, 
-                     options, correct_answer, explanation, reference_answer, keywords, 
+                    INSERT INTO interview_questions
+                    (id, question_type, interview_type, category_id, difficulty, question_text,
+                     options, correct_answer, explanation, reference_answer, keywords,
                      position_id, is_active, sort_order, created_by, updated_by, created_at, updated_at, is_deleted)
-                    SELECT 
+                    SELECT
                         id,
                         question_type,
                         '技术题' as interview_type,

@@ -1,0 +1,520 @@
+{
+  "nodes": [
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement",
+      "label": "AGENTS.md Systematic Improvement Spec",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "Specification for systematic improvement of AGENTS.md document, covering 8 requirements (5 MODIFIED + 3 ADDED) to enhance verifiability, tooling, decision records, and machine readability.",
+      "metadata": {
+        "change_id": "agents-doc-systematic-improvement",
+        "requirement_count": 8,
+        "modified_count": 5,
+        "added_count": 3
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_1",
+      "label": "Section 3 Deliverable Standards Verifiability",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "MODIFIED requirement: All agent deliverable standards in AGENTS.md Section 3 must be independently verifiable with specific values/commands/file paths, no vague terms allowed.",
+      "metadata": {
+        "requirement_type": "MODIFIED",
+        "section": "3"
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_2",
+      "label": "Section 4.3 API Contract First Tooling Upgrade",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "MODIFIED requirement: Upgrade openapi.yaml validation tool from swagger-cli to @redocly/cli lint, add public endpoint security declaration, error response standards, and error_code field unification.",
+      "metadata": {
+        "requirement_type": "MODIFIED",
+        "section": "4.3"
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_3",
+      "label": "Section 4.4 Documentation Maintenance Process",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "MODIFIED requirement: Add documentation sync check process referencing constitution C-03, reference .trae/specs/ spec-driven development system, add semantic versioning control.",
+      "metadata": {
+        "requirement_type": "MODIFIED",
+        "section": "4.4"
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_4",
+      "label": "Section 7 Technical Decision Records Completion",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "MODIFIED requirement: Add 6 missing technical decisions from conversation history and project_memory: network degradation, unit testing framework, E2E testing strategy, digital human state machine, scoring formula, JWT renewal strategy.",
+      "metadata": {
+        "requirement_type": "MODIFIED",
+        "section": "7",
+        "decision_count": 6
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_5",
+      "label": "Section 8 Changelog Refinement",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "MODIFIED requirement: Simplify v0.4 entry by removing implementation details, add v0.5 (network degradation + testing framework) and v0.6 (this systematic improvement).",
+      "metadata": {
+        "requirement_type": "MODIFIED",
+        "section": "8"
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_6",
+      "label": "Section 9 Key Technical Constraints Checklist",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "ADDED requirement: New section 9 registering hard constraints extracted from conversation history and project_memory, categorized into backend/frontend/interview engine constraints.",
+      "metadata": {
+        "requirement_type": "ADDED",
+        "section": "9",
+        "constraint_categories": 3
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_7",
+      "label": "Section 10 Documentation System Map",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "ADDED requirement: New section 10 providing AI-readable document index with path, purpose, maintainer, and dependency relationships for 8 key documents.",
+      "metadata": {
+        "requirement_type": "ADDED",
+        "section": "10",
+        "document_count": 8
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_requirement_8",
+      "label": "Document Top Structured Metadata",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "description": "ADDED requirement: Add structured metadata block at AGENTS.md top with version, last_updated, maintainer, status, depends_on fields for AI agent quick identification.",
+      "metadata": {
+        "requirement_type": "ADDED"
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_tasks",
+      "label": "AGENTS.md Improvement Task Breakdown",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+      "description": "Task breakdown for AGENTS.md systematic improvement: 9 tasks covering metadata addition, deliverable standards verification, API contract tooling upgrade, documentation maintenance, decision records, changelog, constraints checklist, documentation map, and cross-reference validation.",
+      "metadata": {
+        "task_count": 9,
+        "all_completed": true
+      }
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_checklist",
+      "label": "AGENTS.md Improvement Acceptance Checklist",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "description": "Acceptance checklist for AGENTS.md systematic improvement with independently verifiable items across all sections (metadata, deliverables, API contract, documentation, decisions, changelog, constraints, documentation map, consistency).",
+      "metadata": {
+        "all_items_checked": true
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_06_admin_profile",
+      "label": "Admin Profile Module Design",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "description": "Detailed design document for admin personal center module (P2): personal info management, password change, operation records, preference settings. Distinguished from system settings by scope (self vs entire system) and permissions.",
+      "metadata": {
+        "module": "admin-profile",
+        "priority": "P2",
+        "depends_on": "admin-auth"
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_06_admin_profile_api",
+      "label": "Admin Profile API Endpoints",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "description": "API endpoints for admin profile: GET/PUT /api/admin/profile (info), POST /api/admin/profile/avatar (upload), POST /api/admin/profile/password (change), GET /api/admin/profile/login-logs, GET /api/admin/profile/operation-logs.",
+      "metadata": {
+        "endpoint_count": 6
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_06_admin_profile_preferences",
+      "label": "Admin Preferences Storage",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "description": "Admin preference settings stored in localStorage (not database): theme (light/dark), language, page size, sidebar state, notification toggle. Lightweight approach without backend persistence.",
+      "metadata": {
+        "storage": "localStorage"
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings",
+      "label": "System Settings Module Design",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "Detailed design document for system settings module (P2): key-value configuration storage with type safety, change audit, default values, and cache optimization. Covers basic, interview, notification, security settings, and permission management.",
+      "metadata": {
+        "module": "admin-settings",
+        "priority": "P2",
+        "depends_on": ["admin-auth", "admin-logs"]
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_table",
+      "label": "system_settings Table Design",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "New system_settings table with key-value structure: id, key (unique snake_case), value (Text), type (string/number/boolean/json), group (basic/interview/notification/security), description, is_system, updated_by, timestamps.",
+      "metadata": {
+        "table_name": "system_settings",
+        "is_new_table": true
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_roles",
+      "label": "Admin Role Hierarchy",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "Three-tier role system: user (default), admin (content/question/user management, data viewing), super_admin (full permissions including system settings and admin management). P2 simplified to two admin tiers with fine-grained RBAC deferred to P3.",
+      "metadata": {
+        "roles": ["user", "admin", "super_admin"]
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_cache",
+      "label": "Settings Cache Mechanism",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "In-memory cache for frequently-read settings: check cache -> return if hit; if miss -> query DB -> load all settings -> write to cache -> return. Updates invalidate/update cache and log operations.",
+      "metadata": {
+        "cache_type": "in-memory",
+        "strategy": "read-through with write-invalidation"
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_api",
+      "label": "System Settings API Endpoints",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "Settings API: GET/PUT /api/admin/settings (all/batch), GET/PUT/POST/DELETE /api/admin/settings/:group/:key. Permission API: GET/POST /api/admin/admins, PATCH role/status, POST reset-password, GET /api/admin/roles.",
+      "metadata": {
+        "settings_endpoints": 6,
+        "permission_endpoints": 6
+      }
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_audit",
+      "label": "Configuration Change Audit",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "All system settings changes are logged to admin_operation_logs: operation_type=update, target_type=setting, target_id=0, detail contains key/old_value/new_value JSON.",
+      "metadata": {}
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_password",
+      "label": "Password Strength Configuration",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "description": "Configurable password strength rules via system_settings: min_length (default 8), require_letter (default true), require_number (default true), require_special (default false).",
+      "metadata": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_1",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md defines 8 requirements, first being Section 3 deliverable standards verifiability"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_2",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 4.3 API Contract First tooling upgrade requirement"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_3",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 4.4 documentation maintenance process requirement"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_4",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 7 technical decision records completion requirement"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_5",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 8 changelog refinement requirement"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_6",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 9 key technical constraints checklist (ADDED)"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_7",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md Section 10 documentation system map (ADDED)"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_8",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Spec.md document top structured metadata (ADDED)"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement_tasks",
+      "target": "_trae_specs_agents_doc_systematic_improvement",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Tasks.md explicitly states it implements the spec.md requirements"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement_checklist",
+      "target": "_trae_specs_agents_doc_systematic_improvement",
+      "relation": "verifies",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Checklist.md provides acceptance criteria for all spec requirements"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement_requirement_2",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_3",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "evidence": "Both relate to documentation process: API contract tooling and documentation sync both enforce documentation-as-code principle"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement_requirement_6",
+      "target": "_trae_specs_agents_doc_systematic_improvement_requirement_7",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "evidence": "Constraints checklist and documentation map both serve as quick-reference indexes for agents"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_06_admin_profile",
+      "target": "_trae_specs_admin_p1_modules_06_admin_profile_api",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Profile module design includes API endpoint definitions in Section 4"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_06_admin_profile",
+      "target": "_trae_specs_admin_p1_modules_06_admin_profile_preferences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "Profile module design includes preference settings stored in localStorage"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_table",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines new system_settings table in Section 3"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_roles",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines admin role hierarchy in Section 3.3"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_cache",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines cache mechanism in Section 6.1"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_api",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines API endpoints in Section 4"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_audit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines configuration change audit in Section 6.2"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_password",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "evidence": "System settings module defines password strength configuration in Section 6.3"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_06_admin_profile",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "evidence": "Both are P2 admin modules; profile is personal scope while settings is system scope, explicitly distinguished in profile Section 1.2"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings_roles",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_api",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "evidence": "Permission management APIs operate on the role hierarchy defined in the same module"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings_audit",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings_cache",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "evidence": "Cache invalidation triggers operation logging; both are part of the settings update flow"
+    },
+    {
+      "source": "_trae_specs_admin_p1_modules_05_system_settings_password",
+      "target": "_trae_specs_admin_p1_modules_06_admin_profile",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "evidence": "Admin profile module includes password change functionality that must comply with password strength rules from system settings"
+    },
+    {
+      "source": "_trae_specs_agents_doc_systematic_improvement_requirement_4",
+      "target": "_trae_specs_admin_p1_modules_05_system_settings",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.6,
+      "evidence": "Technical decision records in AGENTS.md Section 7 document choices like system_settings table design that appear in admin modules"
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_triple",
+      "label": "AGENTS.md Systematic Improvement Spec-Task-Checklist Triple",
+      "nodes": [
+        "_trae_specs_agents_doc_systematic_improvement",
+        "_trae_specs_agents_doc_systematic_improvement_tasks",
+        "_trae_specs_agents_doc_systematic_improvement_checklist"
+      ],
+      "relation": "spec_driven_development_triple",
+      "description": "The complete spec-driven development triple for AGENTS.md improvement: spec.md defines 8 requirements, tasks.md breaks them into 9 executable tasks (all completed), checklist.md provides acceptance criteria (all verified).",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_modified_requirements",
+      "label": "Five MODIFIED Requirements for AGENTS.md Sections",
+      "nodes": [
+        "_trae_specs_agents_doc_systematic_improvement_requirement_1",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_2",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_3",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_4",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_5"
+      ],
+      "relation": "modification_set",
+      "description": "Five existing AGENTS.md sections modified: Section 3 (verifiable deliverables), Section 4.3 (API contract tooling), Section 4.4 (documentation maintenance), Section 7 (6 missing decisions), Section 8 (changelog refinement).",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    },
+    {
+      "id": "_trae_specs_agents_doc_systematic_improvement_added_requirements",
+      "label": "Three ADDED Requirements for AGENTS.md",
+      "nodes": [
+        "_trae_specs_agents_doc_systematic_improvement_requirement_6",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_7",
+        "_trae_specs_agents_doc_systematic_improvement_requirement_8"
+      ],
+      "relation": "addition_set",
+      "description": "Three new sections added to AGENTS.md: Section 9 (key technical constraints from project memory), Section 10 (documentation system map with 8 documents), top metadata block (version/timestamp/maintainer).",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_05_system_settings_design_set",
+      "label": "System Settings Module Design Components",
+      "nodes": [
+        "_trae_specs_admin_p1_modules_05_system_settings",
+        "_trae_specs_admin_p1_modules_05_system_settings_table",
+        "_trae_specs_admin_p1_modules_05_system_settings_roles",
+        "_trae_specs_admin_p1_modules_05_system_settings_cache",
+        "_trae_specs_admin_p1_modules_05_system_settings_api",
+        "_trae_specs_admin_p1_modules_05_system_settings_audit",
+        "_trae_specs_admin_p1_modules_05_system_settings_password"
+      ],
+      "relation": "module_design_components",
+      "description": "Complete design for system settings module: overview, data model (system_settings table), role hierarchy (user/admin/super_admin), cache mechanism, API endpoints (12 total), audit logging, and password strength configuration.",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    },
+    {
+      "id": "_trae_specs_admin_p1_modules_06_admin_profile_design_set",
+      "label": "Admin Profile Module Design Components",
+      "nodes": [
+        "_trae_specs_admin_p1_modules_06_admin_profile",
+        "_trae_specs_admin_p1_modules_06_admin_profile_api",
+        "_trae_specs_admin_p1_modules_06_admin_profile_preferences"
+      ],
+      "relation": "module_design_components",
+      "description": "Complete design for admin profile module: personal info management, 6 API endpoints, and localStorage-based preference storage (theme, language, page size, sidebar, notifications).",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    },
+    {
+      "id": "_trae_specs_admin_p1_p2_modules_set",
+      "label": "P2 Admin Module Set",
+      "nodes": [
+        "_trae_specs_admin_p1_modules_05_system_settings",
+        "_trae_specs_admin_p1_modules_06_admin_profile"
+      ],
+      "relation": "priority_group",
+      "description": "Both modules are P2 priority admin panel features, depending on admin-auth and admin-logs base modules. System settings is system-wide (super_admin only), profile is personal (all admins).",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

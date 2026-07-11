@@ -711,6 +711,274 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  # ========== Articles Router ==========
+  /api/articles/categories:
+    get:
+      tags: [content]
+      summary: 获取文章分类树
+      description: 返回 3 级树状结构的文章分类，每个节点含 children 字段。公开访问。
+      security: []
+      responses:
+        '200':
+          description: 成功返回分类树
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleCategoryNode'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles/tags:
+    get:
+      tags: [content]
+      summary: 获取所有文章标签
+      description: 返回所有文章标签，按使用次数降序排列。公开访问。
+      security: []
+      responses:
+        '200':
+          description: 成功返回标签列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleTagItem'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles:
+    get:
+      tags: [content]
+      summary: 获取文章列表（分页+筛选）
+      description: 支持按分类、标签、精选状态筛选，默认按精选优先+发布时间倒序排列。公开访问。
+      security: []
+      parameters:
+        - name: category_id
+          in: query
+          required: false
+          description: 分类 ID 筛选
+          schema:
+            type: integer
+        - name: tag_ids
+          in: query
+          required: false
+          description: 标签 ID 列表（逗号分隔，AND 关系）
+          schema:
+            type: string
+        - name: is_featured
+          in: query
+          required: false
+          description: 是否精选
+          schema:
+            type: boolean
+        - name: page
+          in: query
+          required: false
+          description: 页码
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 50
+      responses:
+        '200':
+          description: 成功返回文章列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles/search:
+    get:
+      tags: [content]
+      summary: 全文搜索文章
+      description: 搜索范围为标题+摘要+正文，返回高亮片段。公开访问。
+      security: []
+      parameters:
+        - name: keywords
+          in: query
+          required: true
+          description: 搜索关键词
+          schema:
+            type: string
+            minLength: 1
+        - name: page
+          in: query
+          required: false
+          description: 页码
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 50
+      responses:
+        '200':
+          description: 成功返回搜索结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSearchResponse'
+        '400':
+          description: 参数错误（关键词为空）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles/{article_id}:
+    get:
+      tags: [content]
+      summary: 获取文章详情
+      description: 返回 Markdown 正文+自动提取的目录结构。公开访问。文章不存在返回 404。
+      security: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回文章详情
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleDetail'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles/{article_id}/related:
+    get:
+      tags: [content]
+      summary: 获取相关文章推荐
+      description: 优先同分类且有共同标签的文章。公开访问。
+      security: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          description: 返回数量
+          schema:
+            type: integer
+            default: 5
+            minimum: 1
+            maximum: 10
+      responses:
+        '200':
+          description: 成功返回相关文章列表
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ArticleListItem'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/articles/{article_id}/view:
+    post:
+      tags: [content]
+      summary: 记录文章阅读
+      description: 增加文章阅读量，返回更新后的阅读数。公开访问。
+      security: []
+      parameters:
+        - name: article_id
+          in: path
+          required: true
+          description: 文章 ID
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功记录阅读
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleViewResponse'
+        '404':
+          description: 文章不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
   # ========== Interview Router ==========
   /api/interview/sessions:
     post:
@@ -967,6 +1235,53 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
+  /api/interview/candidate_question:
+    post:
+      tags: [interview]
+      summary: 候选人反问
+      description: |
+        候选人在面试中向 AI 面试官提出问题，AI 生成回答。
+        返回回答文本、问题质量评分、问题分类和可选的 TTS 音频 URL。
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CandidateQuestionRequest'
+      responses:
+        '200':
+          description: 成功返回回答
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidateAnswerResponse'
+        '400':
+          description: 参数错误（问题为空/超长）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: 面试会话不存在
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误（AI 降级返回模板回答）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
   /api/interview/sessions/{session_id}/report:
     get:
       tags: [interview]
@@ -1101,6 +1416,340 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
         '500':
           description: 服务器内部错误（TTS 服务不可用时返回降级响应）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Industry Router ==========
+  /api/industry/overview:
+    get:
+      tags: [industry]
+      summary: 获取行业概览数据
+      description: 返回聚合数据（薪资+需求+技能+热门岗位），用于行业洞察首页。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          description: 行业编码
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+      responses:
+        '200':
+          description: 成功返回行业概览
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndustryOverviewResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/salary-trend:
+    get:
+      tags: [industry]
+      summary: 获取薪资趋势数据
+      description: 按行业/岗位/城市/经验筛选，返回近 5 年薪资分位数据。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+        - name: position_code
+          in: query
+          required: false
+          description: 岗位编码
+          schema:
+            type: string
+            default: frontend
+        - name: city_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: beijing
+            enum: [beijing, shanghai, shenzhen, hangzhou]
+        - name: experience_level
+          in: query
+          required: false
+          schema:
+            type: string
+            default: mid
+            enum: [entry, mid, senior, executive]
+      responses:
+        '200':
+          description: 成功返回薪资趋势
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalaryTrendResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/demand-trend:
+    get:
+      tags: [industry]
+      summary: 获取需求趋势数据
+      description: 按行业/岗位/城市/周期筛选，返回需求量、供给量、供需比、增长率。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+        - name: position_code
+          in: query
+          required: false
+          description: 岗位编码
+          schema:
+            type: string
+            default: frontend
+        - name: city_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: beijing
+            enum: [beijing, shanghai, shenzhen, hangzhou]
+        - name: period_type
+          in: query
+          required: false
+          schema:
+            type: string
+            default: year
+            enum: [month, quarter, year]
+      responses:
+        '200':
+          description: 成功返回需求趋势
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DemandTrendResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/skill-ranking:
+    get:
+      tags: [industry]
+      summary: 获取技能热度排行
+      description: 返回技术技能 TOP N 和软技能 TOP N，含热度指数、同比增长、提及次数。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+        - name: top_technical
+          in: query
+          required: false
+          description: 技术技能数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 50
+        - name: top_soft
+          in: query
+          required: false
+          description: 软技能数量
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 20
+      responses:
+        '200':
+          description: 成功返回技能排行
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SkillRankingResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/positions:
+    get:
+      tags: [industry]
+      summary: 获取可对比的岗位列表
+      description: 返回所有可对比岗位及其热度/薪资，用于岗位对比页的选择器。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+        - name: city_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: beijing
+            enum: [beijing, shanghai, shenzhen, hangzhou]
+      responses:
+        '200':
+          description: 成功返回可对比岗位列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComparablePositionListResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/compare:
+    get:
+      tags: [industry]
+      summary: 多岗位对比分析
+      description: 支持 2-3 个岗位对比，返回 5 维度雷达图+详细对比表格。公开访问。
+      security: []
+      parameters:
+        - name: position_codes
+          in: query
+          required: true
+          description: 岗位编码列表（逗号分隔，2-3个）
+          schema:
+            type: string
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+        - name: city_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: beijing
+            enum: [beijing, shanghai, shenzhen, hangzhou]
+      responses:
+        '200':
+          description: 成功返回对比结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PositionCompareResponse'
+        '400':
+          description: 参数错误（岗位编码数量不足）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/recommendations:
+    get:
+      tags: [industry]
+      summary: 获取个性化岗位推荐
+      description: 基于用户画像（简历+测评）生成推荐，返回推荐岗位列表和匹配度。需要登录。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: industry_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: internet
+            enum: [internet, ai, finance]
+      responses:
+        '200':
+          description: 成功返回推荐结果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendedPositionResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/industry/{industry_code}/analysis:
+    get:
+      tags: [industry]
+      summary: 获取 AI 行业分析文本
+      description: |
+        包含 4 段结构：行业现状/驱动因素/未来展望/风险提示。
+        有 24 小时缓存，避免重复调用 AI。AI 不可用时返回静态降级内容。公开访问。
+      security: []
+      parameters:
+        - name: industry_code
+          in: path
+          required: true
+          description: 行业编码
+          schema:
+            type: string
+            enum: [internet, ai, finance]
+        - name: position_code
+          in: query
+          required: false
+          description: 岗位编码（可选）
+          schema:
+            type: string
+        - name: city_code
+          in: query
+          required: false
+          schema:
+            type: string
+            default: beijing
+            enum: [beijing, shanghai, shenzhen, hangzhou]
+      responses:
+        '200':
+          description: 成功返回行业分析
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IndustryAnalysisResponse'
+        '500':
+          description: 服务器内部错误（降级返回静态内容）
           content:
             application/json:
               schema:
@@ -1796,51 +2445,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/admin/auth/password:
-    put:
-      tags: [admin-auth]
-      summary: 修改管理员密码
-      description: 当前管理员修改自己的登录密码，需验证旧密码。
-      security:
-        - bearerAuth: []
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/AdminChangePasswordRequest'
-      responses:
-        '200':
-          description: 修改成功
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/SuccessResponse'
-        '400':
-          description: 参数错误（旧密码错误/新密码过短）
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '401':
-          description: 未认证
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '403':
-          description: 权限不足
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: 服务器内部错误
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
   # ========== Admin Dashboard Router ==========
   /api/admin/dashboard/summary:
     get:
@@ -1875,36 +2479,30 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/admin/dashboard/trends:
+  /api/admin/dashboard/user-growth:
     get:
       tags: [admin-dashboard]
-      summary: 获取趋势数据
-      description: 获取用户增长趋势和面试次数趋势（近 N 天，默认 30 天）。
+      summary: 获取用户增长趋势
+      description: 获取最近 N 天的新增用户和活跃用户数据（默认 7 天，最多 30 天）。
       security:
         - bearerAuth: []
       parameters:
         - name: days
           in: query
           required: false
-          description: 统计天数（默认 30 天）
+          description: 统计天数（默认 7 天）
           schema:
             type: integer
-            default: 30
-            minimum: 7
-            maximum: 90
+            default: 7
+            minimum: 1
+            maximum: 30
       responses:
         '200':
-          description: 成功返回趋势数据
+          description: 成功返回用户增长趋势数据
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DashboardTrendsResponse'
-        '400':
-          description: 参数错误
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
+                $ref: '#/components/schemas/UserGrowthResponse'
         '401':
           description: 未认证
           content:
@@ -1924,20 +2522,53 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/admin/dashboard/top-positions:
+  /api/admin/dashboard/position-distribution:
     get:
       tags: [admin-dashboard]
-      summary: 获取热门岗位排行
-      description: 获取按面试次数排名的 TOP 10 热门岗位。
+      summary: 获取岗位分布（Top 10）
+      description: 获取各岗位的面试次数统计，返回 TOP 10 热门岗位。
       security:
         - bearerAuth: []
       responses:
         '200':
-          description: 成功返回热门岗位排行
+          description: 成功返回岗位分布数据
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DashboardTopPositionsResponse'
+                $ref: '#/components/schemas/PositionDistributionResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/dashboard/score-distribution:
+    get:
+      tags: [admin-dashboard]
+      summary: 获取面试得分分布
+      description: 获取各分数段（0-60/60-70/70-80/80-90/90-100）的面试人数统计。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回得分分布数据
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScoreDistributionResponse'
         '401':
           description: 未认证
           content:
@@ -2147,54 +2778,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/admin/users/{user_id}/reset-password:
-    post:
-      tags: [admin-users]
-      summary: 重置用户密码
-      description: 管理员重置指定用户的密码，生成随机密码并返回。操作记录操作日志。
-      security:
-        - bearerAuth: []
-      parameters:
-        - name: user_id
-          in: path
-          required: true
-          description: 用户 ID
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 重置成功，返回新密码
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/AdminResetPasswordResponse'
-        '401':
-          description: 未认证
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '403':
-          description: 权限不足
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '404':
-          description: 用户不存在
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-        '500':
-          description: 服务器内部错误
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponse'
-
-  # ========== Admin Operation Logs Router ==========
-  /api/admin/operation-logs:
+  # ========== Admin Logs Router ==========
+  /api/admin/logs:
     get:
       tags: [admin-logs]
       summary: 获取操作日志列表
@@ -2228,17 +2813,15 @@ paths:
         - name: operation_type
           in: query
           required: false
-          description: 按操作类型筛选
+          description: 按操作类型筛选（如 login/logout/create/update/delete）
           schema:
             type: string
-            enum: [login, create, update, delete, reset_password]
         - name: target_type
           in: query
           required: false
           description: 按操作对象类型筛选
           schema:
             type: string
-            enum: [user, article, question, position]
       responses:
         '200':
           description: 成功返回操作日志列表
@@ -2246,6 +2829,82 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OperationLogListResponse'
+        '400':
+          description: 参数错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  # ========== Admin User Logs Router ==========
+  /api/admin/user-logs:
+    get:
+      tags: [admin-user-logs]
+      summary: 获取用户操作日志列表
+      description: 分页获取用户操作日志列表，支持按操作类型、操作对象类型、用户 ID 筛选。按时间倒序排列。
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          description: 页码（从 1 开始）
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+        - name: page_size
+          in: query
+          required: false
+          description: 每页数量
+          schema:
+            type: integer
+            default: 20
+            minimum: 1
+            maximum: 100
+        - name: operation_type
+          in: query
+          required: false
+          description: 按操作类型筛选（如 register/login/interview_start/interview_end）
+          schema:
+            type: string
+        - name: target_type
+          in: query
+          required: false
+          description: 按操作对象类型筛选
+          schema:
+            type: string
+        - name: user_id
+          in: query
+          required: false
+          description: 按用户 ID 筛选
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 成功返回用户操作日志列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOperationLogListResponse'
         '400':
           description: 参数错误
           content:
@@ -2992,6 +3651,39 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 未认证
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: 权限不足
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: 服务器内部错误
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/admin/content/tags/all:
+    get:
+      tags: [admin-content]
+      summary: 获取所有文章标签（不分页）
+      description: 返回所有文章标签列表，不分页，用于标签选择器。
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: 成功返回所有标签列表
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminTagListResponse'
         '401':
           description: 未认证
           content:
@@ -8511,3 +9203,768 @@ components:
           type: string
           format: uri
           nullable: true
+
+    # ========== 文章技巧库 Schema ==========
+    ArticleTagItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 标签 ID
+        name:
+          type: string
+          description: 标签名称
+        color:
+          type: string
+          default: blue
+          description: 标签颜色
+      required: [id, name]
+
+    ArticleCategoryNode:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 分类 ID
+        name:
+          type: string
+          description: 分类名称
+        slug:
+          type: string
+          description: URL 友好标识
+        level:
+          type: integer
+          description: 层级（1/2/3）
+        description:
+          type: string
+          nullable: true
+          description: 分类描述
+        icon:
+          type: string
+          nullable: true
+          description: 图标
+        sort_order:
+          type: integer
+          default: 0
+          description: 排序权重
+        children:
+          type: array
+          description: 子分类列表
+          items:
+            $ref: '#/components/schemas/ArticleCategoryNode'
+      required: [id, name, slug, level]
+
+    ArticleListItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 文章 ID
+        title:
+          type: string
+          description: 文章标题
+        summary:
+          type: string
+          nullable: true
+          description: 摘要
+        category_id:
+          type: integer
+          description: 分类 ID
+        category_name:
+          type: string
+          description: 分类名称
+        view_count:
+          type: integer
+          default: 0
+          description: 阅读量
+        like_count:
+          type: integer
+          default: 0
+          description: 点赞数
+        read_time_minutes:
+          type: integer
+          default: 5
+          description: 预计阅读时间（分钟）
+        is_featured:
+          type: boolean
+          default: false
+          description: 是否精选
+        tags:
+          type: array
+          description: 标签列表
+          items:
+            $ref: '#/components/schemas/ArticleTagItem'
+        published_at:
+          type: string
+          nullable: true
+          description: 发布时间
+      required: [id, title, category_id, category_name]
+
+    ArticleDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 文章 ID
+        title:
+          type: string
+          description: 文章标题
+        summary:
+          type: string
+          nullable: true
+          description: 摘要
+        content_md:
+          type: string
+          description: Markdown 正文
+        category_id:
+          type: integer
+          description: 分类 ID
+        category_name:
+          type: string
+          description: 分类名称
+        view_count:
+          type: integer
+          default: 0
+          description: 阅读量
+        like_count:
+          type: integer
+          default: 0
+          description: 点赞数
+        read_time_minutes:
+          type: integer
+          default: 5
+          description: 预计阅读时间（分钟）
+        is_featured:
+          type: boolean
+          default: false
+          description: 是否精选
+        tags:
+          type: array
+          description: 标签列表
+          items:
+            $ref: '#/components/schemas/ArticleTagItem'
+        headings:
+          type: array
+          description: 文章目录（从 Markdown 提取）
+          items:
+            type: object
+        published_at:
+          type: string
+          nullable: true
+          description: 发布时间
+      required: [id, title, content_md, category_id, category_name]
+
+    ArticleListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 文章列表
+          items:
+            $ref: '#/components/schemas/ArticleListItem'
+        total:
+          type: integer
+          description: 总数
+        page:
+          type: integer
+          description: 当前页码
+        page_size:
+          type: integer
+          description: 每页数量
+      required: [items, total, page, page_size]
+
+    ArticleSearchResult:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 文章 ID
+        title:
+          type: string
+          description: 文章标题
+        summary:
+          type: string
+          nullable: true
+          description: 摘要
+        category_name:
+          type: string
+          description: 分类名称
+        highlight:
+          type: string
+          nullable: true
+          description: 搜索命中高亮片段
+        tags:
+          type: array
+          description: 标签列表
+          items:
+            $ref: '#/components/schemas/ArticleTagItem'
+      required: [id, title, category_name]
+
+    ArticleSearchResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 搜索结果列表
+          items:
+            $ref: '#/components/schemas/ArticleSearchResult'
+        total:
+          type: integer
+          description: 总数
+        keywords:
+          type: string
+          description: 搜索关键词
+      required: [items, total, keywords]
+
+    ArticleViewResponse:
+      type: object
+      properties:
+        article_id:
+          type: integer
+          description: 文章 ID
+        view_count:
+          type: integer
+          description: 更新后的阅读量
+      required: [article_id, view_count]
+
+    # ========== 行业数据 Schema ==========
+    SalaryDataPoint:
+      type: object
+      properties:
+        year:
+          type: integer
+          description: 年份
+        p25:
+          type: number
+          description: 25分位薪资（K/月）
+        p50:
+          type: number
+          description: 50分位薪资（中位数）
+        p75:
+          type: number
+          description: 75分位薪资
+        p90:
+          type: number
+          description: 90分位薪资
+      required: [year, p25, p50, p75, p90]
+
+    DemandDataPoint:
+      type: object
+      properties:
+        period:
+          type: string
+          description: 周期值（如 2025 / 2025-Q1）
+        demand_count:
+          type: integer
+          description: 需求量
+        supply_count:
+          type: integer
+          description: 供给量
+        demand_ratio:
+          type: number
+          description: 供需比
+        yoy_growth:
+          type: number
+          description: 同比增长率（%）
+      required: [period, demand_count, supply_count, demand_ratio, yoy_growth]
+
+    SkillRankItem:
+      type: object
+      properties:
+        rank:
+          type: integer
+          description: 排名
+        skill_name:
+          type: string
+          description: 技能名称
+        skill_category:
+          type: string
+          description: 技能分类（technical/soft）
+        heat_score:
+          type: number
+          description: 热度指数（0-100）
+        yoy_growth:
+          type: number
+          description: 同比增长（%）
+        mention_count:
+          type: integer
+          description: 提及次数
+      required: [rank, skill_name, skill_category, heat_score, yoy_growth, mention_count]
+
+    IndustryOverviewStats:
+      type: object
+      properties:
+        avg_salary:
+          type: number
+          description: 平均薪资（中位数，K/月）
+        salary_yoy:
+          type: number
+          description: 薪资同比增长（%）
+        total_demand:
+          type: integer
+          description: 年度总需求量
+        demand_yoy:
+          type: number
+          description: 需求同比增长（%）
+        demand_ratio:
+          type: number
+          description: 最新供需比
+        hot_position:
+          type: string
+          description: 最热门岗位名称
+        hot_skill:
+          type: string
+          description: 最热门技能名称
+      required: [avg_salary, salary_yoy, total_demand, demand_yoy, demand_ratio, hot_position, hot_skill]
+
+    IndustryOverviewResponse:
+      type: object
+      properties:
+        industry_code:
+          type: string
+          description: 行业编码
+        industry_name:
+          type: string
+          description: 行业名称
+        stats:
+          $ref: '#/components/schemas/IndustryOverviewStats'
+        salary_trend:
+          type: array
+          description: 薪资趋势（精简）
+          items:
+            $ref: '#/components/schemas/SalaryDataPoint'
+        demand_trend:
+          type: array
+          description: 需求趋势（精简）
+          items:
+            $ref: '#/components/schemas/DemandDataPoint'
+        top_skills:
+          type: array
+          description: TOP 10 技能
+          items:
+            $ref: '#/components/schemas/SkillRankItem'
+        hot_positions:
+          type: array
+          description: 热门岗位 TOP 5
+          items:
+            type: object
+      required: [industry_code, industry_name, stats, salary_trend, demand_trend, top_skills, hot_positions]
+
+    SalaryTrendResponse:
+      type: object
+      properties:
+        industry_code:
+          type: string
+          description: 行业编码
+        position_code:
+          type: string
+          description: 岗位编码
+        city_code:
+          type: string
+          description: 城市编码
+        experience_level:
+          type: string
+          description: 经验等级
+        data:
+          type: array
+          description: 薪资时间序列数据
+          items:
+            $ref: '#/components/schemas/SalaryDataPoint'
+      required: [industry_code, position_code, city_code, experience_level, data]
+
+    DemandTrendResponse:
+      type: object
+      properties:
+        industry_code:
+          type: string
+          description: 行业编码
+        position_code:
+          type: string
+          description: 岗位编码
+        city_code:
+          type: string
+          description: 城市编码
+        period_type:
+          type: string
+          description: 周期类型
+        data:
+          type: array
+          description: 需求时间序列数据
+          items:
+            $ref: '#/components/schemas/DemandDataPoint'
+      required: [industry_code, position_code, city_code, period_type, data]
+
+    SkillRankingResponse:
+      type: object
+      properties:
+        industry_code:
+          type: string
+          description: 行业编码
+        technical_skills:
+          type: array
+          description: 技术技能排行
+          items:
+            $ref: '#/components/schemas/SkillRankItem'
+        soft_skills:
+          type: array
+          description: 软技能排行
+          items:
+            $ref: '#/components/schemas/SkillRankItem'
+        top_technical_count:
+          type: integer
+          default: 20
+          description: 技术技能数量
+        top_soft_count:
+          type: integer
+          default: 10
+          description: 软技能数量
+      required: [industry_code, technical_skills, soft_skills]
+
+    IndustryAnalysisContent:
+      type: object
+      properties:
+        current_situation:
+          type: string
+          description: 行业现状
+        driving_factors:
+          type: string
+          description: 驱动因素
+        future_outlook:
+          type: string
+          description: 未来展望
+        risk_warning:
+          type: string
+          description: 风险提示
+      required: [current_situation, driving_factors, future_outlook, risk_warning]
+
+    IndustryAnalysisResponse:
+      type: object
+      properties:
+        industry_code:
+          type: string
+          description: 行业编码
+        industry_name:
+          type: string
+          description: 行业名称
+        content:
+          $ref: '#/components/schemas/IndustryAnalysisContent'
+        is_degraded:
+          type: boolean
+          default: false
+          description: 是否降级生成
+        generated_at:
+          type: string
+          description: 生成时间（ISO 格式）
+        expires_at:
+          type: string
+          description: 过期时间（ISO 格式）
+      required: [industry_code, industry_name, content, generated_at, expires_at]
+
+    PositionCompareDimension:
+      type: object
+      properties:
+        salary_level:
+          type: number
+          description: 薪资水平（0-100 标准化）
+        demand_heat:
+          type: number
+          description: 需求热度（0-100）
+        entry_barrier:
+          type: number
+          description: 入门门槛（0-100）
+        growth_potential:
+          type: number
+          description: 发展前景（0-100）
+        work_pressure:
+          type: number
+          description: 工作压力（0-100，越高压力越大）
+      required: [salary_level, demand_heat, entry_barrier, growth_potential, work_pressure]
+
+    PositionCompareItem:
+      type: object
+      properties:
+        position_id:
+          type: integer
+          description: 岗位 ID
+        position_code:
+          type: string
+          description: 岗位编码
+        position_name:
+          type: string
+          description: 岗位名称
+        avg_salary:
+          type: number
+          description: 平均薪资（K/月）
+        demand_count:
+          type: integer
+          description: 年度需求量
+        demand_yoy:
+          type: number
+          description: 需求同比（%）
+        core_skills:
+          type: array
+          description: 核心技能 TOP 5
+          items:
+            type: string
+        education_requirement:
+          type: string
+          description: 学历要求
+        dimensions:
+          $ref: '#/components/schemas/PositionCompareDimension'
+      required: [position_id, position_code, position_name, avg_salary, demand_count, demand_yoy, core_skills, education_requirement, dimensions]
+
+    PositionCompareResponse:
+      type: object
+      properties:
+        positions:
+          type: array
+          description: 对比岗位列表
+          items:
+            $ref: '#/components/schemas/PositionCompareItem'
+        summary:
+          type: string
+          description: 对比总结
+      required: [positions, summary]
+
+    ComparablePositionItem:
+      type: object
+      properties:
+        position_id:
+          type: integer
+          description: 岗位 ID
+        position_code:
+          type: string
+          description: 岗位编码
+        position_name:
+          type: string
+          description: 岗位名称
+        category:
+          type: string
+          description: 岗位分类
+        avg_salary:
+          type: number
+          description: 平均薪资（K/月）
+        heat_score:
+          type: number
+          description: 热度指数
+      required: [position_id, position_code, position_name, category, avg_salary, heat_score]
+
+    ComparablePositionListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 岗位列表
+          items:
+            $ref: '#/components/schemas/ComparablePositionItem'
+        total:
+          type: integer
+          description: 总数
+      required: [items, total]
+
+    RecommendedPositionItem:
+      type: object
+      properties:
+        position_id:
+          type: integer
+          description: 岗位 ID
+        position_name:
+          type: string
+          description: 岗位名称
+        category:
+          type: string
+          description: 岗位分类
+        avg_salary:
+          type: number
+          description: 平均薪资（K/月）
+        match_score:
+          type: number
+          description: 匹配度（0-100）
+        match_reason:
+          type: string
+          description: 匹配原因
+        demand_heat:
+          type: string
+          description: 需求热度（hot/warm/cool）
+      required: [position_id, position_name, category, avg_salary, match_score, match_reason, demand_heat]
+
+    RecommendedPositionResponse:
+      type: object
+      properties:
+        recommendations:
+          type: array
+          description: 推荐列表
+          items:
+            $ref: '#/components/schemas/RecommendedPositionItem'
+        based_on:
+          type: string
+          description: 推荐依据（resume/assessment/both）
+      required: [recommendations, based_on]
+
+    # ========== 面试候选人反问 Schema ==========
+    CandidateQuestionRequest:
+      type: object
+      properties:
+        session_id:
+          type: integer
+          description: 面试会话 ID
+        question:
+          type: string
+          description: 候选人提出的问题
+          minLength: 1
+          maxLength: 500
+      required: [session_id, question]
+
+    CandidateAnswerResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+          description: AI 面试官的回答
+        question_score:
+          type: integer
+          description: 问题质量评分（0-100）
+        question_category:
+          type: string
+          description: 问题分类
+        audio_url:
+          type: string
+          default: ''
+          description: 回答音频 URL（TTS 降级时为空）
+      required: [answer, question_score, question_category]
+
+    # ========== 后台 Dashboard 新增 Schema ==========
+    UserGrowthSeries:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 系列名称
+        data:
+          type: array
+          description: 数据点数组
+          items:
+            type: integer
+      required: [name, data]
+
+    UserGrowthResponse:
+      type: object
+      properties:
+        xAxis:
+          type: array
+          description: X轴日期标签
+          items:
+            type: string
+        series:
+          type: array
+          description: 数据系列（新增用户/活跃用户）
+          items:
+            $ref: '#/components/schemas/UserGrowthSeries'
+      required: [xAxis, series]
+
+    PositionDistributionItem:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 岗位名称
+        value:
+          type: integer
+          description: 面试次数
+      required: [name, value]
+
+    PositionDistributionResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 岗位分布列表
+          items:
+            $ref: '#/components/schemas/PositionDistributionItem'
+      required: [items]
+
+    ScoreDistributionSeries:
+      type: object
+      properties:
+        name:
+          type: string
+          description: 系列名称
+        data:
+          type: array
+          description: 数据点数组
+          items:
+            type: integer
+      required: [name, data]
+
+    ScoreDistributionResponse:
+      type: object
+      properties:
+        xAxis:
+          type: array
+          description: X轴分数区间
+          items:
+            type: string
+        series:
+          type: array
+          description: 数据系列
+          items:
+            $ref: '#/components/schemas/ScoreDistributionSeries'
+      required: [xAxis, series]
+
+    # ========== 用户操作日志 Schema ==========
+    UserOperationLogItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: 日志 ID
+        user_id:
+          type: integer
+          description: 用户 ID
+        username:
+          type: string
+          nullable: true
+          description: 用户名
+        operation_type:
+          type: string
+          description: 操作类型
+        target_type:
+          type: string
+          nullable: true
+          description: 操作对象类型
+        target_id:
+          type: integer
+          nullable: true
+          description: 操作对象 ID
+        detail:
+          type: string
+          nullable: true
+          description: 操作详情
+        ip_address:
+          type: string
+          nullable: true
+          description: IP 地址
+        created_at:
+          type: string
+          format: date-time
+          description: 创建时间
+      required: [id, user_id, operation_type, created_at]
+
+    UserOperationLogListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: 日志列表
+          items:
+            $ref: '#/components/schemas/UserOperationLogItem'
+        total:
+          type: integer
+          description: 总数
+        page:
+          type: integer
+          description: 当前页码
+        page_size:
+          type: integer
+          description: 每页数量
+      required: [items, total, page, page_size]

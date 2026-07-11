@@ -1,0 +1,13 @@
+schema_version: 1
+module_path: dependency_management
+title: pnpm Monorepo 与 Python Poetry/uv 依赖管理体系
+scope: []
+source_files:
+    - package.json
+    - pnpm-workspace.yaml
+    - pnpm-lock.yaml
+    - apps/web/package.json
+    - apps/admin/package.json
+    - apps/api/pyproject.toml
+depends_on: []
+related_to: []

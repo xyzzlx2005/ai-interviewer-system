@@ -6,9 +6,9 @@ Create Date: 2026-07-05
 
 """
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 revision = "015_create_user_operation_logs"
 down_revision = "014_add_last_login_fields"

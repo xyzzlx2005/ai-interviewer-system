@@ -1,0 +1,846 @@
+{
+  "nodes": [
+    {
+      "id": "_github_workflows_ci_ci",
+      "label": "CI Workflow",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_github_workflows_ci_backend_lint_job",
+      "label": "Backend Lint Job",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_github_workflows_ci_frontend_lint_job",
+      "label": "Frontend Lint Job",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统__module_yaml",
+      "label": "AI 模拟面试与职业规划系统 Root Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_概述",
+      "label": "AI 模拟面试与职业规划系统 Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_技术栈",
+      "label": "AI 模拟面试与职业规划系统 Tech Stack",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\技术栈.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_架构设计",
+      "label": "AI 模拟面试与职业规划系统 Architecture Design",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_编码规范",
+      "label": "AI 模拟面试与职业规划系统 Coding Standards",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\编码规范.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_特殊配置与命令",
+      "label": "AI 模拟面试与职业规划系统 Special Config & Commands",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\特殊配置与命令.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计__module_yaml",
+      "label": "AI Interviewer Design Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_概述",
+      "label": "AI Interviewer Design Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_技术栈",
+      "label": "AI Interviewer Design Tech Stack",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\技术栈.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_架构设计",
+      "label": "AI Interviewer Design Architecture",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_编码规范",
+      "label": "AI Interviewer Design Coding Standards",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\编码规范.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录__module_yaml",
+      "label": "Project Documentation & Delivery Records Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录_概述",
+      "label": "Project Documentation Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录_架构设计",
+      "label": "Project Documentation Architecture",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_index_yaml",
+      "label": "Knowledge Index",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+      "label": "pnpm Monorepo & Python Poetry/uv Dependency Management Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "label": "Dependency Management System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "全栈统一错误处理与异常传播机制__module_yaml",
+      "label": "Full-Stack Unified Error Handling Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "全栈统一错误处理与异常传播机制_error_handling",
+      "label": "Full-Stack Unified Error Handling Mechanism",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "后端日志系统__module_yaml",
+      "label": "Backend Logging System Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "后端日志系统_logging_system",
+      "label": "Backend Logging System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端分层配置与运行时环境管理__module_yaml",
+      "label": "Multi-Tier Configuration & Runtime Environment Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端分层配置与运行时环境管理_configuration_system",
+      "label": "Multi-Tier Configuration System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端前端样式系统与视觉规范__module_yaml",
+      "label": "Multi-Terminal Frontend Style & Visual Standards Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端前端样式系统与视觉规范_frontend_style",
+      "label": "Multi-Terminal Frontend Style System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "构建系统与部署流水线__module_yaml",
+      "label": "Build System & Deployment Pipeline Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "构建系统与部署流水线_build_system",
+      "label": "Build System & Deployment Pipeline",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_monorepo_architecture",
+      "label": "Monorepo Architecture",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_contract_first_error_handling",
+      "label": "Contract-First Error Handling",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_pseudo_2d_digital_human",
+      "label": "Pseudo 2D Digital Human",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_layered_configuration_strategy",
+      "label": "Layered Configuration Strategy",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_shadcn_ui_component_system",
+      "label": "shadcn/ui Component System",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_cyberpunk_hud_visual_style",
+      "label": "Cyberpunk/HUD Visual Style",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_standardized_logging_output",
+      "label": "Standardized Logging Output",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_ci_cd_pipeline",
+      "label": "CI/CD Pipeline",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "_github_workflows_ci_ci",
+      "target": "_github_workflows_ci_backend_lint_job",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_github_workflows_ci_ci",
+      "target": "_github_workflows_ci_frontend_lint_job",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "ai_模拟面试与职业规划系统__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "ai_面试官形象与状态展示设计__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "项目文档与交付记录__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "全栈统一错误处理与异常传播机制__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "后端日志系统__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "多端分层配置与运行时环境管理__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "多端前端样式系统与视觉规范__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "构建系统与部署流水线__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_概述",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_技术栈",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_架构设计",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_架构设计",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\架构设计.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_面试官形象与状态展示设计_概述",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "全栈统一错误处理与异常传播机制_error_handling",
+      "target": "concept_contract_first_error_handling",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端分层配置与运行时环境管理_configuration_system",
+      "target": "concept_layered_configuration_strategy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "concept_shadcn_ui_component_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "concept_cyberpunk_hud_visual_style",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "后端日志系统_logging_system",
+      "target": "concept_standardized_logging_output",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "构建系统与部署流水线_build_system",
+      "target": "concept_ci_cd_pipeline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "构建系统与部署流水线_build_system",
+      "target": "_github_workflows_ci_ci",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_技术栈",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\技术栈.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_面试官形象与状态展示设计_架构设计",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\架构设计.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_编码规范",
+      "target": "concept_shadcn_ui_component_system",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\编码规范.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "全栈统一错误处理与异常传播机制_error_handling",
+      "target": "ai_模拟面试与职业规划系统_架构设计",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "后端日志系统_logging_system",
+      "target": "全栈统一错误处理与异常传播机制_error_handling",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端分层配置与运行时环境管理_configuration_system",
+      "target": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "ai_模拟面试与职业规划系统_编码规范",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_contract_first_error_handling",
+      "target": "全栈统一错误处理与异常传播机制_error_handling",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_layered_configuration_strategy",
+      "target": "多端分层配置与运行时环境管理_configuration_system",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_standardized_logging_output",
+      "target": "后端日志系统_logging_system",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyperedge_ci_cd_ecosystem",
+      "label": "CI/CD Ecosystem",
+      "nodes": [
+        "_github_workflows_ci_ci",
+        "_github_workflows_ci_backend_lint_job",
+        "_github_workflows_ci_frontend_lint_job",
+        "构建系统与部署流水线_build_system",
+        "concept_ci_cd_pipeline"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md"
+    },
+    {
+      "id": "hyperedge_full_stack_error_handling",
+      "label": "Full-Stack Error Handling System",
+      "nodes": [
+        "全栈统一错误处理与异常传播机制_error_handling",
+        "concept_contract_first_error_handling",
+        "后端日志系统_logging_system",
+        "concept_standardized_logging_output"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md"
+    },
+    {
+      "id": "hyperedge_monorepo_dependency_management",
+      "label": "Monorepo Dependency Management",
+      "nodes": [
+        "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+        "concept_monorepo_architecture",
+        "多端分层配置与运行时环境管理_configuration_system",
+        "concept_layered_configuration_strategy"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md"
+    },
+    {
+      "id": "hyperedge_frontend_visual_system",
+      "label": "Frontend Visual System",
+      "nodes": [
+        "多端前端样式系统与视觉规范_frontend_style",
+        "concept_shadcn_ui_component_system",
+        "concept_cyberpunk_hud_visual_style",
+        "ai_面试官形象与状态展示设计_架构设计",
+        "concept_pseudo_2d_digital_human"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md"
+    },
+    {
+      "id": "hyperedge_knowledge_index",
+      "label": "Knowledge Base Index",
+      "nodes": [
+        "_index_yaml",
+        "ai_模拟面试与职业规划系统__module_yaml",
+        "ai_面试官形象与状态展示设计__module_yaml",
+        "项目文档与交付记录__module_yaml",
+        "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+        "全栈统一错误处理与异常传播机制__module_yaml",
+        "后端日志系统__module_yaml",
+        "多端分层配置与运行时环境管理__module_yaml",
+        "多端前端样式系统与视觉规范__module_yaml",
+        "构建系统与部署流水线__module_yaml"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

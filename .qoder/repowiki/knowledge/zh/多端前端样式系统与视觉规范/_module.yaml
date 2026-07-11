@@ -1,0 +1,15 @@
+schema_version: 1
+module_path: frontend_style
+title: 多端前端样式系统与视觉规范
+scope: []
+source_files:
+    - apps/web/src/index.css
+    - apps/web/components.json
+    - apps/web/src/components/ui/button.tsx
+    - apps/admin/src/index.css
+    - apps/admin/components.json
+    - apps/admin/src/components/ui/button.tsx
+    - apps/wechat/app.wxss
+    - apps/web/src/lib/utils.ts
+depends_on: []
+related_to: []

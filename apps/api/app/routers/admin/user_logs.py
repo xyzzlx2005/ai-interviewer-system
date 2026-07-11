@@ -10,8 +10,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.core.dependencies import get_current_admin
-from app.models.user_operation_log import UserOperationLog
 from app.models.user import User
+from app.models.user_operation_log import UserOperationLog
 from app.schemas.user_logs import UserOperationLogItem, UserOperationLogListResponse
 
 router = APIRouter(prefix="/api/admin/user-logs", tags=["admin-user-logs"])

@@ -1,0 +1,957 @@
+{
+  "nodes": [
+    {
+      "id": "apps_web_screenshots_01_login_login_page",
+      "label": "Login Page (dark theme)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_02_register_register_page",
+      "label": "Register Page (dark theme)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_03_positions_positions_page",
+      "label": "Positions Selection Page (dark theme, empty)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_04_resume_resume_page",
+      "label": "Resume Form Page (dark theme, filled)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_05_history_history_page",
+      "label": "Interview History Page (dark theme, empty)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\05-history.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_06_interview_interview_page",
+      "label": "Interview Session Page (dark theme, interrupted)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_07_404_not_found_page",
+      "label": "404 Not Found Page",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_01_login_login_page_real",
+      "label": "Login Page (real, dark theme)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-01-login.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_02_login_filled_login_form_filled",
+      "label": "Login Page with filled credentials (real)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-02-login-filled.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "label": "Positions Selection Page (real, light theme)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_04_resume_resume_page_real",
+      "label": "Resume Form Page (real, light theme, empty)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_05_history_history_page_real",
+      "label": "Interview History Page (real, light theme, empty)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "label": "Interview Session Page (real, light theme, active)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_login_form_component",
+      "label": "Login Form Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_register_form_component",
+      "label": "Register Form Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_positions_grid_component",
+      "label": "Positions Grid Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_resume_form_component",
+      "label": "Resume Form Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_history_list_component",
+      "label": "Interview History List Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_interview_session_component",
+      "label": "Interview Session Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_error_page_component",
+      "label": "Error Page Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_nav_bar_component",
+      "label": "Navigation Bar Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_avatar_component",
+      "label": "Interviewer Avatar Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_ai_suggestions_component",
+      "label": "AI Optimization Suggestions Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_split_layout_pattern",
+      "label": "Split Layout Pattern (auth pages)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_dark_theme",
+      "label": "Dark Theme Design",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_light_theme",
+      "label": "Light Theme Design",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_category_filter_tabs",
+      "label": "Category Filter Tabs",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_empty_state_pattern",
+      "label": "Empty State Pattern",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_toast_notification",
+      "label": "Toast Notification Component",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_position_categories",
+      "label": "Position Categories (tech/product/ops/market/design)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_resume_fields",
+      "label": "Resume Fields (education/project/skills/awards)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_interview_question_display",
+      "label": "Interview Question Display",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_interview_score_display",
+      "label": "Interview Score Display",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_screenshots_ui_session_interrupted_state",
+      "label": "Session Interrupted Error State",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "apps_web_screenshots_01_login_login_page",
+      "target": "apps_web_screenshots_ui_login_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_01_login_login_page",
+      "target": "apps_web_screenshots_ui_split_layout_pattern",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_01_login_login_page",
+      "target": "apps_web_screenshots_ui_dark_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_02_register_register_page",
+      "target": "apps_web_screenshots_ui_register_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_02_register_register_page",
+      "target": "apps_web_screenshots_ui_split_layout_pattern",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_02_register_register_page",
+      "target": "apps_web_screenshots_ui_dark_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_04_resume_resume_page",
+      "target": "apps_web_screenshots_ui_resume_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_04_resume_resume_page",
+      "target": "apps_web_screenshots_ui_ai_suggestions_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_04_resume_resume_page",
+      "target": "apps_web_screenshots_ui_dark_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_06_interview_interview_page",
+      "target": "apps_web_screenshots_ui_session_interrupted_state",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_06_interview_interview_page",
+      "target": "apps_web_screenshots_ui_dark_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_07_404_not_found_page",
+      "target": "apps_web_screenshots_ui_error_page_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_01_login_login_page_real",
+      "target": "apps_web_screenshots_ui_login_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-01-login.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_02_login_filled_login_form_filled",
+      "target": "apps_web_screenshots_ui_login_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-02-login-filled.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "target": "apps_web_screenshots_ui_positions_grid_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "target": "apps_web_screenshots_ui_nav_bar_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "target": "apps_web_screenshots_ui_light_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "target": "apps_web_screenshots_ui_category_filter_tabs",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "target": "apps_web_screenshots_ui_toast_notification",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_04_resume_resume_page_real",
+      "target": "apps_web_screenshots_ui_resume_form_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_04_resume_resume_page_real",
+      "target": "apps_web_screenshots_ui_resume_fields",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_04_resume_resume_page_real",
+      "target": "apps_web_screenshots_ui_light_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_05_history_history_page_real",
+      "target": "apps_web_screenshots_ui_history_list_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_05_history_history_page_real",
+      "target": "apps_web_screenshots_ui_empty_state_pattern",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_05_history_history_page_real",
+      "target": "apps_web_screenshots_ui_light_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_interview_session_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_avatar_component",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_interview_question_display",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_interview_score_display",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_light_theme",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "target": "apps_web_screenshots_ui_toast_notification",
+      "relation": "implements",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_screenshots_01_login_login_page",
+      "target": "apps_web_screenshots_real_01_login_login_page_real",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 0.95
+    },
+    {
+      "source": "apps_web_screenshots_01_login_login_page",
+      "target": "apps_web_screenshots_real_02_login_filled_login_form_filled",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_04_resume_resume_page",
+      "target": "apps_web_screenshots_real_04_resume_resume_page_real",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "weight": 0.95
+    },
+    {
+      "source": "apps_web_screenshots_05_history_history_page",
+      "target": "apps_web_screenshots_real_05_history_history_page_real",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\05-history.png",
+      "source_location": null,
+      "weight": 0.95
+    },
+    {
+      "source": "apps_web_screenshots_06_interview_interview_page",
+      "target": "apps_web_screenshots_real_06_interview_interview_page_real",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png",
+      "source_location": null,
+      "weight": 0.95
+    },
+    {
+      "source": "apps_web_screenshots_ui_login_form_component",
+      "target": "apps_web_screenshots_ui_register_form_component",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_screenshots_ui_dark_theme",
+      "target": "apps_web_screenshots_ui_light_theme",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "apps_web_screenshots_ui_nav_bar_component",
+      "target": "apps_web_screenshots_ui_positions_grid_component",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_screenshots_ui_interview_session_component",
+      "target": "apps_web_screenshots_ui_avatar_component",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_ui_interview_session_component",
+      "target": "apps_web_screenshots_ui_interview_question_display",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_ui_interview_session_component",
+      "target": "apps_web_screenshots_ui_interview_score_display",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_ui_resume_form_component",
+      "target": "apps_web_screenshots_ui_ai_suggestions_component",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_screenshots_ui_positions_grid_component",
+      "target": "apps_web_screenshots_ui_position_categories",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_ui_resume_form_component",
+      "target": "apps_web_screenshots_ui_resume_fields",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "apps_web_screenshots_ui_history_list_component",
+      "target": "apps_web_screenshots_ui_empty_state_pattern",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_screenshots_ui_error_page_component",
+      "target": "apps_web_screenshots_ui_session_interrupted_state",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "apps_web_screenshots_ui_split_layout_pattern",
+      "target": "apps_web_screenshots_ui_dark_theme",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_screenshots_03_positions_positions_page",
+      "target": "apps_web_screenshots_real_03_positions_positions_page_real",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\03-positions.png",
+      "source_location": null,
+      "weight": 0.6
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "apps_web_screenshots_auth_flow_pages",
+      "label": "Authentication Flow Pages",
+      "nodes": [
+        "apps_web_screenshots_01_login_login_page",
+        "apps_web_screenshots_02_register_register_page",
+        "apps_web_screenshots_real_01_login_login_page_real",
+        "apps_web_screenshots_real_02_login_filled_login_form_filled"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png"
+    },
+    {
+      "id": "apps_web_screenshots_user_portal_pages",
+      "label": "User Portal Main Pages",
+      "nodes": [
+        "apps_web_screenshots_real_03_positions_positions_page_real",
+        "apps_web_screenshots_real_04_resume_resume_page_real",
+        "apps_web_screenshots_real_05_history_history_page_real",
+        "apps_web_screenshots_real_06_interview_interview_page_real"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png"
+    },
+    {
+      "id": "apps_web_screenshots_error_states",
+      "label": "Error and Edge Case States",
+      "nodes": [
+        "apps_web_screenshots_07_404_not_found_page",
+        "apps_web_screenshots_06_interview_interview_page",
+        "apps_web_screenshots_ui_session_interrupted_state"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png"
+    },
+    {
+      "id": "apps_web_screenshots_theme_variants",
+      "label": "Theme Design Variants",
+      "nodes": [
+        "apps_web_screenshots_ui_dark_theme",
+        "apps_web_screenshots_ui_light_theme"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png"
+    },
+    {
+      "id": "apps_web_screenshots_interview_session_elements",
+      "label": "Interview Session UI Elements",
+      "nodes": [
+        "apps_web_screenshots_ui_interview_session_component",
+        "apps_web_screenshots_ui_avatar_component",
+        "apps_web_screenshots_ui_interview_question_display",
+        "apps_web_screenshots_ui_interview_score_display",
+        "apps_web_screenshots_real_06_interview_interview_page_real"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png"
+    },
+    {
+      "id": "apps_web_screenshots_resume_feature_elements",
+      "label": "Resume Feature UI Elements",
+      "nodes": [
+        "apps_web_screenshots_ui_resume_form_component",
+        "apps_web_screenshots_ui_resume_fields",
+        "apps_web_screenshots_ui_ai_suggestions_component",
+        "apps_web_screenshots_04_resume_resume_page",
+        "apps_web_screenshots_real_04_resume_resume_page_real"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

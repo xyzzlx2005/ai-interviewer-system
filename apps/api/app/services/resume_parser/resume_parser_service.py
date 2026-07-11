@@ -200,7 +200,7 @@ class ResumeParserService:
 
         return ExtractedData(
             education=education if education_section else None,
-            skills=skills if skills_section else None,
+            skills=skills if (skills_section or skills) else None,
             project_exp=project_exp if projects_section else None,
             work_exp=work_text if work_section else None,
             personal_info=personal_info,

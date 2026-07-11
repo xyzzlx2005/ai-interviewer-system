@@ -9,9 +9,9 @@ Create Date: 2026-07-01
 
 """
 import sqlalchemy as sa
+from sqlalchemy import inspect
 
 from alembic import op
-from sqlalchemy import inspect
 
 # revision identifiers, used by Alembic.
 revision = '012_create_system_settings_table'

@@ -1,0 +1,911 @@
+{
+  "nodes": [
+    {
+      "id": "doc_handoff_prompt",
+      "label": "handoff-prompt.md (UI/UX交接文档)",
+      "file_type": "document",
+      "source_file": "docs/handoff-prompt.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "UI/UX Agent向Web端开发Agent的交接文档，包含设计规范、面试舱重构任务、Agent宪法约束",
+        "date": "2026-06-26",
+        "key_topics": ["暗蓝调设计Token", "面试舱三层分区布局", "AI原生界面协议", "7阶段重构计划"]
+      }
+    },
+    {
+      "id": "doc_openapi_yaml",
+      "label": "openapi.yaml (API契约文档)",
+      "file_type": "document",
+      "source_file": "docs/openapi.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "前后端交互唯一事实来源，定义15个P0端点+运营后台端点，覆盖auth/resume/content/interview/tts/career/admin模块",
+        "spec_version": "OpenAPI 3.0.3",
+        "endpoint_count": "40+",
+        "key_topics": ["契约优先", "统一错误码", "JWT鉴权", "分页规范"]
+      }
+    },
+    {
+      "id": "doc_project_handoff",
+      "label": "project-handoff.md (项目交接文档)",
+      "file_type": "document",
+      "source_file": "docs/project-handoff.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "后端Task1-8和Web Task10完成后的项目交接，包含已完成功能、技术栈、已知问题、下一步计划",
+        "date": "2026-06-26",
+        "status": "Task1-8后端+Task10 Web已完成"
+      }
+    },
+    {
+      "id": "doc_task56_delivery",
+      "label": "task56-delivery.md (Task5+6交付文档)",
+      "file_type": "document",
+      "source_file": "docs/task56-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "简历手动录入模块(Task5)和岗位库与题库(Task6)的交付物，含API端点、测试报告、种子数据",
+        "date": "2026-06-25",
+        "key_topics": ["Upsert语义", "FAISS异步触发", "内存题库缓存", "12岗位124题"]
+      }
+    },
+    {
+      "id": "doc_task7_delivery",
+      "label": "task7-delivery.md (AI面试核心引擎交付)",
+      "file_type": "document",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "AI面试核心引擎交付文档，含VectorService/DeepSeekService/ScoringService/InterviewService实现细节",
+        "date": "2026-06-25",
+        "key_topics": ["FAISS向量检索", "熔断器", "评分公式", "降级策略矩阵"]
+      }
+    },
+    {
+      "id": "doc_task8_delivery",
+      "label": "task8-delivery.md (TTS集成交付文档)",
+      "file_type": "document",
+      "source_file": "docs/task8-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "伪2D数字人TTS集成交付文档，含Edge TTS封装、缓存机制、降级策略",
+        "date": "2026-06-25",
+        "key_topics": ["Edge TTS", "SHA256文件名", "本地音频存储", "降级返回空字符串"]
+      }
+    },
+    {
+      "id": "doc_unfinished_frontend_report",
+      "label": "unfinished-frontend-tasks-report.md (前端任务扫描报告)",
+      "file_type": "document",
+      "source_file": "docs/unfinished-frontend-tasks-report.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "未完成前端任务扫描报告，识别P0阻塞bug、P2体验优化、待启动任务",
+        "date": "2026-06-29",
+        "key_topics": ["InterviewPage catch分支bug修复", "Opt-5数字人动效", "Task9小程序", "Task11运维后台"]
+      }
+    },
+    {
+      "id": "doc_wechat_miniprogram_design",
+      "label": "wechat-miniprogram-design-doc.md (微信小程序设计文档)",
+      "file_type": "document",
+      "source_file": "docs/wechat-miniprogram-design-doc.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "微信小程序设计开发文档，含功能需求、UI/UX规范、技术架构、API接口设计",
+        "date": "2026-07-01",
+        "key_topics": ["微信授权登录", "5态状态机", "文字/语音双输入", "小屏适配"]
+      }
+    },
+    {
+      "id": "doc_frontend_debug1",
+      "label": "前端web功能调试1.md (MVP核心功能端到端验证)",
+      "file_type": "document",
+      "source_file": "docs/前端web功能调试1.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "TTS读题、ASR语音输入、DeepSeek智能出题三大核心功能的端到端验证指南",
+        "key_topics": ["根因分析", "TTS播放验证", "ASR麦克风权限", "DeepSeek全链路验证"]
+      }
+    },
+    {
+      "id": "doc_frontend_debug2",
+      "label": "前端web调试2.md (React组件测试覆盖率提升)",
+      "file_type": "document",
+      "source_file": "docs/前端web调试2.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "React组件测试覆盖率提升工程，从0%到60%+的分阶段实施计划",
+        "key_topics": ["Vitest 3", "Testing Library", "组件集成测试", "覆盖率分阶段目标"]
+      }
+    },
+    {
+      "id": "doc_wechat_design_dev",
+      "label": "微信小程序设计开发文档.md",
+      "file_type": "document",
+      "source_file": "docs/微信小程序设计开发文档.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "微信小程序完整设计开发文档，涵盖11个章节",
+        "key_topics": ["功能需求分析", "UI/UX设计规范", "数据库设计", "核心功能模块实现"]
+      }
+    },
+    {
+      "id": "file_pnpm_workspace",
+      "label": "pnpm-workspace.yaml (Monorepo配置)",
+      "file_type": "document",
+      "source_file": "pnpm-workspace.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "pnpm workspace配置，定义apps/*为子包",
+        "packages": ["apps/*"]
+      }
+    },
+    {
+      "id": "file_render_yaml",
+      "label": "render.yaml (Render部署配置)",
+      "file_type": "document",
+      "source_file": "render.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "Render平台部署配置，定义Docker运行时和环境变量",
+        "service": "ai-interview-api",
+        "runtime": "docker",
+        "plan": "free"
+      }
+    },
+    {
+      "id": "doc_original_requirements",
+      "label": "原本需求.md (原始需求清单)",
+      "file_type": "document",
+      "source_file": "原本需求.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "项目原始12项功能需求清单",
+        "key_topics": ["用户管理", "岗位库", "题库", "模拟面试", "评分", "简历分析", "职业测评", "行业数据", "技巧库"]
+      }
+    },
+    {
+      "id": "doc_handoff_backend",
+      "label": "工作交接提示词-后端开发启动.md",
+      "file_type": "document",
+      "source_file": "工作交接提示词-后端开发启动.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "后端开发启动版工作交接，含Task1-3完成状态、Task4-8待开发任务、文件清单、验收标准",
+        "key_topics": ["Task4认证模块", "分层编码铁律", "环境变量清单", "降级策略"]
+      }
+    },
+    {
+      "id": "doc_handoff_general",
+      "label": "工作交接提示词.md (通用交接文档)",
+      "file_type": "document",
+      "source_file": "工作交接提示词.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "通用工作交接提示词，含项目目标、当前进度(Task1-3完成)、下一步任务、Agent宪法",
+        "key_topics": ["Monorepo初始化", "API契约", "后端基础架构", "Task4-7开发计划"]
+      }
+    },
+    {
+      "id": "doc_digital_human_ref",
+      "label": "数字人参考.md (伪2D数字人原型设计参考)",
+      "file_type": "document",
+      "source_file": "数字人参考.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "数字人面试官原型设计参考文档，含全双工打断机制、界面布局、状态机、评估维度",
+        "key_topics": ["全双工打断", "5态状态机", "9:16头像容器", "压力滑块", "VAD语音检测"]
+      }
+    },
+    {
+      "id": "doc_startup_guide",
+      "label": "程序启动指南.md",
+      "file_type": "document",
+      "source_file": "程序启动指南.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "详细的本地环境启动指南，含环境准备、依赖安装、配置说明、数据库初始化、一键启动",
+        "key_topics": ["Node.js>=18", "Python>=3.11", "pnpm", "SQLite/PostgreSQL", "Vite代理"]
+      }
+    },
+    {
+      "id": "doc_project_planning",
+      "label": "立项规划与功能清单.md",
+      "file_type": "document",
+      "source_file": "立项规划与功能清单.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "项目立项规划文档，定义系统范围、功能清单(F1-F10)、技术架构、数据模型、API清单、性能指标",
+        "key_topics": ["MVP 7项闭环", "伪2D数字人", "FastAPI单体", "零预算", "降级策略"]
+      }
+    },
+    {
+      "id": "doc_admin_handoff",
+      "label": "运维管理后台-项目交接文档.md",
+      "file_type": "document",
+      "source_file": "运维管理后台-项目交接文档.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "运营管理后台交接文档，含功能规划(6模块)、数据模型、API规范、前后端开发规范",
+        "date": "2026-07-01",
+        "key_topics": ["后台登录", "数据看板", "用户管理", "内容管理", "题库管理", "面试记录"]
+      }
+    },
+    {
+      "id": "concept_openapi_contract",
+      "label": "OpenAPI契约优先原则",
+      "file_type": "concept",
+      "source_file": "docs/openapi.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "openapi.yaml作为前后端唯一事实来源，所有API变更必须先更新契约再编码(宪法P-10)",
+        "rationale": "确保前后端接口一致性，测试Agent可基于契约生成自动化测试"
+      }
+    },
+    {
+      "id": "concept_pseudo_2d_digital_human",
+      "label": "伪2D数字人方案",
+      "file_type": "concept",
+      "source_file": "数字人参考.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "静态头像+Edge TTS+音频驱动动效的数字人方案，100%不做视频流和第三方SDK(宪法P-01)",
+        "rationale": "零预算约束下的可行方案，Web端用AnalyserNode频谱驱动，小程序端用录音音量回调"
+      }
+    },
+    {
+      "id": "concept_five_state_machine",
+      "label": "5态状态机(idle/listening/thinking/speaking/ended)",
+      "file_type": "concept",
+      "source_file": "数字人参考.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "数字人面试官的5种状态及转换规则，支持全双工打断(speaking->listening)",
+        "rationale": "状态机驱动UI联动，确保数字人行为与前端展示一致"
+      }
+    },
+    {
+      "id": "concept_circuit_breaker",
+      "label": "熔断器模式(60s)",
+      "file_type": "concept",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "DeepSeek API连续3次失败后熔断60秒，半开放探测请求恢复",
+        "rationale": "防止外部服务不可用时持续超时拖垮系统，保障业务连续性"
+      }
+    },
+    {
+      "id": "concept_scoring_formula",
+      "label": "评分公式(关键词0.4+完整度0.3+AI质量0.3)",
+      "file_type": "concept",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "单题得分=关键词匹配分×0.4+完整度分×0.3+AI质量分×0.3，AI降级时取关键词匹配分",
+        "rationale": "混合评分策略兼顾确定性与智能性，关键词匹配做兜底校准"
+      }
+    },
+    {
+      "id": "concept_degradation_strategy",
+      "label": "降级策略体系",
+      "file_type": "concept",
+      "source_file": "立项规划与功能清单.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "DeepSeek超时->内存题库兜底；TTS不可用->仅文本；向量索引未就绪->跳过RAG",
+        "rationale": "零预算下外部服务不稳定时的业务连续性保障"
+      }
+    },
+    {
+      "id": "concept_faiss_in_process",
+      "label": "FAISS进程内向量索引",
+      "file_type": "concept",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "纯Python字符2-gram哈希向量(256维)+FAISS IndexFlatIP内积索引，零外部模型依赖",
+        "rationale": "零预算约束下DeepSeek不提供embedding API，sentence-transformers超磁盘限制"
+      }
+    },
+    {
+      "id": "concept_monorepo_architecture",
+      "label": "pnpm Monorepo架构",
+      "file_type": "concept",
+      "source_file": "pnpm-workspace.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "apps/*下的web/admin/api/wechat作为子包，统一依赖管理",
+        "rationale": "多端项目共享类型定义和工具链，简化CI/CD"
+      }
+    },
+    {
+      "id": "concept_zero_budget",
+      "label": "零预算硬约束",
+      "file_type": "concept",
+      "source_file": "立项规划与功能清单.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "禁止引入任何付费第三方服务，全部使用免费层(Render+Supabase+Edge TTS)",
+        "rationale": "学生教学实践项目，禁止用于生产或商业环境"
+      }
+    },
+    {
+      "id": "concept_mvp_7_items",
+      "label": "MVP 7项闭环",
+      "file_type": "concept",
+      "source_file": "立项规划与功能清单.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "账号登录、简历录入、预置岗位、预置题库、面试交互、基础评分、面试记录保存",
+        "rationale": "最小可行闭环原则(宪法原则7)，每项均可端到端演示"
+      }
+    },
+    {
+      "id": "concept_admin_isolation",
+      "label": "运营后台隔离设计",
+      "file_type": "concept",
+      "source_file": "运维管理后台-项目交接文档.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "后台接口统一/api/admin/前缀，独立鉴权中间件，JWT token_type区分，固定账号不存users表",
+        "rationale": "安全隔离，普通用户Token无法访问后台接口"
+      }
+    },
+    {
+      "id": "entity_deepseek_service",
+      "label": "DeepSeekService (AI服务封装)",
+      "file_type": "code",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "DeepSeek API封装服务，含熔断器、generate_question/generate_follow_up/evaluate_answer/generate_feedback方法",
+        "file_path": "apps/api/app/services/ai_service.py"
+      }
+    },
+    {
+      "id": "entity_vector_service",
+      "label": "VectorService (FAISS向量检索)",
+      "file_type": "code",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "FAISS进程内向量索引服务，2-gram哈希256维向量，asyncio.Lock并发安全",
+        "file_path": "apps/api/app/services/vector_service.py"
+      }
+    },
+    {
+      "id": "entity_scoring_service",
+      "label": "ScoringService (评分服务)",
+      "file_type": "code",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "评分服务，实现关键词匹配+完整度+AI质量分的三维评分公式",
+        "file_path": "apps/api/app/services/scoring_service.py"
+      }
+    },
+    {
+      "id": "entity_interview_service",
+      "label": "InterviewService (面试引擎)",
+      "file_type": "code",
+      "source_file": "docs/task7-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "面试引擎核心编排，管理会话生命周期、抽题策略、追问逻辑、终止条件",
+        "file_path": "apps/api/app/services/interview_service.py"
+      }
+    },
+    {
+      "id": "entity_tts_service",
+      "label": "TTSService (语音合成服务)",
+      "file_type": "code",
+      "source_file": "docs/task8-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "Edge TTS封装服务，SHA256文件名缓存，降级返回空字符串",
+        "file_path": "apps/api/app/services/tts_service.py"
+      }
+    },
+    {
+      "id": "entity_question_bank_cache",
+      "label": "QuestionBankCache (内存题库缓存)",
+      "file_type": "code",
+      "source_file": "docs/task56-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "应用启动时全量加载题库到内存，DeepSeek不可用时随机抽题兜底",
+        "file_path": "apps/api/app/services/content_service.py",
+        "data_structure": "dict[position_id, list[Question]]"
+      }
+    },
+    {
+      "id": "entity_seed_data",
+      "label": "种子数据(12岗位124题)",
+      "file_type": "code",
+      "source_file": "docs/task56-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "12个岗位(5分类)×8-11道题=124道题，含行为题4+场景题2+压力题2+技术题2-3",
+        "file_path": "apps/api/scripts/seed_data.py"
+      }
+    },
+    {
+      "id": "entity_auth_response_schema",
+      "label": "AuthResponse (认证响应Schema)",
+      "file_type": "code",
+      "source_file": "docs/openapi.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "认证响应包含access_token、token_type、user三个字段",
+        "fields": ["access_token", "token_type", "user"]
+      }
+    },
+    {
+      "id": "entity_error_code_system",
+      "label": "统一错误码体系(6类23码)",
+      "file_type": "concept",
+      "source_file": "docs/openapi.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "PARAM_001-004/AUTH_001-006/NOT_FOUND_001-004/BUSINESS_001-004/RATE_LIMIT_001/SERVER_001-003",
+        "rationale": "统一错误码便于前端错误处理和用户提示"
+      }
+    },
+    {
+      "id": "entity_render_deployment",
+      "label": "Render免费层部署",
+      "file_type": "concept",
+      "source_file": "render.yaml",
+      "source_location": "file",
+      "attributes": {
+        "description": "Docker运行时，免费层托管后端API，配合Supabase免费500MB PostgreSQL",
+        "env_vars": ["DATABASE_URL", "SECRET_KEY", "DEEPSEEK_API_KEY", "WX_APPID", "WX_SECRET"]
+      }
+    },
+    {
+      "id": "entity_supabase",
+      "label": "Supabase (免费PostgreSQL)",
+      "file_type": "concept",
+      "source_file": "立项规划与功能清单.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "免费500MB PostgreSQL，强制TLS传输层加密",
+        "rationale": "零预算下的数据库方案"
+      }
+    },
+    {
+      "id": "entity_edge_tts",
+      "label": "Edge TTS (Microsoft神经语音)",
+      "file_type": "concept",
+      "source_file": "docs/task8-delivery.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "免费TTS方案，支持中文，质量高，需联网。默认音色zh-CN-XiaoxiaoNeural",
+        "rationale": "零预算约束下唯一可行的高质量TTS方案"
+      }
+    },
+    {
+      "id": "entity_bcrypt_security",
+      "label": "bcrypt密码哈希(salt rounds=12)",
+      "file_type": "concept",
+      "source_file": "工作交接提示词-后端开发启动.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "密码使用bcrypt异步哈希存储，CPU密集型任务用asyncio.to_thread丢线程池",
+        "rationale": "不存明文密码，防止数据库泄露时密码暴露"
+      }
+    },
+    {
+      "id": "entity_jwt_sliding_renewal",
+      "label": "JWT滑动窗口续期",
+      "file_type": "concept",
+      "source_file": "工作交接提示词-后端开发启动.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "Token有效期7天，剩余<3天自动在X-New-Token响应头返回新Token",
+        "rationale": "无状态认证下保持用户会话连续性"
+      }
+    },
+    {
+      "id": "entity_wechat_miniprogram",
+      "label": "微信小程序(原生开发)",
+      "file_type": "concept",
+      "source_file": "docs/wechat-miniprogram-design-doc.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "移动端入口，原生开发(不用Taro)，微信授权登录，录音音量回调驱动头像动效",
+        "status": "暂缓(宪法明确二期不包含)"
+      }
+    },
+    {
+      "id": "entity_admin_backend",
+      "label": "运营管理后台(React独立应用)",
+      "file_type": "concept",
+      "source_file": "运维管理后台-项目交接文档.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "独立React应用(apps/admin)，6模块：登录/数据看板/用户管理/内容管理/题库管理/面试记录",
+        "estimated_effort": "约13.5天"
+      }
+    },
+    {
+      "id": "entity_full_duplex_interrupt",
+      "label": "全双工打断机制",
+      "file_type": "concept",
+      "source_file": "数字人参考.md",
+      "source_location": "file",
+      "attributes": {
+        "description": "用户说话时自动停止TTS播放，VAD检测语音活动->清空TTS队列->切换listening状态",
+        "rationale": "模拟真实面试中面试官倾听考生插话的自然交互"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "doc_openapi_yaml",
+      "target": "concept_openapi_contract",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "openapi.yaml定义了契约优先原则的具体实施规范"}
+    },
+    {
+      "source": "doc_project_planning",
+      "target": "concept_zero_budget",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "立项规划明确零预算硬约束"}
+    },
+    {
+      "source": "doc_project_planning",
+      "target": "concept_mvp_7_items",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "立项规划定义MVP 7项闭环范围"}
+    },
+    {
+      "source": "doc_project_planning",
+      "target": "concept_degradation_strategy",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "立项规划定义降级策略清单"}
+    },
+    {
+      "source": "doc_digital_human_ref",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "数字人参考文档定义伪2D方案的技术细节"}
+    },
+    {
+      "source": "doc_digital_human_ref",
+      "target": "concept_five_state_machine",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "数字人参考文档定义5态状态机及转换规则"}
+    },
+    {
+      "source": "doc_digital_human_ref",
+      "target": "entity_full_duplex_interrupt",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "数字人参考文档定义全双工打断机制"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "entity_deepseek_service",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述DeepSeekService实现细节"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "entity_vector_service",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述VectorService实现细节"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "entity_scoring_service",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述ScoringService实现细节"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "entity_interview_service",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述InterviewService实现细节"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "concept_circuit_breaker",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述熔断器模式实现"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "concept_scoring_formula",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述评分公式实现"}
+    },
+    {
+      "source": "doc_task7_delivery",
+      "target": "concept_faiss_in_process",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task7交付文档描述FAISS进程内索引方案"}
+    },
+    {
+      "source": "doc_task8_delivery",
+      "target": "entity_tts_service",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task8交付文档描述TTSService实现细节"}
+    },
+    {
+      "source": "doc_task8_delivery",
+      "target": "entity_edge_tts",
+      "relation": "USES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "TTS服务使用Edge TTS作为主选方案"}
+    },
+    {
+      "source": "doc_task56_delivery",
+      "target": "entity_question_bank_cache",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task56交付文档描述内存题库缓存机制"}
+    },
+    {
+      "source": "doc_task56_delivery",
+      "target": "entity_seed_data",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Task56交付文档描述种子数据脚本"}
+    },
+    {
+      "source": "entity_deepseek_service",
+      "target": "concept_circuit_breaker",
+      "relation": "USES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "DeepSeekService内置熔断器处理连续失败"}
+    },
+    {
+      "source": "entity_interview_service",
+      "target": "entity_deepseek_service",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "面试引擎调用DeepSeekService生成问题和评分"}
+    },
+    {
+      "source": "entity_interview_service",
+      "target": "entity_vector_service",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "面试引擎调用VectorService检索简历上下文"}
+    },
+    {
+      "source": "entity_interview_service",
+      "target": "entity_scoring_service",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "面试引擎调用ScoringService计算评分"}
+    },
+    {
+      "source": "entity_interview_service",
+      "target": "entity_question_bank_cache",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "DeepSeek降级时从内存题库随机抽题"}
+    },
+    {
+      "source": "entity_interview_service",
+      "target": "entity_tts_service",
+      "relation": "DEPENDS_ON",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "面试引擎调用TTSService生成语音"}
+    },
+    {
+      "source": "entity_tts_service",
+      "target": "concept_degradation_strategy",
+      "relation": "IMPLEMENTS",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "TTS不可用时返回空audio_url，仅显示文字"}
+    },
+    {
+      "source": "entity_deepseek_service",
+      "target": "concept_degradation_strategy",
+      "relation": "IMPLEMENTS",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "DeepSeek超时时降级到内存题库兜底"}
+    },
+    {
+      "source": "doc_handoff_prompt",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "交接文档引用伪2D数字人方案作为设计约束"}
+    },
+    {
+      "source": "doc_handoff_prompt",
+      "target": "concept_five_state_machine",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "交接文档引用5态状态机作为面试舱重构核心"}
+    },
+    {
+      "source": "doc_project_handoff",
+      "target": "doc_task7_delivery",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "项目交接文档引用Task7交付记录"}
+    },
+    {
+      "source": "doc_project_handoff",
+      "target": "doc_task8_delivery",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "项目交接文档引用Task8交付记录"}
+    },
+    {
+      "source": "doc_openapi_yaml",
+      "target": "entity_error_code_system",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "openapi.yaml定义统一错误码体系"}
+    },
+    {
+      "source": "doc_openapi_yaml",
+      "target": "entity_auth_response_schema",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "openapi.yaml定义AuthResponse Schema"}
+    },
+    {
+      "source": "file_pnpm_workspace",
+      "target": "concept_monorepo_architecture",
+      "relation": "CONFIGURES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "pnpm-workspace.yaml配置Monorepo子包"}
+    },
+    {
+      "source": "file_render_yaml",
+      "target": "entity_render_deployment",
+      "relation": "CONFIGURES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "render.yaml配置Render平台部署参数"}
+    },
+    {
+      "source": "entity_render_deployment",
+      "target": "entity_supabase",
+      "relation": "DEPENDS_ON",
+      "confidence": "INFERRED",
+      "attributes": {"description": "Render部署依赖Supabase提供PostgreSQL"}
+    },
+    {
+      "source": "doc_handoff_backend",
+      "target": "entity_bcrypt_security",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "后端交接文档描述bcrypt密码安全方案"}
+    },
+    {
+      "source": "doc_handoff_backend",
+      "target": "entity_jwt_sliding_renewal",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "后端交接文档描述JWT滑动窗口续期策略"}
+    },
+    {
+      "source": "doc_wechat_miniprogram_design",
+      "target": "entity_wechat_miniprogram",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "微信小程序设计文档描述小程序功能和技术方案"}
+    },
+    {
+      "source": "doc_wechat_miniprogram_design",
+      "target": "concept_five_state_machine",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "小程序设计文档引用5态状态机"}
+    },
+    {
+      "source": "doc_admin_handoff",
+      "target": "entity_admin_backend",
+      "relation": "DESCRIBES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "运营后台交接文档描述后台功能模块和技术方案"}
+    },
+    {
+      "source": "doc_admin_handoff",
+      "target": "concept_admin_isolation",
+      "relation": "DEFINES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "运营后台交接文档定义隔离设计方案"}
+    },
+    {
+      "source": "doc_startup_guide",
+      "target": "doc_project_handoff",
+      "relation": "REFERENCES",
+      "confidence": "INFERRED",
+      "attributes": {"description": "启动指南与项目交接文档互补，共同指导开发环境搭建"}
+    },
+    {
+      "source": "doc_original_requirements",
+      "target": "doc_project_planning",
+      "relation": "DERIVED_FROM",
+      "confidence": "INFERRED",
+      "attributes": {"description": "立项规划从原始需求衍生而来"}
+    },
+    {
+      "source": "doc_frontend_debug1",
+      "target": "entity_deepseek_service",
+      "relation": "TESTS",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "前端调试文档包含DeepSeek端到端验证方案"}
+    },
+    {
+      "source": "doc_frontend_debug1",
+      "target": "entity_tts_service",
+      "relation": "TESTS",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "前端调试文档包含TTS端到端验证方案"}
+    },
+    {
+      "source": "doc_frontend_debug2",
+      "target": "entity_wechat_miniprogram",
+      "relation": "REFERENCES",
+      "confidence": "INFERRED",
+      "attributes": {"description": "前端调试文档中的测试策略可应用于小程序端"}
+    },
+    {
+      "source": "doc_unfinished_frontend_report",
+      "target": "entity_admin_backend",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "前端任务扫描报告识别运维后台为待启动任务"}
+    },
+    {
+      "source": "doc_unfinished_frontend_report",
+      "target": "entity_wechat_miniprogram",
+      "relation": "REFERENCES",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "前端任务扫描报告识别小程序端为待启动任务"}
+    },
+    {
+      "source": "doc_handoff_general",
+      "target": "doc_handoff_backend",
+      "relation": "DERIVED_FROM",
+      "confidence": "INFERRED",
+      "attributes": {"description": "后端启动版交接从通用交接文档衍生"}
+    },
+    {
+      "source": "concept_pseudo_2d_digital_human",
+      "target": "concept_zero_budget",
+      "relation": "CONSTRAINED_BY",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "伪2D方案是零预算约束下的技术选型结果"}
+    },
+    {
+      "source": "concept_faiss_in_process",
+      "target": "concept_zero_budget",
+      "relation": "CONSTRAINED_BY",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "FAISS进程内索引是零预算约束下替代Milvus的方案"}
+    },
+    {
+      "source": "entity_edge_tts",
+      "target": "concept_zero_budget",
+      "relation": "CONSTRAINED_BY",
+      "confidence": "EXTRACTED",
+      "attributes": {"description": "Edge TTS是零预算约束下唯一可行的TTS方案"}
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.github\workflows\ci.yml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\AI 面试官形象与状态展示设计\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\AI 面试官形象与状态展示设计\技术栈.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\AI 面试官形象与状态展示设计\架构设计.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\AI 面试官形象与状态展示设计\概述.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\AI 面试官形象与状态展示设计\编码规范.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\技术栈.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\架构设计.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\概述.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\特殊配置与命令.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\编码规范.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\项目文档与交付记录\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\项目文档与交付记录\架构设计.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\AI 模拟面试与职业规划系统\项目文档与交付记录\概述.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\_index.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\dependency_management.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\全栈统一错误处理与异常传播机制\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\全栈统一错误处理与异常传播机制\error_handling.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\后端日志系统：基于 Python logging 的标准输出与中间件集成\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\后端日志系统：基于 Python logging 的标准输出与中间件集成\logging_system.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\多端分层配置与运行时环境管理\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\多端分层配置与运行时环境管理\configuration_system.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\多端前端样式系统与视觉规范\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\多端前端样式系统与视觉规范\frontend_style.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\构建系统与部署流水线\_module.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\knowledge\zh\构建系统与部署流水线\build_system.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\AI服务集成.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\前端开发\前端开发.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\功能模块\功能模块.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\后端开发\后端开发.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\快速开始.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\数据库设计\数据库设计.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\系统架构\系统架构.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.qoder\repowiki\zh\content\项目概述.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\rules\constitution.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\rules\绘图规则.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\Task14.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\Task17.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\Task18.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-init\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-init\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-init\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\07-api-dev-guidelines.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\08-testing-deployment.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\CHECKLIST.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\01-content-management.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\02-question-bank.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\03-interview-records.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\04-charts.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\05-system-settings.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\admin-p1\modules\06-admin-profile.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\agents-doc-systematic-improvement\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\agents-doc-systematic-improvement\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\agents-doc-systematic-improvement\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\comprehensive-repair-plan.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\init-project-planning\backend-design.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\init-project-planning\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\init-project-planning\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\init-project-planning\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\interview-experience-optimization\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\systematic-repair-report.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task10-web-portal\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task10-web-portal\design-system.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task10-web-portal\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task10-web-portal\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task12-industry-data\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task12-industry-data\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task12-industry-data\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task15-career-assessment\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task15-career-assessment\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task15-career-assessment\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task16-career-pathway\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task16-career-pathway\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task16-career-pathway\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task17-resume-optimize\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task17-resume-optimize\repair-plan.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task17-resume-optimize\repair-report.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task17-resume-optimize\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task17-resume-optimize\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task18-tips-library\implementation-plan.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task18-tips-library\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task19-ai-assessment-report\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task19-ai-assessment-report\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\task19-ai-assessment-report\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\tech-style-refactor\design-system.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\ui-ux-complete-design-system\ai-native-ui-protocol.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\ui-ux-complete-design-system\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\ui-ux-complete-design-system\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\ui-ux-complete-design-system\tasks-next.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\ui-ux-complete-design-system\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\work-handoff-phase2\checklist.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\work-handoff-phase2\spec.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\.trae\specs\work-handoff-phase2\tasks.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\7-1项目进度.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\AGENTS.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\AI面试逻辑分析报告.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\MVP残留代码全量修复文档.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\MVP残留修复文档-后端与管理后台.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\PRODUCT.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\Task1-8任务完成汇报.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\Task7-AI面试核心引擎开发指引.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\Task8-伪2D数字人TTS集成开发指引.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\WORK_HANDOFF.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\ai-interviewer-design\pages\interviewer.html
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\admin\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\admin\index.html
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\index.html
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\playwright-report\index.html
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\auth\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\history\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\interview\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\positions\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\resume\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\components\ui\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\hooks\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\src\layouts\README.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docker-compose.yml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\Task1-8任务完成汇报.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\Web端应用使用说明文档.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\changelog-2026-06-29-catch-branch-fix.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\handoff-prompt.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\openapi.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\project-handoff.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\task56-delivery.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\task7-delivery.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\task8-delivery.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\unfinished-frontend-tasks-report.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\wechat-miniprogram-design-doc.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\前端web功能调试1.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\前端web调试2.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\docs\微信小程序设计开发文档.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\pnpm-workspace.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\render.yaml
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\原本需求.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\工作交接提示词-后端开发启动.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\工作交接提示词.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\数字人参考.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\程序启动指南.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\立项规划与功能清单.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\运维管理后台-项目交接文档.md
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\ai-interviewer-design\assets\interviewer-avatar.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\ended.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\ended.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\idle.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\idle.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\interviewer.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\interviewer.webp
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\listening.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\listening.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\speaking.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\speaking.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\thinking.jpg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\avatar\thinking.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\favicon.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\public\icons.svg
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\01-login.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\02-register.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\03-positions.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\04-resume.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\05-history.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\06-interview.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\07-404.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-01-login.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-02-login-filled.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-03-positions.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-04-resume.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-05-history.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\web\screenshots\real-06-interview.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\home-active.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\home.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\interview-active.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\interview.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\profile-active.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\profile.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\record-active.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\apps\wechat\assets\icons\record.png
+D:\IDEA专业版\项目\AI模拟面试官与职业规划系统\面试官原型\AI面试官原型.webp

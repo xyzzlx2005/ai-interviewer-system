@@ -290,8 +290,7 @@ def test_pdf_parser_with_tables():
     from pypdf import PdfWriter
 
     writer = PdfWriter()
-    page = writer.add_blank_page(width=612, height=792)
-    from pypdf.generic import ContentStream, NameObject, TextStringObject, NumberObject, ArrayObject, DictionaryObject
+    writer.add_blank_page(width=612, height=792)
 
     writer.add_blank_page(width=612, height=792)
 

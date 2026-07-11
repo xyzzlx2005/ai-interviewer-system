@@ -1,0 +1,4831 @@
+{
+  "nodes": [
+    {
+      "id": "trae_specs_admin_p1_readme_system_design",
+      "label": "运营管理后台系统设计开发文档",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "架构师 Agent",
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_01_content_management",
+      "label": "内容管理模块详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_02_question_bank",
+      "label": "题库管理模块详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_03_interview_records",
+      "label": "面试记录管理模块详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_04_charts",
+      "label": "图表组件模块详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_05_system_settings",
+      "label": "系统设置模块详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_modules_06_admin_profile",
+      "label": "管理员个人中心详细设计",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "label": "API接口规范与开发规范",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_08_testing_deployment",
+      "label": "测试策略与部署方案",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_admin_p1_checklist",
+      "label": "运营管理后台开发验收清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\CHECKLIST.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "admin_content_module",
+      "label": "内容管理模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P1优先级，支持文章CRUD、分类标签管理、状态机(draft/published)，依赖admin-auth和admin-logs模块"
+    },
+    {
+      "id": "admin_question_bank_module",
+      "label": "题库管理模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P1优先级，支持多题型(essay/single_choice/multiple_choice等)、批量导入、分类体系，与岗位表正交"
+    },
+    {
+      "id": "admin_interview_records_module",
+      "label": "面试记录管理模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P1优先级，支持面试会话全局查看、多维度筛选、报告查看、CSV导出"
+    },
+    {
+      "id": "admin_charts_module",
+      "label": "图表组件模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P1优先级，基于ECharts 6.x封装，统一技术栈与用户门户一致，支持折线图/柱状图/饼图/雷达图/数据卡片"
+    },
+    {
+      "id": "admin_system_settings_module",
+      "label": "系统设置模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P2优先级，采用Key-Value存储结构，支持基本设置/面试设置/通知设置/安全设置，所有变更记录操作日志"
+    },
+    {
+      "id": "admin_profile_module",
+      "label": "管理员个人中心模块",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P2优先级，提供个人信息管理、密码修改、操作记录查看、偏好设置，偏好存储于localStorage"
+    },
+    {
+      "id": "api_admin_prefix",
+      "label": "后台API前缀规范",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "所有后台接口统一使用/api/admin/前缀，与用户端/api/完全隔离，kebab-case命名，复数名词资源"
+    },
+    {
+      "id": "unified_response_format",
+      "label": "统一响应格式",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "成功响应包含code/message/data/timestamp，分页列表包含items/total/page/page_size/total_pages"
+    },
+    {
+      "id": "error_code_system",
+      "label": "错误码体系",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "6类错误码前缀(成功0/参数400xx/认证401xx/权限403xx/资源404xx/业务409xx/服务端500xx/外部503xx)，统一使用error_code字段"
+    },
+    {
+      "id": "jwt_sliding_renewal",
+      "label": "JWT滑动续期策略",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Token有效期7天，剩余有效期<3天时自动续期，续期后新Token通过X-New-Token响应头返回"
+    },
+    {
+      "id": "test_pyramid",
+      "label": "测试分层策略",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "E2E测试(10%)+集成测试(20%)+单元测试(70%)，后端使用pytest+pytest-cov，前端使用Vitest+@testing-library/react，覆盖率目标≥80%"
+    },
+    {
+      "id": "deployment_architecture",
+      "label": "部署架构",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "Render免费层部署，Uvicorn+Gunicorn作为ASGI服务器，Supabase PostgreSQL免费500MB，零预算约束"
+    },
+    {
+      "id": "trae_specs_agents_doc_systematic_improvement_spec",
+      "label": "AGENTS.md文档系统性改进Spec",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_agents_doc_systematic_improvement_tasks",
+      "label": "AGENTS.md改进任务清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_agents_doc_systematic_improvement_checklist",
+      "label": "AGENTS.md改进验收清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "verifiable_deliverables",
+      "label": "可验证交付原则",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "产出物标准必须包含具体数值/工具命令/文件路径，禁止使用模糊词汇如'符合性能指标''合规''良好'"
+    },
+    {
+      "id": "api_contract_priority",
+      "label": "API契约优先原则",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "docs/openapi.yaml是前后端交互唯一事实来源，校验工具升级为@redocly/cli lint，公开端点必须显式声明security:[]，每个端点至少定义400+500/503两种错误响应"
+    },
+    {
+      "id": "documentation_synchronization",
+      "label": "文档同步检查流程",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "三级判定链：代码变更影响API→同步openapi.yaml，影响数据模型→同步立项规划.md，影响功能行为→同步spec.md"
+    },
+    {
+      "id": "trae_specs_comprehensive_repair_plan",
+      "label": "全面问题修复方案",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\comprehensive-repair-plan.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "issue_priority_classification",
+      "label": "问题优先级分类",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\comprehensive-repair-plan.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P0阻断(核心功能不可用立即修复)、P1严重(明显缺陷24小时内)、P2一般(用户体验本迭代内)、P3优化(可维护性后续迭代)"
+    },
+    {
+      "id": "trae_specs_init_project_planning_backend_design",
+      "label": "后端技术设计方案",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "后端开发 Agent",
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_init_project_planning_spec",
+      "label": "核心面试训练MVP Spec",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_init_project_planning_tasks",
+      "label": "MVP开发任务清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\tasks.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_init_project_planning_checklist",
+      "label": "MVP验收清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "fastapi_monolithic_architecture",
+      "label": "FastAPI单体架构",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "FastAPI单体应用+路由模块划分(auth/content/interview/career/resume/tts 6个Router)，不拆微服务，零预算约束禁止Redis/Milvus/OSS等外部依赖"
+    },
+    {
+      "id": "zero_budget_constraint",
+      "label": "零预算硬约束",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "禁止任何付费第三方服务，Render+Supabase免费层部署，不使用Redis/Milvus/OSS/短信/邮件服务，进程内缓存+FAISS进程内索引+本地存储"
+    },
+    {
+      "id": "contract_first_principle",
+      "label": "契约优先原则",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "docs/openapi.yaml是前后端交互唯一事实来源，后端实现必须与契约一一对应，与backend-design.md冲突时以openapi.yaml为准"
+    },
+    {
+      "id": "mvp_seven_core_functions",
+      "label": "MVP七项核心功能",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "账号登录、简历手动录入、预置岗位库、预置面试题库、AI模拟面试交互、基础评分与反馈、面试记录保存与回放，每项可端到端演示"
+    },
+    {
+      "id": "trae_specs_interview_experience_optimization_spec",
+      "label": "面试体验优化改进方案",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "interview_state_indicator_issue",
+      "label": "状态指示器持续显示问题",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "用户提交回答后状态栏停留在thinking态，根因是后端串行调用3个DeepSeek链路无超时保护，前端axios默认无限等待"
+    },
+    {
+      "id": "asr_mock_mode_issue",
+      "label": "ASR服务Mock模式问题",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "后端ASR服务为Mock模式固定返回confidence=0.0，前端判定confidence<0.5为识别失败，导致麦克风功能永远识别失败"
+    },
+    {
+      "id": "digital_human_autoplay_issue",
+      "label": "数字人不主动读题问题",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "浏览器autoplay policy要求首次播放由用户手势触发，DigitalHuman检测到autoplay拦截显示点击播放按钮，用户期望进入面试舱即自动听到读题"
+    },
+    {
+      "id": "trae_specs_systematic_repair_report",
+      "label": "项目问题系统性修复报告",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "test_framework_fix",
+      "label": "测试框架修复",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P0-01修复InterviewResult测试缺少MemoryRouter包裹导致22个用例全部失败，创建test-utils.tsx提供renderWithRouter工具函数"
+    },
+    {
+      "id": "async_processing_fix",
+      "label": "异步处理修复",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "P1-01修复简历解析同步执行阻塞FastAPI事件循环，改为异步非阻塞处理，符合宪法CPU密集任务必须线程化要求"
+    },
+    {
+      "id": "trae_specs_task10_web_portal_checklist",
+      "label": "Task10用户门户Web端验收清单",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\checklist.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "trae_specs_task10_web_portal_design_system",
+      "label": "Task10用户门户UI/UX设计规范",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": "UI/UX Agent",
+      "contributor": null
+    },
+    {
+      "id": "wcag_2_1_compliance",
+      "label": "WCAG 2.1合规性",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "AA标准要求正常文本对比度≥4.5:1，大文本/UI组件≥3:1，destructive色#ef4444与白色前景对比度仅3.56:1不满足正常文本要求，需使用text-destructive-deep(#dc2626)替代"
+    },
+    {
+      "id": "shadcn_ui_constraint",
+      "label": "shadcn/ui组件库约束",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "rationale": "仅使用shadcn/ui(Radix UI + Tailwind CSS)，不引入Ant Design/MUI等，表单用FieldGroup+Field包裹，相等尺寸用size-*而非w-*h-*，使用语义色而非原始色"
+    },
+    {
+      "id": "task_10_web_portal",
+      "label": "Task 10: 用户门户 Web 端",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "priority": "P0",
+        "status": "completed",
+        "phase": "MVP",
+        "tech_stack": [
+          "React 18",
+          "TypeScript",
+          "Vite",
+          "shadcn/ui",
+          "Tailwind CSS"
+        ],
+        "pages_count": 5,
+        "e2e_tests": "34/34 passed"
+      }
+    },
+    {
+      "id": "req_project_skeleton_routing",
+      "label": "项目骨架与路由系统",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "基于 React 18 + TypeScript + Vite 的项目骨架，包含完整的路由系统和全局布局",
+        "scenarios": [
+          "用户访问首页未登录",
+          "用户访问首页已登录"
+        ]
+      }
+    },
+    {
+      "id": "req_username_password_auth",
+      "label": "用户名密码注册登录",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "用户名+密码注册和登录功能，JWT Token 自动续期",
+        "scenarios": [
+          "用户注册成功",
+          "用户名已存在",
+          "用户登录成功",
+          "登录失败",
+          "JWT Token 自动续期"
+        ]
+      }
+    },
+    {
+      "id": "req_resume_manual_entry",
+      "label": "简历手动录入",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "三个多行文本框（教育背景、项目经历、技能特长），upsert 语义",
+        "scenarios": [
+          "首次录入简历",
+          "提交简历成功",
+          "更新已有简历",
+          "必填字段为空"
+        ]
+      }
+    },
+    {
+      "id": "req_position_selection",
+      "label": "岗位选择与面试创建",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "岗位列表浏览、分类筛选、创建面试会话",
+        "scenarios": [
+          "浏览岗位列表",
+          "按分类筛选岗位",
+          "创建面试会话"
+        ]
+      }
+    },
+    {
+      "id": "req_mock_interview_interaction",
+      "label": "模拟面试交互",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "题目展示、文字回答、数字人动画、评分反馈",
+        "scenarios": [
+          "展示第一道题目",
+          "提交回答并获取下一题",
+          "DeepSeek 降级",
+          "用户主动结束面试",
+          "题目用完自动结束"
+        ]
+      }
+    },
+    {
+      "id": "component_digital_human",
+      "label": "DigitalHuman 数字人组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task10-web-portal/spec.md",
+      "attributes": {
+        "description": "AnalyserNode 频谱驱动唇部缩放动画，5 状态切换",
+        "tech": [
+          "Web Audio API",
+          "AnalyserNode",
+          "SVG"
+        ]
+      }
+    },
+    {
+      "id": "task_12_industry_data",
+      "label": "Task 12: 行业数据与趋势洞察系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "2 周",
+        "api_endpoints_count": 8
+      }
+    },
+    {
+      "id": "req_salary_trend_viz",
+      "label": "行业薪资数据可视化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "展示主要行业/岗位的历年薪资变化趋势（折线图），支持多维度筛选",
+        "dimensions": [
+          "城市",
+          "工作经验",
+          "学历"
+        ],
+        "percentiles": [
+          "25分位",
+          "50分位",
+          "75分位",
+          "90分位"
+        ]
+      }
+    },
+    {
+      "id": "req_demand_trend",
+      "label": "行业需求量与就业趋势",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "各行业岗位需求量变化、人才供需比、热门岗位排行 TOP 10"
+      }
+    },
+    {
+      "id": "req_skill_ranking",
+      "label": "技能需求热度排行",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "技术技能热度 TOP 20、软技能需求占比、技能趋势变化"
+      }
+    },
+    {
+      "id": "req_ai_industry_analysis",
+      "label": "AI 行业发展趋势分析",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "DeepSeek 动态生成行业发展趋势分析文本，缓存 24 小时",
+        "sections": [
+          "行业现状",
+          "驱动因素",
+          "未来展望",
+          "风险提示"
+        ]
+      }
+    },
+    {
+      "id": "req_position_compare",
+      "label": "岗位对比与推荐",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "2-3 个岗位多维度对比，个性化岗位推荐，与职业路径图联动"
+      }
+    },
+    {
+      "id": "service_industry_data",
+      "label": "IndustryDataService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业数据查询、缓存管理、对比计算",
+        "cache_ttl": "1 小时"
+      }
+    },
+    {
+      "id": "service_industry_ai",
+      "label": "IndustryAIService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "AI 行业分析生成、缓存管理",
+        "cache_ttl": "24 小时",
+        "retry_count": 3
+      }
+    },
+    {
+      "id": "api_industry_overview",
+      "label": "GET /api/industry/overview",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/overview",
+        "auth": "可选",
+        "description": "获取行业概览数据（薪资+需求+技能）"
+      }
+    },
+    {
+      "id": "api_industry_salary_trend",
+      "label": "GET /api/industry/salary-trend",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/salary-trend",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "api_industry_analysis",
+      "label": "GET /api/industry/{id}/analysis",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/{id}/analysis",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "api_industry_compare",
+      "label": "GET /api/industry/compare",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/industry/compare",
+        "auth": "可选"
+      }
+    },
+    {
+      "id": "table_industry_salary_data",
+      "label": "industry_salary_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业薪资数据表"
+      }
+    },
+    {
+      "id": "table_industry_demand_data",
+      "label": "industry_demand_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "行业需求数据表"
+      }
+    },
+    {
+      "id": "table_skill_ranking_data",
+      "label": "skill_ranking_data",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "技能热度排行数据表"
+      }
+    },
+    {
+      "id": "table_industry_analysis_cache",
+      "label": "industry_analysis_cache",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task12-industry-data/spec.md",
+      "attributes": {
+        "description": "AI 行业分析缓存表"
+      }
+    },
+    {
+      "id": "task_15_career_assessment",
+      "label": "Task 15: 职业测评系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "assessments": [
+          "霍兰德 60 题",
+          "MBTI 93 题"
+        ]
+      }
+    },
+    {
+      "id": "req_holland_assessment",
+      "label": "霍兰德职业兴趣测评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "标准 60 题量表，5 级李克特量表，6 维度（RIASEC）",
+        "question_count": 60,
+        "dimensions": [
+          "R 现实型",
+          "I 研究型",
+          "A 艺术型",
+          "S 社会型",
+          "E 企业型",
+          "C 常规型"
+        ],
+        "output": "3 字母霍兰德代码"
+      }
+    },
+    {
+      "id": "req_mbti_assessment",
+      "label": "MBTI 性格类型测评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "标准 93 题量表，4 维度迫选格式，16 种类型",
+        "question_count": 93,
+        "dimensions": [
+          "E/I",
+          "S/N",
+          "T/F",
+          "J/P"
+        ],
+        "output": "4 字母 MBTI 代码"
+      }
+    },
+    {
+      "id": "req_assessment_ai_report",
+      "label": "AI 个性化分析报告",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "基于测评结果 + 用户简历画像生成 300-500 字分析",
+        "report_modes": [
+          "仅霍兰德",
+          "仅 MBTI",
+          "综合报告"
+        ]
+      }
+    },
+    {
+      "id": "req_assessment_progress_save",
+      "label": "答题体验设计（进度保存）",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "逐题作答、进度条、上一题/下一题、中途退出保存"
+      }
+    },
+    {
+      "id": "service_assessment",
+      "label": "AssessmentService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "测评记录管理、进度保存、结果查询"
+      }
+    },
+    {
+      "id": "component_question_player",
+      "label": "QuestionPlayer 答题器组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "通用答题器，支持霍兰德和 MBTI 两种量表"
+      }
+    },
+    {
+      "id": "api_career_assessments_list",
+      "label": "GET /api/career/assessments",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/career/assessments",
+        "description": "获取用户测评历史列表"
+      }
+    },
+    {
+      "id": "api_career_assessments_start",
+      "label": "POST /api/career/assessments/start",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/career/assessments/start",
+        "description": "开始新测评"
+      }
+    },
+    {
+      "id": "api_career_assessments_submit",
+      "label": "POST /api/career/assessments/{id}/submit",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/career/assessments/{id}/submit",
+        "description": "提交测评并计算结果"
+      }
+    },
+    {
+      "id": "table_career_assessments",
+      "label": "career_assessments",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task15-career-assessment/spec.md",
+      "attributes": {
+        "description": "职业测评记录表",
+        "key_fields": [
+          "user_id",
+          "assessment_type",
+          "status",
+          "answers",
+          "scores",
+          "type_code"
+        ]
+      }
+    },
+    {
+      "id": "task_16_career_pathway",
+      "label": "Task 16: 职业发展路径图系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "acceptance": "S-03 职业路径图可交互"
+      }
+    },
+    {
+      "id": "req_career_pathway_3phase",
+      "label": "三阶段职业路径图",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "短期（0-6月）、中期（6-18月）、长期（18月+）三阶段发展路径",
+        "phases": [
+          "短期入门",
+          "中期进阶",
+          "长期资深"
+        ]
+      }
+    },
+    {
+      "id": "req_skill_roadmap",
+      "label": "技能树路线图",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "可视化展示目标岗位技能体系，4 层级结构",
+        "layers": [
+          "技能分类",
+          "核心技能领域",
+          "具体技能点",
+          "知识点细分"
+        ]
+      }
+    },
+    {
+      "id": "req_pathway_ai_customization",
+      "label": "AI 个性化定制路径",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "结合简历画像、面试评估、职业测评生成个性化发展建议"
+      }
+    },
+    {
+      "id": "req_svg_interactive_viz",
+      "label": "SVG 交互可视化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task16-career-pathway/spec.md",
+      "attributes": {
+        "description": "纯 SVG 实现的可交互路径图和技能树，支持缩放、点击、展开/收起",
+        "interactions": [
+          "缩放",
+          "平移",
+          "节点点击",
+          "悬停效果",
+          "阶段切换"
+        ]
+      }
+    },
+    {
+      "id": "task_17_resume_optimize",
+      "label": "Task 17: 简历优化与求职材料生成",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "priority": "P2",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "estimated_hours": "2 周"
+      }
+    },
+    {
+      "id": "req_resume_smart_optimize",
+      "label": "简历内容智能优化",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "AI 改写简历文本，STAR 法则优化，量化成果",
+        "optimize_types": [
+          "full",
+          "skills",
+          "projects"
+        ]
+      }
+    },
+    {
+      "id": "req_optimize_diff_view",
+      "label": "优化前后对比展示",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "左右分栏对比，标注修改段落和关键词，逐条接受/拒绝",
+        "improvement_types": [
+          "量化描述",
+          "结构优化",
+          "措辞改进",
+          "关键词增强"
+        ]
+      }
+    },
+    {
+      "id": "req_cover_letter_gen",
+      "label": "针对性求职信生成",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "根据目标岗位和个人简历生成定制化求职信，300-500 字",
+        "styles": [
+          "专业型",
+          "热情型",
+          "简洁型"
+        ]
+      }
+    },
+    {
+      "id": "req_self_intro_gen",
+      "label": "自我介绍稿生成",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "生成 1-3 分钟面试自我介绍文稿",
+        "durations": [
+          "1分钟",
+          "2分钟",
+          "3分钟"
+        ]
+      }
+    },
+    {
+      "id": "service_resume_optimize",
+      "label": "ResumeOptimizeService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "简历优化调度、历史管理、应用优化"
+      }
+    },
+    {
+      "id": "service_template_optimizer",
+      "label": "TemplateOptimizer",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "规则模板降级优化，纯本地逻辑"
+      }
+    },
+    {
+      "id": "table_resume_optimizations",
+      "label": "resume_optimizations",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "简历优化记录表"
+      }
+    },
+    {
+      "id": "table_cover_letter_records",
+      "label": "cover_letter_records",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task17-resume-optimize/spec.md",
+      "attributes": {
+        "description": "求职信记录表"
+      }
+    },
+    {
+      "id": "task_18_tips_library",
+      "label": "Task 18: 面试技巧库系统",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "priority": "P2",
+        "status": "in_progress",
+        "phase": "二期完整版",
+        "acceptance": "S-05 技巧库分类浏览"
+      }
+    },
+    {
+      "id": "req_tips_3level_browse",
+      "label": "3 级分类浏览",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "支持 3 级分类结构浏览",
+        "categories": [
+          "面试基础",
+          "常见问题",
+          "能力提升",
+          "专题攻略",
+          "岗位专项"
+        ]
+      }
+    },
+    {
+      "id": "req_tips_search",
+      "label": "关键词搜索",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "全文搜索，PostgreSQL tsvector + GIN 索引",
+        "response_time": "≤ 500ms"
+      }
+    },
+    {
+      "id": "req_tips_tag_filter",
+      "label": "标签筛选",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "标签筛选功能"
+      }
+    },
+    {
+      "id": "service_article",
+      "label": "ArticleService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "description": "分类树构建、文章查询、全文搜索、详情+目录提取、相关推荐、阅读计数"
+      }
+    },
+    {
+      "id": "table_article_categories",
+      "label": "article_categories",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章分类表（自关联分类树）",
+        "key_fields": [
+          "id",
+          "name",
+          "slug",
+          "parent_id",
+          "level"
+        ]
+      }
+    },
+    {
+      "id": "table_articles",
+      "label": "articles",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章主表",
+        "key_fields": [
+          "id",
+          "title",
+          "slug",
+          "content_md",
+          "category_id",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "table_article_tags",
+      "label": "article_tags",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章标签表"
+      }
+    },
+    {
+      "id": "table_article_tag_relations",
+      "label": "article_tag_relations",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/implementation-plan.md",
+      "attributes": {
+        "description": "文章-标签多对多关联表"
+      }
+    },
+    {
+      "id": "api_articles_categories",
+      "label": "GET /api/articles/categories",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/articles/categories",
+        "auth": "否"
+      }
+    },
+    {
+      "id": "api_articles_search",
+      "label": "GET /api/articles/search",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task18-tips-library/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/articles/search",
+        "auth": "否"
+      }
+    },
+    {
+      "id": "task_19_ai_assessment_report",
+      "label": "Task 19: 多维度AI评估报告",
+      "type": "task",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "priority": "P1",
+        "status": "pending",
+        "phase": "二期完整版",
+        "estimated_hours": "3 周",
+        "acceptance": "S-06 AI 评估报告维度"
+      }
+    },
+    {
+      "id": "req_5dimension_scoring",
+      "label": "五维能力评分体系",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维度评分：专业能力、逻辑思维、沟通表达、岗位匹配度、抗压能力",
+        "dimensions": [
+          "professional",
+          "logical",
+          "communication",
+          "fit",
+          "resilience"
+        ],
+        "weights": {
+          "professional": 0.3,
+          "logical": 0.2,
+          "communication": 0.2,
+          "fit": 0.2,
+          "resilience": 0.1
+        }
+      }
+    },
+    {
+      "id": "req_question_review",
+      "label": "逐题 AI 点评",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "每道面试题生成详细 AI 点评：回答亮点、不足之处、改进建议"
+      }
+    },
+    {
+      "id": "req_overall_assessment",
+      "label": "整体评估分析",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "优势分析 2-3 条、不足分析 2-3 条、总体评价 100-200 字"
+      }
+    },
+    {
+      "id": "req_improvement_tips",
+      "label": "个性化改进建议",
+      "type": "requirement",
+      "file_type": "document",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "3-5 条具体可执行改进建议，关联面试技巧库文章推荐"
+      }
+    },
+    {
+      "id": "service_report",
+      "label": "ReportService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "报告生成调度、状态管理、持久化"
+      }
+    },
+    {
+      "id": "service_scoring",
+      "label": "ScoringService",
+      "type": "service",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维度评分计算（扩展）"
+      }
+    },
+    {
+      "id": "component_radar_chart",
+      "label": "RadarChart 雷达图组件",
+      "type": "component",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "5 维雷达图 SVG 绘制"
+      }
+    },
+    {
+      "id": "api_interview_report",
+      "label": "GET /api/interview/sessions/{id}/report",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "method": "GET",
+        "path": "/api/interview/sessions/{id}/report",
+        "description": "获取面试评估报告"
+      }
+    },
+    {
+      "id": "api_interview_report_regenerate",
+      "label": "POST /api/interview/sessions/{id}/report/regenerate",
+      "type": "api_endpoint",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "method": "POST",
+        "path": "/api/interview/sessions/{id}/report/regenerate",
+        "description": "重新生成报告"
+      }
+    },
+    {
+      "id": "table_interview_reports",
+      "label": "interview_reports",
+      "type": "database_table",
+      "file_type": "code",
+      "source_file": ".trae/specs/task19-ai-assessment-report/spec.md",
+      "attributes": {
+        "description": "面试评估报告表",
+        "key_fields": [
+          "session_id",
+          "dimension_scores",
+          "total_score",
+          "strengths",
+          "weaknesses",
+          "question_reviews",
+          "improvement_tips",
+          "is_degraded",
+          "status"
+        ]
+      }
+    },
+    {
+      "id": "design_system_tech_style",
+      "label": "科技感风格重构设计方案",
+      "type": "document",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "version": "v1.0",
+        "date": "2026-07-01",
+        "scope": [
+          "apps/web",
+          "apps/admin"
+        ],
+        "style": "Cyberpunk Tech Noir + HUD Sci-Fi",
+        "total_hours": 26
+      }
+    },
+    {
+      "id": "design_color_system",
+      "label": "色彩系统",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "primary_colors": [
+          "#00E5FF",
+          "#7C4DFF",
+          "#FF4081"
+        ],
+        "background": "#0A0E1A",
+        "surface": "#121829"
+      }
+    },
+    {
+      "id": "design_typography_system",
+      "label": "字体排版系统",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "heading_font": "Space Grotesk",
+        "body_font": "DM Sans",
+        "mono_font": "JetBrains Mono"
+      }
+    },
+    {
+      "id": "design_component_library",
+      "label": "组件库设计方案",
+      "type": "concept",
+      "file_type": "document",
+      "source_file": ".trae/specs/tech-style-refactor/design-system.md",
+      "attributes": {
+        "components": [
+          "Button",
+          "Card",
+          "Input",
+          "Navbar",
+          "Tabs",
+          "Badge",
+          "Dialog",
+          "Skeleton"
+        ],
+        "style": "玻璃拟态 + 霓虹光晕 + 边框发光"
+      }
+    },
+    {
+      "id": "_github_workflows_ci_ci",
+      "label": "CI Workflow",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_github_workflows_ci_backend_lint_job",
+      "label": "Backend Lint Job",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_github_workflows_ci_frontend_lint_job",
+      "label": "Frontend Lint Job",
+      "file_type": "code",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统__module_yaml",
+      "label": "AI 模拟面试与职业规划系统 Root Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_概述",
+      "label": "AI 模拟面试与职业规划系统 Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_技术栈",
+      "label": "AI 模拟面试与职业规划系统 Tech Stack",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\技术栈.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_架构设计",
+      "label": "AI 模拟面试与职业规划系统 Architecture Design",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_编码规范",
+      "label": "AI 模拟面试与职业规划系统 Coding Standards",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\编码规范.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_模拟面试与职业规划系统_特殊配置与命令",
+      "label": "AI 模拟面试与职业规划系统 Special Config & Commands",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\特殊配置与命令.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计__module_yaml",
+      "label": "AI Interviewer Design Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_概述",
+      "label": "AI Interviewer Design Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_技术栈",
+      "label": "AI Interviewer Design Tech Stack",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\技术栈.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_架构设计",
+      "label": "AI Interviewer Design Architecture",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_面试官形象与状态展示设计_编码规范",
+      "label": "AI Interviewer Design Coding Standards",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\编码规范.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录__module_yaml",
+      "label": "Project Documentation & Delivery Records Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录_概述",
+      "label": "Project Documentation Overview",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "项目文档与交付记录_架构设计",
+      "label": "Project Documentation Architecture",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\架构设计.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "_index_yaml",
+      "label": "Knowledge Index",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+      "label": "pnpm Monorepo & Python Poetry/uv Dependency Management Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "label": "Dependency Management System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "全栈统一错误处理与异常传播机制__module_yaml",
+      "label": "Full-Stack Unified Error Handling Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "全栈统一错误处理与异常传播机制_error_handling",
+      "label": "Full-Stack Unified Error Handling Mechanism",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "后端日志系统__module_yaml",
+      "label": "Backend Logging System Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "后端日志系统_logging_system",
+      "label": "Backend Logging System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端分层配置与运行时环境管理__module_yaml",
+      "label": "Multi-Tier Configuration & Runtime Environment Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端分层配置与运行时环境管理_configuration_system",
+      "label": "Multi-Tier Configuration System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端前端样式系统与视觉规范__module_yaml",
+      "label": "Multi-Terminal Frontend Style & Visual Standards Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "多端前端样式系统与视觉规范_frontend_style",
+      "label": "Multi-Terminal Frontend Style System",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "构建系统与部署流水线__module_yaml",
+      "label": "Build System & Deployment Pipeline Module",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\_module.yaml",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "构建系统与部署流水线_build_system",
+      "label": "Build System & Deployment Pipeline",
+      "file_type": "document",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_monorepo_architecture",
+      "label": "Monorepo Architecture",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_contract_first_error_handling",
+      "label": "Contract-First Error Handling",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_pseudo_2d_digital_human",
+      "label": "Pseudo 2D Digital Human",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_layered_configuration_strategy",
+      "label": "Layered Configuration Strategy",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_shadcn_ui_component_system",
+      "label": "shadcn/ui Component System",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_cyberpunk_hud_visual_style",
+      "label": "Cyberpunk/HUD Visual Style",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_standardized_logging_output",
+      "label": "Standardized Logging Output",
+      "file_type": "rationale",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_ci_cd_pipeline",
+      "label": "CI/CD Pipeline",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "ai_interviewer_design_assets_interviewer_avatar_jpg",
+      "label": "Interviewer Avatar Design Asset (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\ai-interviewer-design\\assets\\interviewer-avatar.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_ended_jpg",
+      "label": "Avatar Ended State (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_ended_svg",
+      "label": "Avatar Ended State (SVG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_idle_jpg",
+      "label": "Avatar Idle State (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_idle_svg",
+      "label": "Avatar Idle State (SVG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_interviewer_svg",
+      "label": "Interviewer Avatar Master SVG (512x512)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_interviewer_webp",
+      "label": "Interviewer Avatar Master WebP",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_listening_jpg",
+      "label": "Avatar Listening State (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_listening_svg",
+      "label": "Avatar Listening State (SVG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_speaking_jpg",
+      "label": "Avatar Speaking State (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_speaking_svg",
+      "label": "Avatar Speaking State (SVG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_thinking_jpg",
+      "label": "Avatar Thinking State (JPG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.jpg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_avatar_thinking_svg",
+      "label": "Avatar Thinking State (SVG)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_favicon_svg",
+      "label": "Web App Favicon (Purple Lightning Bolt)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\favicon.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_web_public_icons_svg",
+      "label": "Icon Sprite Sheet (Social & UI Icons)",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\icons.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "pseudo_2d_digital_human_avatar_system",
+      "label": "Pseudo-2D Digital Human Avatar System",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "digital_human_5_state_machine",
+      "label": "Digital Human 5-State Machine (idle/listening/thinking/speaking/ended)",
+      "file_type": "concept",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_home_active",
+      "label": "Home Tab Active Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home-active.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_home",
+      "label": "Home Tab Inactive Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_interview_active",
+      "label": "Interview Tab Active Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\interview-active.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_interview",
+      "label": "Interview Tab Inactive Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\interview.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_profile_active",
+      "label": "Profile Tab Active Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\profile-active.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_profile",
+      "label": "Profile Tab Inactive Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\profile.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_record_active",
+      "label": "Record Tab Active Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\record-active.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "apps_wechat_assets_icons_record",
+      "label": "Record Tab Inactive Icon",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\record.png",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "面试官原型_ai面试官原型",
+      "label": "AI Interviewer Avatar Prototype",
+      "file_type": "image",
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\面试官原型\\AI面试官原型.webp",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "chunk_num": 1,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\技术栈.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\架构设计.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\编码规范.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\技术栈.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\架构设计.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\概述.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\特殊配置与命令.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\编码规范.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\架构设计.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\项目文档与交付记录\\概述.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\_module.yaml"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_01.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 2,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\_module.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\AI服务集成.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\前端开发\\前端开发.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\功能模块\\功能模块.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\后端开发\\后端开发.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\快速开始.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\数据库设计\\数据库设计.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\系统架构\\系统架构.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\zh\\content\\项目概述.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\constitution.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\rules\\绘图规则.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task14.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task17.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\Task18.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-init\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\CHECKLIST.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_02.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 3,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\comprehensive-repair-plan.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task12-industry-data\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task12-industry-data\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task12-industry-data\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task15-career-assessment\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task15-career-assessment\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task15-career-assessment\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task16-career-pathway\\checklist.md"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_03.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 4,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task16-career-pathway\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task16-career-pathway\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task17-resume-optimize\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task17-resume-optimize\\repair-plan.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task17-resume-optimize\\repair-report.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task17-resume-optimize\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task17-resume-optimize\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task18-tips-library\\implementation-plan.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task18-tips-library\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task19-ai-assessment-report\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task19-ai-assessment-report\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task19-ai-assessment-report\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\tech-style-refactor\\design-system.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\ui-ux-complete-design-system\\ai-native-ui-protocol.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\ui-ux-complete-design-system\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\ui-ux-complete-design-system\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\ui-ux-complete-design-system\\tasks-next.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\ui-ux-complete-design-system\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\work-handoff-phase2\\checklist.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\work-handoff-phase2\\spec.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\work-handoff-phase2\\tasks.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\7-1项目进度.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\AGENTS.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\AI面试逻辑分析报告.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\MVP残留代码全量修复文档.md"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_04.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 5,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\MVP残留修复文档-后端与管理后台.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\PRODUCT.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\Task1-8任务完成汇报.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\Task7-AI面试核心引擎开发指引.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\Task8-伪2D数字人TTS集成开发指引.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\WORK_HANDOFF.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\ai-interviewer-design\\pages\\interviewer.html",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\admin\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\admin\\index.html",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\index.html",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\playwright-report\\index.html",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\auth\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\history\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\interview\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\positions\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\resume\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\components\\ui\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\hooks\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\src\\layouts\\README.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docker-compose.yml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\Task1-8任务完成汇报.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\Web端应用使用说明文档.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\changelog-2026-06-29-catch-branch-fix.md"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_05.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 6,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\handoff-prompt.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\openapi.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\project-handoff.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\task56-delivery.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\task7-delivery.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\task8-delivery.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\unfinished-frontend-tasks-report.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\wechat-miniprogram-design-doc.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\前端web功能调试1.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\前端web调试2.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\docs\\微信小程序设计开发文档.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\pnpm-workspace.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\render.yaml",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\原本需求.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\工作交接提示词-后端开发启动.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\工作交接提示词.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\数字人参考.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\程序启动指南.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\立项规划与功能清单.md",
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\运维管理后台-项目交接文档.md"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_06.json",
+      "is_image_chunk": false
+    },
+    {
+      "chunk_num": 7,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\ai-interviewer-design\\assets\\interviewer-avatar.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_07.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 8,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_08.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 9,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_09.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 10,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_10.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 11,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_11.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 12,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_12.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 13,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.webp"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_13.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 14,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_14.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 15,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_15.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 16,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_16.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 17,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_17.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 18,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.jpg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_18.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 19,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_19.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 20,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\favicon.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_20.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 21,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\icons.svg"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_21.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 22,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\01-login.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_22.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 23,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\02-register.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_23.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 24,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\03-positions.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_24.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 25,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\04-resume.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_25.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 26,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\05-history.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_26.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 27,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\06-interview.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_27.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 28,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\07-404.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_28.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 29,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-01-login.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_29.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 30,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-02-login-filled.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_30.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 31,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-03-positions.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_31.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 32,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-04-resume.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_32.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 33,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-05-history.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_33.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 34,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\screenshots\\real-06-interview.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_34.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 35,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home-active.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_35.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 36,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_36.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 37,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\interview-active.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_37.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 38,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\interview.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_38.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 39,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\profile-active.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_39.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 40,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\profile.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_40.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 41,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\record-active.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_41.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 42,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\record.png"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_42.json",
+      "is_image_chunk": true
+    },
+    {
+      "chunk_num": 43,
+      "total_chunks": 43,
+      "files": [
+        "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\面试官原型\\AI面试官原型.webp"
+      ],
+      "chunk_path": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\graphify-out\\.graphify_chunk_43.json",
+      "is_image_chunk": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_01_content_management",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_02_question_bank",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_03_interview_records",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_04_charts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_05_system_settings",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_modules_06_admin_profile",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_readme_system_design",
+      "target": "trae_specs_admin_p1_08_testing_deployment",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_01_content_management",
+      "target": "admin_content_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_02_question_bank",
+      "target": "admin_question_bank_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_03_interview_records",
+      "target": "admin_interview_records_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_04_charts",
+      "target": "admin_charts_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_05_system_settings",
+      "target": "admin_system_settings_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_modules_06_admin_profile",
+      "target": "admin_profile_module",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "target": "api_admin_prefix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "target": "unified_response_format",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "target": "error_code_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_07_api_dev_guidelines",
+      "target": "jwt_sliding_renewal",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_08_testing_deployment",
+      "target": "test_pyramid",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_admin_p1_08_testing_deployment",
+      "target": "deployment_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\08-testing-deployment.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_agents_doc_systematic_improvement_spec",
+      "target": "verifiable_deliverables",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_agents_doc_systematic_improvement_spec",
+      "target": "api_contract_priority",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_agents_doc_systematic_improvement_spec",
+      "target": "documentation_synchronization",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_agents_doc_systematic_improvement_tasks",
+      "target": "trae_specs_agents_doc_systematic_improvement_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\tasks.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_agents_doc_systematic_improvement_checklist",
+      "target": "trae_specs_agents_doc_systematic_improvement_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\checklist.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_comprehensive_repair_plan",
+      "target": "issue_priority_classification",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\comprehensive-repair-plan.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_backend_design",
+      "target": "fastapi_monolithic_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_backend_design",
+      "target": "zero_budget_constraint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_backend_design",
+      "target": "contract_first_principle",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_backend_design",
+      "target": "mvp_seven_core_functions",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_spec",
+      "target": "trae_specs_init_project_planning_backend_design",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_tasks",
+      "target": "trae_specs_init_project_planning_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\tasks.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_init_project_planning_checklist",
+      "target": "trae_specs_init_project_planning_spec",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\checklist.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_interview_experience_optimization_spec",
+      "target": "interview_state_indicator_issue",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_interview_experience_optimization_spec",
+      "target": "asr_mock_mode_issue",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_interview_experience_optimization_spec",
+      "target": "digital_human_autoplay_issue",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_systematic_repair_report",
+      "target": "test_framework_fix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_systematic_repair_report",
+      "target": "async_processing_fix",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_task10_web_portal_design_system",
+      "target": "wcag_2_1_compliance",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "trae_specs_task10_web_portal_design_system",
+      "target": "shadcn_ui_constraint",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "admin_content_module",
+      "target": "api_admin_prefix",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\01-content-management.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "admin_question_bank_module",
+      "target": "api_admin_prefix",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\02-question-bank.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "admin_interview_records_module",
+      "target": "api_admin_prefix",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\03-interview-records.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "admin_system_settings_module",
+      "target": "api_admin_prefix",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\05-system-settings.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "admin_profile_module",
+      "target": "api_admin_prefix",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\06-admin-profile.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "fastapi_monolithic_architecture",
+      "target": "api_admin_prefix",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 0.85
+    },
+    {
+      "source": "zero_budget_constraint",
+      "target": "deployment_architecture",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "contract_first_principle",
+      "target": "api_contract_priority",
+      "relation": "semantically_similar_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\init-project-planning\\backend-design.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "verifiable_deliverables",
+      "target": "trae_specs_init_project_planning_checklist",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "documentation_synchronization",
+      "target": "contract_first_principle",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\agents-doc-systematic-improvement\\spec.md",
+      "source_location": null,
+      "weight": 0.85
+    },
+    {
+      "source": "interview_state_indicator_issue",
+      "target": "mvp_seven_core_functions",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "weight": 0.75
+    },
+    {
+      "source": "asr_mock_mode_issue",
+      "target": "mvp_seven_core_functions",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\interview-experience-optimization\\spec.md",
+      "source_location": null,
+      "weight": 0.75
+    },
+    {
+      "source": "test_framework_fix",
+      "target": "test_pyramid",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "async_processing_fix",
+      "target": "fastapi_monolithic_architecture",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\systematic-repair-report.md",
+      "source_location": null,
+      "weight": 0.85
+    },
+    {
+      "source": "wcag_2_1_compliance",
+      "target": "shadcn_ui_constraint",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\design-system.md",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "trae_specs_task10_web_portal_checklist",
+      "target": "trae_specs_task10_web_portal_design_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\task10-web-portal\\checklist.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "admin_charts_module",
+      "target": "admin_interview_records_module",
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\modules\\04-charts.md",
+      "source_location": null,
+      "weight": 0.85
+    },
+    {
+      "source": "jwt_sliding_renewal",
+      "target": "api_admin_prefix",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.trae\\specs\\admin-p1\\07-api-dev-guidelines.md",
+      "source_location": null,
+      "weight": 0.9
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_project_skeleton_routing",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_username_password_auth",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_resume_manual_entry",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_position_selection",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "req_mock_interview_interaction",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_mock_interview_interaction",
+      "target": "component_digital_human",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_salary_trend_viz",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_demand_trend",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_skill_ranking",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_ai_industry_analysis",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "req_position_compare",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_salary_trend_viz",
+      "target": "service_industry_data",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_ai_industry_analysis",
+      "target": "service_industry_ai",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_overview",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_salary_trend",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "api_industry_compare",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_ai",
+      "target": "api_industry_analysis",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_industry_salary_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_industry_demand_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_data",
+      "target": "table_skill_ranking_data",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_industry_ai",
+      "target": "table_industry_analysis_cache",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_holland_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_mbti_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_assessment_ai_report",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "req_assessment_progress_save",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_holland_assessment",
+      "target": "service_assessment",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_mbti_assessment",
+      "target": "service_assessment",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_holland_assessment",
+      "target": "component_question_player",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_mbti_assessment",
+      "target": "component_question_player",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_list",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_start",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_assessment",
+      "target": "api_career_assessments_submit",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_assessment",
+      "target": "table_career_assessments",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_career_pathway_3phase",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_skill_roadmap",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_pathway_ai_customization",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_16_career_pathway",
+      "target": "req_svg_interactive_viz",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_resume_smart_optimize",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_optimize_diff_view",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_cover_letter_gen",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_17_resume_optimize",
+      "target": "req_self_intro_gen",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_resume_smart_optimize",
+      "target": "service_resume_optimize",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_resume_optimize",
+      "target": "service_template_optimizer",
+      "type": "EXTRACTED",
+      "relation": "depends_on",
+      "attributes": {
+        "description": "降级时使用模板优化器",
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_resume_optimize",
+      "target": "table_resume_optimizations",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_cover_letter_gen",
+      "target": "table_cover_letter_records",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_3level_browse",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_search",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_18_tips_library",
+      "target": "req_tips_tag_filter",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_tips_3level_browse",
+      "target": "service_article",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_tips_search",
+      "target": "service_article",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_categories",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "table_articles",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_tags",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "table_article_tag_relations",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "api_articles_categories",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_article",
+      "target": "api_articles_search",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_5dimension_scoring",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_question_review",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_overall_assessment",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "req_improvement_tips",
+      "type": "EXTRACTED",
+      "relation": "contains_requirement",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_5dimension_scoring",
+      "target": "service_scoring",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_question_review",
+      "target": "service_report",
+      "type": "EXTRACTED",
+      "relation": "implemented_by",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "req_5dimension_scoring",
+      "target": "component_radar_chart",
+      "type": "EXTRACTED",
+      "relation": "uses_component",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_report",
+      "target": "api_interview_report",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_report",
+      "target": "api_interview_report_regenerate",
+      "type": "EXTRACTED",
+      "relation": "exposes_api",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "service_report",
+      "target": "table_interview_reports",
+      "type": "EXTRACTED",
+      "relation": "uses_table",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_color_system",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_typography_system",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "design_component_library",
+      "type": "EXTRACTED",
+      "relation": "contains",
+      "attributes": {
+        "confidence": 1.0
+      }
+    },
+    {
+      "source": "task_10_web_portal",
+      "target": "task_12_industry_data",
+      "type": "INFERRED",
+      "relation": "precedes",
+      "attributes": {
+        "description": "MVP 门户完成后启动二期行业数据模块",
+        "confidence": 0.9
+      }
+    },
+    {
+      "source": "task_15_career_assessment",
+      "target": "task_16_career_pathway",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {
+        "description": "职业测评结果为路径图提供个性化数据",
+        "confidence": 0.9
+      }
+    },
+    {
+      "source": "task_19_ai_assessment_report",
+      "target": "task_18_tips_library",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {
+        "description": "评估报告改进建议关联技巧库文章推荐",
+        "confidence": 0.85
+      }
+    },
+    {
+      "source": "task_12_industry_data",
+      "target": "task_16_career_pathway",
+      "type": "INFERRED",
+      "relation": "integrates_with",
+      "attributes": {
+        "description": "行业数据为职业路径提供趋势参考",
+        "confidence": 0.85
+      }
+    },
+    {
+      "source": "design_system_tech_style",
+      "target": "task_10_web_portal",
+      "type": "INFERRED",
+      "relation": "applies_to",
+      "attributes": {
+        "description": "科技感风格重构适用于用户门户",
+        "confidence": 0.95
+      }
+    },
+    {
+      "source": "_github_workflows_ci_ci",
+      "target": "_github_workflows_ci_backend_lint_job",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_github_workflows_ci_ci",
+      "target": "_github_workflows_ci_frontend_lint_job",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.github\\workflows\\ci.yml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "ai_模拟面试与职业规划系统__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "ai_面试官形象与状态展示设计__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "项目文档与交付记录__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "全栈统一错误处理与异常传播机制__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "后端日志系统__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "多端分层配置与运行时环境管理__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "多端前端样式系统与视觉规范__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "_index_yaml",
+      "target": "构建系统与部署流水线__module_yaml",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_概述",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_技术栈",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统__module_yaml",
+      "target": "ai_模拟面试与职业规划系统_架构设计",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\_module.yaml",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_架构设计",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\架构设计.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_面试官形象与状态展示设计_概述",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\概述.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "全栈统一错误处理与异常传播机制_error_handling",
+      "target": "concept_contract_first_error_handling",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端分层配置与运行时环境管理_configuration_system",
+      "target": "concept_layered_configuration_strategy",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "concept_shadcn_ui_component_system",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "concept_cyberpunk_hud_visual_style",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "后端日志系统_logging_system",
+      "target": "concept_standardized_logging_output",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "构建系统与部署流水线_build_system",
+      "target": "concept_ci_cd_pipeline",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "构建系统与部署流水线_build_system",
+      "target": "_github_workflows_ci_ci",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_技术栈",
+      "target": "concept_monorepo_architecture",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\技术栈.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_面试官形象与状态展示设计_架构设计",
+      "target": "concept_pseudo_2d_digital_human",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\AI 面试官形象与状态展示设计\\架构设计.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "ai_模拟面试与职业规划系统_编码规范",
+      "target": "concept_shadcn_ui_component_system",
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\AI 模拟面试与职业规划系统\\编码规范.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "全栈统一错误处理与异常传播机制_error_handling",
+      "target": "ai_模拟面试与职业规划系统_架构设计",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "后端日志系统_logging_system",
+      "target": "全栈统一错误处理与异常传播机制_error_handling",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端分层配置与运行时环境管理_configuration_system",
+      "target": "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "多端前端样式系统与视觉规范_frontend_style",
+      "target": "ai_模拟面试与职业规划系统_编码规范",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_contract_first_error_handling",
+      "target": "全栈统一错误处理与异常传播机制_error_handling",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_layered_configuration_strategy",
+      "target": "多端分层配置与运行时环境管理_configuration_system",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端分层配置与运行时环境管理\\configuration_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "concept_standardized_logging_output",
+      "target": "后端日志系统_logging_system",
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\后端日志系统：基于 Python logging 的标准输出与中间件集成\\logging_system.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_idle_svg",
+      "target": "apps_web_public_avatar_idle_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_listening_svg",
+      "target": "apps_web_public_avatar_listening_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_thinking_svg",
+      "target": "apps_web_public_avatar_thinking_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_speaking_svg",
+      "target": "apps_web_public_avatar_speaking_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_ended_svg",
+      "target": "apps_web_public_avatar_ended_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_interviewer_svg",
+      "target": "apps_web_public_avatar_interviewer_webp",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_interviewer_svg",
+      "target": "ai_interviewer_design_assets_interviewer_avatar_jpg",
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "weight": 0.8
+    },
+    {
+      "source": "apps_web_public_avatar_idle_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_listening_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_thinking_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_speaking_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_ended_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_interviewer_svg",
+      "target": "pseudo_2d_digital_human_avatar_system",
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_idle_svg",
+      "target": "digital_human_5_state_machine",
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_listening_svg",
+      "target": "digital_human_5_state_machine",
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_thinking_svg",
+      "target": "digital_human_5_state_machine",
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\thinking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_speaking_svg",
+      "target": "digital_human_5_state_machine",
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_ended_svg",
+      "target": "digital_human_5_state_machine",
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\ended.svg",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_web_public_avatar_listening_svg",
+      "target": "apps_web_public_avatar_idle_svg",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\listening.svg",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "apps_web_public_avatar_speaking_svg",
+      "target": "apps_web_public_avatar_idle_svg",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\speaking.svg",
+      "source_location": null,
+      "weight": 0.7
+    },
+    {
+      "source": "apps_web_public_favicon_svg",
+      "target": "apps_web_public_icons_svg",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\favicon.svg",
+      "source_location": null,
+      "weight": 0.5
+    },
+    {
+      "source": "apps_wechat_assets_icons_home_active",
+      "target": "apps_wechat_assets_icons_home",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home-active.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_wechat_assets_icons_interview_active",
+      "target": "apps_wechat_assets_icons_interview",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\interview-active.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_wechat_assets_icons_profile_active",
+      "target": "apps_wechat_assets_icons_profile",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\profile-active.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "apps_wechat_assets_icons_record_active",
+      "target": "apps_wechat_assets_icons_record",
+      "relation": "conceptually_related_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\record-active.png",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "面试官原型_ai面试官原型",
+      "target": "apps_wechat_assets_icons_home",
+      "relation": "conceptually_related_to",
+      "confidence": "AMBIGUOUS",
+      "confidence_score": 0.15,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\面试官原型\\AI面试官原型.webp",
+      "source_location": null,
+      "weight": 0.3
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "hyperedge_ci_cd_ecosystem",
+      "label": "CI/CD Ecosystem",
+      "nodes": [
+        "_github_workflows_ci_ci",
+        "_github_workflows_ci_backend_lint_job",
+        "_github_workflows_ci_frontend_lint_job",
+        "构建系统与部署流水线_build_system",
+        "concept_ci_cd_pipeline"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.9,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\构建系统与部署流水线\\build_system.md"
+    },
+    {
+      "id": "hyperedge_full_stack_error_handling",
+      "label": "Full-Stack Error Handling System",
+      "nodes": [
+        "全栈统一错误处理与异常传播机制_error_handling",
+        "concept_contract_first_error_handling",
+        "后端日志系统_logging_system",
+        "concept_standardized_logging_output"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\全栈统一错误处理与异常传播机制\\error_handling.md"
+    },
+    {
+      "id": "hyperedge_monorepo_dependency_management",
+      "label": "Monorepo Dependency Management",
+      "nodes": [
+        "pnpm_monorepo_与_python_poetry_uv_依赖管理_dependency_management",
+        "concept_monorepo_architecture",
+        "多端分层配置与运行时环境管理_configuration_system",
+        "concept_layered_configuration_strategy"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\pnpm Monorepo 与 Python Poetry_uv 依赖管理体系\\dependency_management.md"
+    },
+    {
+      "id": "hyperedge_frontend_visual_system",
+      "label": "Frontend Visual System",
+      "nodes": [
+        "多端前端样式系统与视觉规范_frontend_style",
+        "concept_shadcn_ui_component_system",
+        "concept_cyberpunk_hud_visual_style",
+        "ai_面试官形象与状态展示设计_架构设计",
+        "concept_pseudo_2d_digital_human"
+      ],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\多端前端样式系统与视觉规范\\frontend_style.md"
+    },
+    {
+      "id": "hyperedge_knowledge_index",
+      "label": "Knowledge Base Index",
+      "nodes": [
+        "_index_yaml",
+        "ai_模拟面试与职业规划系统__module_yaml",
+        "ai_面试官形象与状态展示设计__module_yaml",
+        "项目文档与交付记录__module_yaml",
+        "pnpm_monorepo_与_python_poetry_uv_依赖管理体系__module_yaml",
+        "全栈统一错误处理与异常传播机制__module_yaml",
+        "后端日志系统__module_yaml",
+        "多端分层配置与运行时环境管理__module_yaml",
+        "多端前端样式系统与视觉规范__module_yaml",
+        "构建系统与部署流水线__module_yaml"
+      ],
+      "relation": "form",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\.qoder\\repowiki\\knowledge\\zh\\_index.yaml"
+    },
+    {
+      "id": "avatar_state_visual_assets",
+      "label": "Avatar State Visual Assets (SVG+JPG pairs for 5 states)",
+      "nodes": [
+        "apps_web_public_avatar_idle_svg",
+        "apps_web_public_avatar_idle_jpg",
+        "apps_web_public_avatar_listening_svg",
+        "apps_web_public_avatar_listening_jpg",
+        "apps_web_public_avatar_thinking_svg",
+        "apps_web_public_avatar_thinking_jpg",
+        "apps_web_public_avatar_speaking_svg",
+        "apps_web_public_avatar_speaking_jpg",
+        "apps_web_public_avatar_ended_svg",
+        "apps_web_public_avatar_ended_jpg"
+      ],
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\idle.svg"
+    },
+    {
+      "id": "interviewer_master_avatar_formats",
+      "label": "Master Interviewer Avatar in Multiple Formats",
+      "nodes": [
+        "apps_web_public_avatar_interviewer_svg",
+        "apps_web_public_avatar_interviewer_webp",
+        "ai_interviewer_design_assets_interviewer_avatar_jpg"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg"
+    },
+    {
+      "id": "web_public_static_assets",
+      "label": "Web Public Static Assets (favicon + icons)",
+      "nodes": [
+        "apps_web_public_favicon_svg",
+        "apps_web_public_icons_svg"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\favicon.svg"
+    },
+    {
+      "id": "pseudo_2d_digital_human_implementation",
+      "label": "Pseudo-2D Digital Human Implementation (5-state avatar + master art)",
+      "nodes": [
+        "pseudo_2d_digital_human_avatar_system",
+        "digital_human_5_state_machine",
+        "apps_web_public_avatar_interviewer_svg",
+        "apps_web_public_avatar_idle_svg",
+        "apps_web_public_avatar_listening_svg",
+        "apps_web_public_avatar_thinking_svg",
+        "apps_web_public_avatar_speaking_svg",
+        "apps_web_public_avatar_ended_svg"
+      ],
+      "relation": "implement",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\web\\public\\avatar\\interviewer.svg"
+    },
+    {
+      "id": "wechat_tab_bar_icons",
+      "label": "WeChat Mini-Program Tab Bar Icon Set",
+      "nodes": [
+        "apps_wechat_assets_icons_home",
+        "apps_wechat_assets_icons_home_active",
+        "apps_wechat_assets_icons_interview",
+        "apps_wechat_assets_icons_interview_active",
+        "apps_wechat_assets_icons_profile",
+        "apps_wechat_assets_icons_profile_active",
+        "apps_wechat_assets_icons_record",
+        "apps_wechat_assets_icons_record_active"
+      ],
+      "relation": "participate_in",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home.png"
+    },
+    {
+      "id": "wechat_tab_active_inactive_pairs",
+      "label": "Tab Icon Active/Inactive State Pairs",
+      "nodes": [
+        "apps_wechat_assets_icons_home",
+        "apps_wechat_assets_icons_home_active",
+        "apps_wechat_assets_icons_interview",
+        "apps_wechat_assets_icons_interview_active",
+        "apps_wechat_assets_icons_profile",
+        "apps_wechat_assets_icons_profile_active",
+        "apps_wechat_assets_icons_record",
+        "apps_wechat_assets_icons_record_active"
+      ],
+      "relation": "form",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "D:\\IDEA专业版\\项目\\AI模拟面试官与职业规划系统\\apps\\wechat\\assets\\icons\\home-active.png"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

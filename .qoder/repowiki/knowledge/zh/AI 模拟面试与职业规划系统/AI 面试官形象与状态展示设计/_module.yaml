@@ -1,0 +1,8 @@
+schema_version: 1
+module_path: design_artifacts
+title: AI 面试官形象与状态展示设计
+scope:
+    - ai-interviewer-design/
+source_files: []
+depends_on: []
+related_to: []
