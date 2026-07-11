@@ -38,7 +38,7 @@ uvicorn app.main:app --reload
 ### Web端启动
 
 ```bash
-cd apps/web ;
+cd apps/web;
  pnpm dev
 ```
 
